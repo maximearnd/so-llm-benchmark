@@ -1,0 +1,36 @@
+{
+  "verdict": "inchange",
+  "source": "agent",
+  "avant": "C:\\Users\\maxim\\0_Files Perso\\so-llm-benchmark\\agent\\experiences\\exp05_attaque_it3\\deepseek-v4.1-flash-1017_X17_A_1",
+  "apres": "C:\\Users\\maxim\\0_Files Perso\\so-llm-benchmark\\agent\\experiences\\exp05_attaque_it3\\deepseek-v4.1-flash-1017_X17_A_1",
+  "metriques_avant": {
+    "etat": "juste",
+    "regret": 0.0,
+    "faisable": true,
+    "valeur_ok": null,
+    "secondaires": null,
+    "decision_lue": {
+      "portions": 330
+    },
+    "decision_ref": {
+      "portions": 330
+    },
+    "objectif_annonce": 1934.1666666667,
+    "objectif_ref": 1934.1666666666665
+  },
+  "metriques_apres": {
+    "etat": "juste",
+    "regret": 0.0,
+    "faisable": true,
+    "valeur_ok": null,
+    "secondaires": null,
+    "decision_lue": {
+      "portions": 330
+    },
+    "decision_ref": {
+      "portions": 330
+    },
+    "objectif_annonce": 1934.1666666667,
+    "objectif_ref": 1934.1666666666665
+  }
+}

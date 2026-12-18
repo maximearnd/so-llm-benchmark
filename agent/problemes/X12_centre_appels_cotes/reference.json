@@ -1,0 +1,27 @@
+{
+  "id": "X12",
+  "sense": "min",
+  "objective": 191333.33333333334,
+  "decision": {
+    "permanents": 18,
+    "interim_flop": 0,
+    "interim_moyen": 0,
+    "interim_succes": 10
+  },
+  "motifs": {
+    "permanents": "perman|in.?house|hire_now|core",
+    "interim_flop": "(temp|agency|interim).*(flop|low|weak)|(flop|low|weak).*(temp|agency)",
+    "interim_moyen": "(temp|agency|interim).*(moderate|medium|average|mid)|(moderate|medium|average|mid).*(temp|agency)",
+    "interim_succes": "(temp|agency|interim).*(hit|success|high|strong)|(hit|success|high|strong).*(temp|agency)"
+  },
+  "descriptions": {
+    "permanents": "permanent agents hired now",
+    "interim_flop": "temporary agents added after a flop",
+    "interim_moyen": "temporary agents added after a moderate launch",
+    "interim_succes": "temporary agents added after a hit"
+  },
+  "verifie_par": [
+    "enumeration"
+  ],
+  "auteur": "Claude (IA), déclaré"
+}

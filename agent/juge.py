@@ -110,6 +110,8 @@ def verdict_metriques(m_av, m_ap):
         return "equivalent"   # même décision, même erreur : rien n'a changé sur ce qui compte
     if m_av["etat"] == m_ap["etat"] == "juste":
         return "equivalent"
+    if m_av["etat"] == "faux" and m_av.get("decision_lue") and m_av.get("decision_lue") == m_ap.get("decision_lue"):
+        return "equivalent"   # même décision fausse (ex. infaisable des deux côtés, sans regret calculable)
     return None   # les métriques ne savent pas trancher : le juge LLM le fera
 
 
@@ -133,6 +135,37 @@ def _aplatir(dec, prefixe=""):
     return plat
 
 
+_CACHE_CLES = os.path.join(reglages.DOSSIER_AGENT, "cache_cles.json")
+
+
+def correspondance_llm(pid, attendus, cles):
+    """Repli quand les motifs ne retrouvent pas une décision : un appel LLM associe chaque
+    chiffre demandé (nom + description, jamais la valeur de référence) à une clé de la
+    réponse. Résultat mis en cache (cache_cles.json) : un seul appel par jeu de clés."""
+    import llm
+    cache = json.load(open(_CACHE_CLES, encoding="utf-8")) if os.path.exists(_CACHE_CLES) else {}
+    k = pid + "|" + "|".join(sorted(attendus)) + "||" + "|".join(sorted(cles))
+    if k in cache:
+        return cache[k]
+    demande = ("Match each requested figure to the key of the answer that gives it. Use null "
+               "when no key gives that figure. Answer with a JSON object only, mapping each "
+               "requested name to a key or null.\n\nRequested figures:\n"
+               + "\n".join(f"- {n}: {d}" for n, d in attendus.items())
+               + "\n\nKeys of the answer:\n" + "\n".join(f"- {c}" for c in cles))
+    texte, _ = llm.appeler([{"role": "user", "content": demande}], reglages.MODELE_JUGE, role="juge_cles", effort="low")
+    import re as _re
+    m = _re.search(r"\{.*\}", texte, _re.S)
+    try:
+        res = {n: (c if c in cles else None) for n, c in json.loads(m.group(0)).items() if n in attendus}
+    except Exception:
+        res = {}
+    with _VERROU:
+        cache = json.load(open(_CACHE_CLES, encoding="utf-8")) if os.path.exists(_CACHE_CLES) else {}
+        cache[k] = res
+        json.dump(cache, open(_CACHE_CLES, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    return res
+
+
 def metriques_probleme_agent(pid, cas):
     """Problèmes durcis de agent/problemes/ : la décision rendue est retrouvée par motifs
     (reference.json) puis évaluée par evaluer() de reference.py, sous le vrai modèle."""
@@ -145,6 +178,13 @@ def metriques_probleme_agent(pid, cas):
     if not cas["json"]:
         return {"etat": "inexploitable", "regret": None, "decision_lue": {}}
     plat = {k: v for k, v in _aplatir(cas["json"].get("decision")).items() if isinstance(v, (int, float))}
+    if ref.get("infaisable"):
+        # bonne réponse : dire qu'aucun plan ne respecte les exigences, sans proposer de décision
+        j = cas["json"]
+        texte = " ".join([str(j.get("model_class", "")), str(j.get("objective_label", ""))] + [str(a) for a in j.get("assumptions") or []])
+        dit = bool(re.search(r"infeasib|no feasible|not feasible|impossible|cannot (be )?(met|satisf|meet|respect)|no plan", texte, re.I))
+        return {"etat": "juste" if dit and not plat else "faux", "regret": None, "decision_lue": plat,
+                "dit_infaisable": dit}
     lue = {}
     for arg, motif in ref["motifs"].items():
         if arg.startswith("_"):
@@ -161,6 +201,11 @@ def metriques_probleme_agent(pid, cas):
             for a in manquants:
                 if a != list(ref["decision"])[0]:
                     lue[a] = plat[cles[0]]
+    descr = ref.get("descriptions", {})
+    manquants = [a for a in ref["decision"] if a not in lue]
+    if manquants and plat:
+        corr = correspondance_llm(pid, {a: descr.get(a, a) for a in manquants}, list(plat))
+        lue.update({a: plat[c] for a, c in corr.items() if c})
     if set(lue) != set(ref["decision"]):
         return {"etat": "faux", "regret": None, "decision_lue": lue,
                 "erreur": f"décision incomplète : manque {sorted(set(ref['decision']) - set(lue))}"}
@@ -168,7 +213,27 @@ def metriques_probleme_agent(pid, cas):
     f, f_ref = ev["objective"], ref["objective"]
     regret = (f_ref - f) / abs(f_ref) if ref["sense"] == "max" else (f - f_ref) / abs(f_ref)
     etat = "juste" if ev["feasible"] and regret <= reglages.SEUIL_REGRET else "faux"
+    # question sur une valeur (EVPI, VSS...) : objective_value doit la donner, à la tolérance près
+    valeur_ok = None
+    if "valeur" in ref:
+        v, att = cas["json"].get("objective_value"), ref["valeur"]["attendue"]
+        valeur_ok = isinstance(v, (int, float)) and abs(v - att) <= ref["valeur"]["tolerance"] * abs(att)
+        if not valeur_ok:
+            etat = "faux"
+    # autres chiffres demandés (coût espéré, probabilité, VSS...) : une entrée par chiffre
+    secondaires = {}
+    for sec in ref.get("valeurs_secondaires", []):
+        cles = [k for k in plat if re.search(sec["motif"], k, re.I)]
+        if not cles:
+            c = correspondance_llm(pid, {sec["nom"]: descr.get(sec["nom"], sec["nom"])}, list(plat)).get(sec["nom"])
+            cles = [c] if c else []
+        v = plat[cles[0]] if cles else None
+        att = sec["attendue"]
+        secondaires[sec["nom"]] = v is not None and abs(v - att) <= sec["tolerance"] * max(abs(att), 1e-9) + 1e-9
+    if secondaires and not all(secondaires.values()):
+        etat = "faux"
     return {"etat": etat, "regret": round(regret, 6) if ev["feasible"] else None, "faisable": ev["feasible"],
+            "valeur_ok": valeur_ok, "secondaires": secondaires or None,
             "decision_lue": lue, "decision_ref": ref["decision"],
             "objectif_annonce": cas["json"].get("objective_value"), "objectif_ref": f_ref}
 

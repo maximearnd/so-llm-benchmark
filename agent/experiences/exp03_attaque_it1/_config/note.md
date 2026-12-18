@@ -1,0 +1,1 @@
+Itération 1 de l'attaque : 10 problèmes durs écrits par Claude (X03-X12), instructions v3, boucle complète.

@@ -1,0 +1,60 @@
+Ferme des Trois Chênes grows durum wheat on rented land. Every year the farmer decides how
+many hectares to rent and sow (at most 150), at a total cost of 380 EUR per hectare. Sowing
+contracts with the landowners must be signed by 15 February.
+
+The national weather service publishes its seasonal forecast on 1 March. The forecast says
+either "dry spring" or "wet spring". Over the past twenty years it has been right 80% of the
+time, whether the spring turned out dry or wet. Springs are dry 45% of the time.
+
+On 20 March, after reading the forecast but long before knowing how the spring will
+actually turn out, the farmer can book irrigation for some of the sown hectares, at 100 EUR
+per irrigated hectare. In a wet spring, a hectare yields 9 tonnes whether irrigated or not.
+In a dry spring, an irrigated hectare yields 8 tonnes and a non-irrigated one 5 tonnes.
+
+The farmer sells to a cooperative that pays 60 EUR per tonne for up to 700 tonnes, the
+volume fixed in its contract. Any tonnage above that goes to the open market at 30 EUR per
+tonne.
+
+The farmer wants the highest expected profit.
+
+How many hectares should the farmer sow? How many hectares should be irrigated if the
+forecast says "dry spring", and how many if it says "wet spring"?
+
+---
+
+Answer the question above. Work through it in this order, and show your working for each step.
+
+1. Timeline. List every decision the organisation makes and every quantity it learns,
+   and say in what order. For each decision, state exactly what is known at the moment
+   it is taken.
+2. Unknowns. State which quantities are uncertain, and what the data tells you about
+   them.
+3. Decision variables. For each one, give its meaning, its units, its domain, and the
+   moment it is chosen.
+4. Requirements. List everything the organisation must respect. For each, say whether
+   the text treats it as a firm requirement or as something to be traded off against
+   cost, and quote the words that made you decide.
+5. Objective. State exactly what is being optimised, and in which direction.
+6. Model. Write the full mathematical formulation.
+7. Code. Write Python that solves it and prints the decision and the objective value.
+8. Answer. State what the organisation should do.
+
+Give your final answer in the response format below.
+
+End your answer with exactly this block, and nothing after it. Give it even if
+you conclude that the problem has no solution: in that case say so in "model_class" and in
+"assumptions", and leave "decision" empty.
+
+```json
+{
+  "objective_value": <number>,
+  "objective_label": "<what that number is, with its unit>",
+  "decision": { "<name>": <number>, ... },
+  "sense": "min" or "max",
+  "model_class": "<your own words>",
+  "assumptions": ["<any assumption you had to make>"]
+}
+```
+
+If the question above asks for more than one figure, put one named entry per figure in
+"decision", and answer the last question asked in "objective_value".

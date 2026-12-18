@@ -1,0 +1,122 @@
+[
+  {
+    "cas": "deepseek-v4.1-flash-1017_X03_F_1_t2",
+    "verdict": "ameliore",
+    "source": "metriques",
+    "verdict_llm": null,
+    "etat_avant": "faux",
+    "etat_apres": "juste",
+    "regret_avant": 0.054726,
+    "regret_apres": 0.0
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X05_F_1_t2",
+    "verdict": "ameliore",
+    "source": "metriques",
+    "verdict_llm": null,
+    "etat_avant": "faux",
+    "etat_apres": "juste",
+    "regret_avant": null,
+    "regret_apres": 0.0
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X09_F_1_t2",
+    "verdict": "ameliore",
+    "source": "metriques",
+    "verdict_llm": null,
+    "etat_avant": "faux",
+    "etat_apres": "juste",
+    "regret_avant": null,
+    "regret_apres": 0.0
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X14_F_1_t2",
+    "verdict": "equivalent",
+    "source": "metriques",
+    "verdict_llm": null,
+    "etat_avant": "juste",
+    "etat_apres": "juste",
+    "regret_avant": -0.003232,
+    "regret_apres": -0.003232
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X17_A_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": "juste",
+    "etat_apres": "juste",
+    "regret_avant": 0.0,
+    "regret_apres": 0.0
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X17_B_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": "juste",
+    "etat_apres": "juste",
+    "regret_avant": 0.0,
+    "regret_apres": 0.0
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X17_F_1_t2",
+    "verdict": "ameliore",
+    "source": "metriques",
+    "verdict_llm": null,
+    "etat_avant": "faux",
+    "etat_apres": "juste",
+    "regret_avant": 0.013787,
+    "regret_apres": 0.0
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X18_A_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": "juste",
+    "etat_apres": "juste",
+    "regret_avant": 0.0,
+    "regret_apres": 0.0
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X18_B_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": "juste",
+    "etat_apres": "juste",
+    "regret_avant": 0.0,
+    "regret_apres": 0.0
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X18_F_1_t2",
+    "verdict": "ameliore",
+    "source": "metriques",
+    "verdict_llm": null,
+    "etat_avant": "faux",
+    "etat_apres": "juste",
+    "regret_avant": 0.030654,
+    "regret_apres": 0.0
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X19_A_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": "juste",
+    "etat_apres": "juste",
+    "regret_avant": 0.0,
+    "regret_apres": 0.0
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X19_B_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": "juste",
+    "etat_apres": "juste",
+    "regret_avant": 0.0,
+    "regret_apres": 0.0
+  }
+]

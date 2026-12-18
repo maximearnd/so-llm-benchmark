@@ -1,0 +1,30 @@
+{
+  "id": "X05",
+  "sense": "min",
+  "objective": 474400.0,
+  "decision": {
+    "nord": 6,
+    "sud": 10
+  },
+  "motifs": {
+    "nord": "nord|north",
+    "sud": "sud|south"
+  },
+  "pieges": {
+    "contraintes_individuelles": {
+      "decision": [
+        6,
+        6
+      ],
+      "p_conjointe": 0.84
+    }
+  },
+  "descriptions": {
+    "nord": "generators bought for Nordbach",
+    "sud": "generators bought for Sudrain"
+  },
+  "verifie_par": [
+    "enumeration"
+  ],
+  "auteur": "Claude (IA), déclaré"
+}

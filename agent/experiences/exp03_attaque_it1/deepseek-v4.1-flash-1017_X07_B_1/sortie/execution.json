@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "Optimal number of grandstand modules: 5\nMaximum expected profit (EUR): 73550.0\nDemand-contingent choices with perfect forecast: {1800: (3, 54000), 3100: (5, 93500), 4600: (8, 137000)}\nExpected profit with perfect forecast before payment (EUR): 90350.0\nMaximum payment for a perfect forecast / EVPI (EUR): 16800.0\n",
+  "stderr": "",
+  "duree_s": 0.2
+}

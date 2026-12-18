@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "September order: 1100\nEnd-Nov order if Oct-Nov demand was 500: 200\nEnd-Nov order if Oct-Nov demand was 300: 0\nExpected maximum profit: 62091.0\n",
+  "stderr": "",
+  "duree_s": 0.1
+}

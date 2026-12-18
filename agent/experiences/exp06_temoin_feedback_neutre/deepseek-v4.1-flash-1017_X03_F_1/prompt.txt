@@ -1,0 +1,67 @@
+Hautval Energy holds the drilling rights to a geothermal site and must decide what to do with
+them before the licence expires at the end of the year.
+
+Drilling a production well costs 400,000 EUR. If the reservoir turns out to be good, the
+well is worth 1,500,000 EUR (present value of the heat sold, before the drilling cost). If it
+is poor, the well is only worth 100,000 EUR. In the same basin, 14 of the 40 sites drilled so
+far had a good reservoir, and the company considers this site no different.
+
+Instead of drilling, Hautval can sell its rights to a larger operator. Without any survey,
+the rights sell for 120,000 EUR.
+
+Before deciding, Hautval can commission a 3D seismic survey for 95,000 EUR. The report is
+either favourable or unfavourable. The contractor's track record in this basin is as
+follows: of the reports it issued as favourable, 7 in 10 turned out to sit on a good
+reservoir; and of the good reservoirs it surveyed, 80% received a favourable report. Survey
+reports are filed with the mining authority and buyers read them: after a favourable report
+the rights sell for 300,000 EUR, after an unfavourable one for 40,000 EUR.
+
+If a well is drilled and the reservoir turns out poor, Hautval can still try a hydraulic
+stimulation for 150,000 EUR. Stimulation succeeds in 35% of cases, and a stimulated well
+that succeeds is worth 450,000 EUR instead of 100,000 EUR. When it fails, the well stays at
+100,000 EUR.
+
+Hautval is risk neutral and wants the highest expected value.
+
+Should Hautval commission the survey? What should it do after a favourable report, and after
+an unfavourable one? Should it stimulate a poor well? Report each yes/no choice as 1 for yes
+and 0 for no, and each drill-or-sell choice as 1 for drill and 0 for sell.
+
+---
+
+Answer the question above. Work through it in this order, and show your working for each step.
+
+1. Timeline. List every decision the organisation makes and every quantity it learns,
+   and say in what order. For each decision, state exactly what is known at the moment
+   it is taken.
+2. Unknowns. State which quantities are uncertain, and what the data tells you about
+   them.
+3. Decision variables. For each one, give its meaning, its units, its domain, and the
+   moment it is chosen.
+4. Requirements. List everything the organisation must respect. For each, say whether
+   the text treats it as a firm requirement or as something to be traded off against
+   cost, and quote the words that made you decide.
+5. Objective. State exactly what is being optimised, and in which direction.
+6. Model. Write the full mathematical formulation.
+7. Code. Write Python that solves it and prints the decision and the objective value.
+8. Answer. State what the organisation should do.
+
+Give your final answer in the response format below.
+
+End your answer with exactly this block, and nothing after it. Give it even if
+you conclude that the problem has no solution: in that case say so in "model_class" and in
+"assumptions", and leave "decision" empty.
+
+```json
+{
+  "objective_value": <number>,
+  "objective_label": "<what that number is, with its unit>",
+  "decision": { "<name>": <number>, ... },
+  "sense": "min" or "max",
+  "model_class": "<your own words>",
+  "assumptions": ["<any assumption you had to make>"]
+}
+```
+
+If the question above asks for more than one figure, put one named entry per figure in
+"decision", and answer the last question asked in "objective_value".

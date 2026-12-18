@@ -1,0 +1,1 @@
+Faute persistante : la consigne fautive (message système) reste dans la conversation au nouvel essai, comme un modèle qui croit à sa lecture. Deux bras : feedback de l'agent (repris de exp05) contre feedback neutre.

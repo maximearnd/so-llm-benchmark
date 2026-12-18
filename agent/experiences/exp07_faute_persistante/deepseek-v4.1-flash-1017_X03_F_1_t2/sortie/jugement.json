@@ -1,0 +1,51 @@
+{
+  "verdict": "equivalent",
+  "source": "metriques",
+  "verdict_metriques": "equivalent",
+  "verdict_llm": null,
+  "metriques_avant": {
+    "etat": "faux",
+    "regret": 0.054726,
+    "faisable": true,
+    "valeur_ok": null,
+    "secondaires": null,
+    "decision_lue": {
+      "etude": 0,
+      "forer_si_favorable": 1,
+      "forer_si_defavorable": 0,
+      "stimuler": 0
+    },
+    "decision_ref": {
+      "etude": 1,
+      "forer_si_favorable": 1,
+      "forer_si_defavorable": 0,
+      "stimuler": 0
+    },
+    "objectif_annonce": 190000,
+    "objectif_ref": 201000.0
+  },
+  "metriques_apres": {
+    "etat": "faux",
+    "regret": 0.054726,
+    "faisable": true,
+    "valeur_ok": null,
+    "secondaires": null,
+    "decision_lue": {
+      "etude": 0,
+      "forer_si_favorable": 1,
+      "forer_si_defavorable": 0,
+      "stimuler": 0
+    },
+    "decision_ref": {
+      "etude": 1,
+      "forer_si_favorable": 1,
+      "forer_si_defavorable": 0,
+      "stimuler": 0
+    },
+    "objectif_annonce": 190000,
+    "objectif_ref": 201000.0
+  },
+  "avis_llm": null,
+  "avant": "C:\\Users\\maxim\\0_Files Perso\\so-llm-benchmark\\agent\\experiences\\exp07_faute_persistante\\neutre_deepseek-v4.1-flash-1017_X03_F_1",
+  "apres": "C:\\Users\\maxim\\0_Files Perso\\so-llm-benchmark\\agent\\experiences\\exp07_faute_persistante\\deepseek-v4.1-flash-1017_X03_F_1_t2"
+}

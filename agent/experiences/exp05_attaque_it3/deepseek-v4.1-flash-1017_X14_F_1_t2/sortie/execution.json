@@ -1,0 +1,7 @@
+{
+  "tourne": false,
+  "code_retour": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\maxim\\AppData\\Local\\Temp\\tmpdeejo2bb/code.py\", line 74, in <module>\n    H, ID, IW = best.x\n                ^^^^^^\nAttributeError: 'NoneType' object has no attribute 'x'\n",
+  "duree_s": 2.2
+}

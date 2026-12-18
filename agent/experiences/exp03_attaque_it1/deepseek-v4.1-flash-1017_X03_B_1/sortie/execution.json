@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "commission_survey: 1\nafter_favourable_report_drill: 1\nafter_unfavourable_report_drill: 0\nstimulate_poor_well: 0\noptimal_expected_value_EUR: 201000.0\n",
+  "stderr": "",
+  "duree_s": 0.3
+}

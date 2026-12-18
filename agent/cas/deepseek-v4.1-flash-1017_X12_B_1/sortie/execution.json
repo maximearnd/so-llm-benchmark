@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "Permanent agents: 18\nTemporary after flop: 0\nTemporary after moderate: 0\nTemporary after hit: 10\nMinimum expected cost (EUR): 191333.33333333334\nExact expected cost: 574000/3\n",
+  "stderr": "",
+  "duree_s": 0.2
+}

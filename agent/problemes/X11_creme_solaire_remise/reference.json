@@ -1,0 +1,18 @@
+{
+  "id": "X11",
+  "sense": "max",
+  "objective": 2886.0,
+  "decision": {
+    "cartons": 40
+  },
+  "motifs": {
+    "cartons": "case|carton|box|order"
+  },
+  "descriptions": {
+    "cartons": "cases ordered"
+  },
+  "verifie_par": [
+    "enumeration"
+  ],
+  "auteur": "Claude (IA), déclaré"
+}

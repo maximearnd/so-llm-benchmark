@@ -1,0 +1,44 @@
+{
+  "verdict": "inchange",
+  "source": "agent",
+  "avant": "C:\\Users\\maxim\\0_Files Perso\\so-llm-benchmark\\agent\\experiences\\exp04_attaque_it2\\deepseek-v4.1-flash-1017_X14_B_1",
+  "apres": "C:\\Users\\maxim\\0_Files Perso\\so-llm-benchmark\\agent\\experiences\\exp04_attaque_it2\\deepseek-v4.1-flash-1017_X14_B_1",
+  "metriques_avant": {
+    "etat": "juste",
+    "regret": -0.003232,
+    "faisable": true,
+    "valeur_ok": null,
+    "secondaires": null,
+    "decision_lue": {
+      "hectares": 77.77777777777777,
+      "irrigation_si_prevision_seche": 77.77777777777777,
+      "irrigation_si_prevision_humide": 0
+    },
+    "decision_ref": {
+      "hectares": 78,
+      "irrigation_si_prevision_seche": 78,
+      "irrigation_si_prevision_humide": 0
+    },
+    "objectif_annonce": 5428.888888888889,
+    "objectif_ref": 5411.4000000000015
+  },
+  "metriques_apres": {
+    "etat": "juste",
+    "regret": -0.003232,
+    "faisable": true,
+    "valeur_ok": null,
+    "secondaires": null,
+    "decision_lue": {
+      "hectares": 77.77777777777777,
+      "irrigation_si_prevision_seche": 77.77777777777777,
+      "irrigation_si_prevision_humide": 0
+    },
+    "decision_ref": {
+      "hectares": 78,
+      "irrigation_si_prevision_seche": 78,
+      "irrigation_si_prevision_humide": 0
+    },
+    "objectif_annonce": 5428.888888888889,
+    "objectif_ref": 5411.4000000000015
+  }
+}

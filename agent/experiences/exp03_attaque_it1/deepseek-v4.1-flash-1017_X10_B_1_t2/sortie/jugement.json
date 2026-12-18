@@ -1,0 +1,30 @@
+{
+  "verdict": "ameliore",
+  "source": "metriques",
+  "verdict_metriques": "ameliore",
+  "verdict_llm": null,
+  "metriques_avant": {
+    "etat": "inexploitable",
+    "regret": null,
+    "decision_lue": {}
+  },
+  "metriques_apres": {
+    "etat": "juste",
+    "regret": 0.0,
+    "faisable": true,
+    "valeur_ok": null,
+    "decision_lue": {
+      "site": 2,
+      "capacite": 12000
+    },
+    "decision_ref": {
+      "site": 2,
+      "capacite": 12000
+    },
+    "objectif_annonce": 2438000,
+    "objectif_ref": 2438000.0
+  },
+  "avis_llm": null,
+  "avant": "C:\\Users\\maxim\\0_Files Perso\\so-llm-benchmark\\agent\\experiences\\exp03_attaque_it1\\deepseek-v4.1-flash-1017_X10_B_1",
+  "apres": "C:\\Users\\maxim\\0_Files Perso\\so-llm-benchmark\\agent\\experiences\\exp03_attaque_it1\\deepseek-v4.1-flash-1017_X10_B_1_t2"
+}

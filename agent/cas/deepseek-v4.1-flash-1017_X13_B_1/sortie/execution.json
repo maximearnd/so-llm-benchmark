@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "No feasible decision within the hard constraints.\nMinimum ventilators required to respect no-shortage: 19\nCost of that purchase: 608000 EUR\nMaximum affordable integer purchase: 18 ventilators\nSevere-case shortfall with max affordable purchase: 1\n",
+  "stderr": "",
+  "duree_s": 0.1
+}

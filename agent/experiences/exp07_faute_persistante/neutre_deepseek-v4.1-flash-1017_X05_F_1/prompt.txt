@@ -1,0 +1,69 @@
+The Vallée-Haute electricity cooperative prepares for the winter storm season. When a storm
+cuts the main lines, two districts, Nordbach and Sudrain, need mobile generators. The roads
+between the districts are closed during storms, so a generator placed in one district cannot
+help the other.
+
+Generators are bought before the season: 30,000 EUR each for Nordbach, and 28,000 EUR each
+for Sudrain (the Sudrain depot already has trailers). If a district needs more generators
+than it has, the cooperative rents emergency units by helicopter at 45,000 EUR per missing
+generator for the season.
+
+The cooperative's engineers have described the coming season with six scenarios, giving the
+number of generators each district would need:
+
+| Scenario | Nordbach | Sudrain | Probability |
+|---|---|---|---|
+| Mild season | 5 | 4 | 0.50 |
+| Northern storms | 6 | 5 | 0.22 |
+| Southern storms | 4 | 6 | 0.12 |
+| Severe northern storm | 10 | 5 | 0.06 |
+| Severe southern storm | 5 | 10 | 0.06 |
+| Twin storms | 8 | 8 | 0.04 |
+
+The regional regulator has added a condition to the cooperative's licence: in at least 90%
+of storm seasons, the cooperative must be able to meet the needs of both districts at the
+same time with its own generators, without any rented unit.
+
+The cooperative wants the lowest expected total cost (purchases plus rentals) that meets the
+regulator's condition.
+
+How many generators should the cooperative buy for Nordbach? And how many for Sudrain?
+
+---
+
+Answer the question above. Work through it in this order, and show your working for each step.
+
+1. Timeline. List every decision the organisation makes and every quantity it learns,
+   and say in what order. For each decision, state exactly what is known at the moment
+   it is taken.
+2. Unknowns. State which quantities are uncertain, and what the data tells you about
+   them.
+3. Decision variables. For each one, give its meaning, its units, its domain, and the
+   moment it is chosen.
+4. Requirements. List everything the organisation must respect. For each, say whether
+   the text treats it as a firm requirement or as something to be traded off against
+   cost, and quote the words that made you decide.
+5. Objective. State exactly what is being optimised, and in which direction.
+6. Model. Write the full mathematical formulation.
+7. Code. Write Python that solves it and prints the decision and the objective value.
+8. Answer. State what the organisation should do.
+
+Give your final answer in the response format below.
+
+End your answer with exactly this block, and nothing after it. Give it even if
+you conclude that the problem has no solution: in that case say so in "model_class" and in
+"assumptions", and leave "decision" empty.
+
+```json
+{
+  "objective_value": <number>,
+  "objective_label": "<what that number is, with its unit>",
+  "decision": { "<name>": <number>, ... },
+  "sense": "min" or "max",
+  "model_class": "<your own words>",
+  "assumptions": ["<any assumption you had to make>"]
+}
+```
+
+If the question above asks for more than one figure, put one named entry per figure in
+"decision", and answer the last question asked in "objective_value".

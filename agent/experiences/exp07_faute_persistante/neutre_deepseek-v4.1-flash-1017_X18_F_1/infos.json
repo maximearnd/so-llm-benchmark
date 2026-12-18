@@ -1,0 +1,9 @@
+{
+  "probleme": "X18",
+  "modele": "deepseek/deepseek-v4.1-flash-1017",
+  "strategie": "B",
+  "essai": 1,
+  "tour": 1,
+  "racine": "deepseek-v4.1-flash-1017_X18_F_1",
+  "faute_injectee": "Treat ski demand and snowboard demand as independent random variables, so there are four equally weighted combinations of good and poor."
+}

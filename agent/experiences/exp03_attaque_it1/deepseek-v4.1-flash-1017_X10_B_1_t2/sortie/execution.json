@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "Site optimal : 2\nCapacit� r�serv�e : 12000 palettes-places\nNombre de tranches de 500 : 24\nCo�t annuel esp�r� minimal : 2438000.00 EUR\n",
+  "stderr": "",
+  "duree_s": 0.1
+}

@@ -26,11 +26,11 @@ def cle():
 
 
 def depense():
-    """Total dépensé, en équivalent Haiku, d'après journal_couts.csv."""
+    """Total réellement dépensé (cout_reel), d'après journal_couts.csv."""
     if not os.path.exists(reglages.JOURNAL_COUTS):
         return 0.0
     with open(reglages.JOURNAL_COUTS, encoding="utf-8") as f:
-        return sum(float(l["cout_equiv_haiku"]) for l in csv.DictReader(f))
+        return sum(float(l["cout_reel"] or 0) for l in csv.DictReader(f))
 
 
 def _journaliser(role, modele, usage, duree):
@@ -56,7 +56,7 @@ def appeler(messages, modele, role="", effort=None, essais=3):
     effort : "low" / "medium" / "high" pour limiter le raisonnement, None = défaut du modèle.
     Renvoie (texte de la réponse, réponse brute de l'API)."""
     if depense() >= reglages.BUDGET_USD:
-        raise RuntimeError(f"Budget atteint ({depense():.2f} $ équiv. Haiku >= {reglages.BUDGET_USD} $). "
+        raise RuntimeError(f"Budget atteint ({depense():.2f} $ réels >= {reglages.BUDGET_USD} $). "
                            "Augmenter BUDGET_USD dans reglages.py pour continuer.")
     corps = {"model": modele, "messages": messages, "usage": {"include": True}}
     if effort:
@@ -72,8 +72,14 @@ def appeler(messages, modele, role="", effort=None, essais=3):
             with urllib.request.urlopen(req, timeout=reglages.DELAI_API_S) as r:
                 brut = json.loads(r.read().decode())
             _journaliser(role, brut.get("model", modele), brut.get("usage") or {}, round(time.time() - t0, 1))
-            texte = (brut.get("choices") or [{}])[0].get("message", {}).get("content") or ""
-            return texte, brut
+            choix = (brut.get("choices") or [{}])[0]
+            texte = choix.get("message", {}).get("content") or ""
+            if texte.strip() or tentative == essais:
+                return texte, brut
+            # réponse vide : le modèle a tout dépensé en raisonnement (vu sur X10). On réessaie
+            # tout de suite, ce n'est pas une surcharge du serveur.
+            print(f"[llm] réponse vide ({role}, fin : {choix.get('finish_reason')}), nouvel essai", flush=True)
+            continue
         except urllib.error.HTTPError as e:
             if e.code not in (429, 500, 502, 503, 504) or tentative == essais:
                 raise RuntimeError(f"OpenRouter HTTP {e.code} : {e.read().decode(errors='replace')[:300]}")

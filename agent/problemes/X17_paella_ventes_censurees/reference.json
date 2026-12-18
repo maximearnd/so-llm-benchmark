@@ -1,0 +1,21 @@
+{
+  "id": "X17",
+  "sense": "max",
+  "objective": 1934.1666666666665,
+  "decision": {
+    "portions": 330
+  },
+  "motifs": {
+    "portions": "portion|prepar|cook|quantit"
+  },
+  "descriptions": {
+    "portions": "paella portions to prepare for the next game"
+  },
+  "pieges": {
+    "ventes_censurees": 300
+  },
+  "verifie_par": [
+    "enumeration"
+  ],
+  "auteur": "Claude (IA), déclaré"
+}

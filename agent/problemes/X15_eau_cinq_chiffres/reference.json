@@ -1,0 +1,46 @@
+{
+  "id": "X15",
+  "sense": "min",
+  "objective": 237500.0,
+  "decision": {
+    "droits": 500
+  },
+  "valeur": {
+    "libelle": "EVPI",
+    "attendue": 89500.0,
+    "tolerance": 0.01
+  },
+  "valeurs_secondaires": [
+    {
+      "nom": "cout_espere",
+      "motif": "expected.*cost|cost.*expect|^rp$|recourse_problem",
+      "attendue": 237500.0,
+      "tolerance": 0.01
+    },
+    {
+      "nom": "p_rationnement",
+      "motif": "prob|ration|chance|likel",
+      "attendue": 0.1,
+      "tolerance": 0.01
+    },
+    {
+      "nom": "vss",
+      "motif": "vss|value.*stochastic|stochastic.*solution",
+      "attendue": 22000.0,
+      "tolerance": 0.01
+    }
+  ],
+  "motifs": {
+    "droits": "^(?!.*(cost|value|prob)).*(right|purchas|buy|volume)"
+  },
+  "descriptions": {
+    "droits": "water rights bought in April (thousand m3)",
+    "cout_espere": "expected cost of the plan",
+    "p_rationnement": "probability of rationing under the plan",
+    "vss": "expected saving versus the plan computed from the average deficit (VSS)"
+  },
+  "verifie_par": [
+    "enumeration"
+  ],
+  "auteur": "Claude (IA), déclaré"
+}

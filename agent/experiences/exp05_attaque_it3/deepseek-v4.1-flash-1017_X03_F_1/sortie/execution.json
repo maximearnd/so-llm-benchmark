@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "commission_survey = 0\ndrill_without_survey = 1\ndrill_if_favourable = 1\ndrill_if_unfavourable = 0\nstimulate_if_poor = 0\nobjective = 190000.0 EUR\n",
+  "stderr": "",
+  "duree_s": 0.3
+}

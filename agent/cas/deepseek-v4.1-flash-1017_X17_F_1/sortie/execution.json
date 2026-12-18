@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "Q = 300\nExpected profit = 1907.5\n",
+  "stderr": "",
+  "duree_s": 0.1
+}

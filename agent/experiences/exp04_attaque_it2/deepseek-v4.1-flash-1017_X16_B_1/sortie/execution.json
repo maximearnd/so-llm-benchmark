@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "success: True\nreserved_machine_hours = 598.0\nexpected_monthly_profit_EUR = 9865.15625\n",
+  "stderr": "",
+  "duree_s": 3.4
+}

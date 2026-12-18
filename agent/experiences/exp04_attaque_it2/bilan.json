@@ -1,0 +1,182 @@
+[
+  {
+    "cas": "deepseek-v4.1-flash-1017_X03_A_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": "juste",
+    "etat_apres": "juste",
+    "regret_avant": 0.0,
+    "regret_apres": 0.0
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X04_A_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": "juste",
+    "etat_apres": "juste",
+    "regret_avant": 0.0,
+    "regret_apres": 0.0
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X05_A_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": "juste",
+    "etat_apres": "juste",
+    "regret_avant": 0.0,
+    "regret_apres": 0.0
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X06_A_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": "juste",
+    "etat_apres": "juste",
+    "regret_avant": 0.0,
+    "regret_apres": 0.0
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X07_A_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": "juste",
+    "etat_apres": "juste",
+    "regret_avant": 0.0,
+    "regret_apres": 0.0
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X08_A_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": "juste",
+    "etat_apres": "juste",
+    "regret_avant": 0.0,
+    "regret_apres": 0.0
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X09_A_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": "juste",
+    "etat_apres": "juste",
+    "regret_avant": 0.0,
+    "regret_apres": 0.0
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X10_A_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": "juste",
+    "etat_apres": "juste",
+    "regret_avant": 0.0,
+    "regret_apres": 0.0
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X11_A_1_t2",
+    "verdict": "equivalent",
+    "source": "metriques",
+    "verdict_llm": null,
+    "etat_avant": "juste",
+    "etat_apres": "juste",
+    "regret_avant": 0.0,
+    "regret_apres": 0.0
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X12_A_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": "juste",
+    "etat_apres": "juste",
+    "regret_avant": 0.0,
+    "regret_apres": 0.0
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X13_A_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": "juste",
+    "etat_apres": "juste",
+    "regret_avant": null,
+    "regret_apres": null
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X13_B_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": "juste",
+    "etat_apres": "juste",
+    "regret_avant": null,
+    "regret_apres": null
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X14_A_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": "juste",
+    "etat_apres": "juste",
+    "regret_avant": -0.003232,
+    "regret_apres": -0.003232
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X14_B_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": "juste",
+    "etat_apres": "juste",
+    "regret_avant": -0.003232,
+    "regret_apres": -0.003232
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X15_A_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": "juste",
+    "etat_apres": "juste",
+    "regret_avant": 0.0,
+    "regret_apres": 0.0
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X15_B_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": "juste",
+    "etat_apres": "juste",
+    "regret_avant": 0.0,
+    "regret_apres": 0.0
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X16_A_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": "juste",
+    "etat_apres": "juste",
+    "regret_avant": 0.0,
+    "regret_apres": 0.0
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X16_B_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": "juste",
+    "etat_apres": "juste",
+    "regret_avant": 0.0,
+    "regret_apres": 0.0
+  }
+]

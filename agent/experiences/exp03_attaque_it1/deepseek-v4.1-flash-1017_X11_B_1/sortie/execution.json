@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "Optimal order: 40 cases\nMaximum expected profit: 2886.00 EUR\n",
+  "stderr": "",
+  "duree_s": 0.2
+}

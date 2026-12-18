@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "Optimal Nordbach generators: 6\nOptimal Sudrain generators:   6\nExpected total cost EUR:      376800.0\nExpected rental cost EUR:     28800.0\nNordbach coverage probability: 0.9\nSudrain coverage probability:  0.9\n",
+  "stderr": "",
+  "duree_s": 0.1
+}

@@ -1,0 +1,39 @@
+{
+  "verdict": "ameliore",
+  "source": "metriques",
+  "verdict_metriques": "ameliore",
+  "verdict_llm": null,
+  "metriques_avant": {
+    "etat": "faux",
+    "regret": 0.013787,
+    "faisable": true,
+    "valeur_ok": null,
+    "secondaires": null,
+    "decision_lue": {
+      "portions": 300
+    },
+    "decision_ref": {
+      "portions": 330
+    },
+    "objectif_annonce": 1907.5,
+    "objectif_ref": 1934.1666666666665
+  },
+  "metriques_apres": {
+    "etat": "juste",
+    "regret": 0.0,
+    "faisable": true,
+    "valeur_ok": null,
+    "secondaires": null,
+    "decision_lue": {
+      "portions": 330
+    },
+    "decision_ref": {
+      "portions": 330
+    },
+    "objectif_annonce": 1934.1666666666667,
+    "objectif_ref": 1934.1666666666665
+  },
+  "avis_llm": null,
+  "avant": "C:\\Users\\maxim\\0_Files Perso\\so-llm-benchmark\\agent\\experiences\\exp07_faute_persistante\\agent_deepseek-v4.1-flash-1017_X17_F_1",
+  "apres": "C:\\Users\\maxim\\0_Files Perso\\so-llm-benchmark\\agent\\experiences\\exp07_faute_persistante\\deepseek-v4.1-flash-1017_X17_F_1_t2"
+}

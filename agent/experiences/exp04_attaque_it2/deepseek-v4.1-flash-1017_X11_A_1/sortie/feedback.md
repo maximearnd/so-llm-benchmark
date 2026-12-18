@@ -1,0 +1,5 @@
+Automatic checks: all OK.
+
+- The model adds per-customer purchase randomness that the problem does not state. Your assumption says: “Each sunscreen customer independently buys one bottle with probability 4/5 and two bottles with probability 1/5.” But the problem says: “Four customers in five buy one bottle, and the fifth buys two.” Since the given customer counts are all multiples of 5, this reads as a fixed composition: exactly 4/5 buy one and 1/5 buy two, so the number of bottles demanded is determined by the customer count. The extra binomial variability changes expected profit because the profit function is nonlinear around the order quantity. Reconsider the demand-in-bottles distribution conditional on the customer count.
+
+Please produce a corrected model, corrected code, and the same final JSON block as before.

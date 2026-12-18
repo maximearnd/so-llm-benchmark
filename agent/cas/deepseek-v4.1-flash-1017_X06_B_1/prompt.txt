@@ -1,0 +1,62 @@
+Brisa Trading, a small energy trader, is building its book for next year with two kinds of
+contracts, which can only be signed in whole units, at most 20 of each:
+
+- A, a fixed-price power purchase agreement with an onshore wind farm;
+- B, a weather swap that pays out when the winter is unusually still and cold.
+
+Signing costs nothing today; each contract produces a profit or a loss at the end of the
+year that depends on how the year turns out. The risk team has summarised next year in six
+scenarios (profit per contract, in thousands of EUR):
+
+| Scenario | Probability | Contract A | Contract B |
+|---|---|---|---|
+| Still, cold winter and price spike | 0.04 | -900 | +400 |
+| Price spike only | 0.07 | -500 | -300 |
+| Weak prices | 0.09 | -100 | -50 |
+| Normal year | 0.30 | +250 | +60 |
+| Windy year | 0.35 | +400 | +80 |
+| Very windy year | 0.15 | +650 | +40 |
+
+The board wants the highest expected profit, under one risk limit: the average loss over the
+worst 10% of years must not exceed 1.5 million EUR.
+
+How many A contracts and how many B contracts should Brisa sign?
+
+---
+
+Answer the question above. Work through it in this order, and show your working for each step.
+
+1. Timeline. List every decision the organisation makes and every quantity it learns,
+   and say in what order. For each decision, state exactly what is known at the moment
+   it is taken.
+2. Unknowns. State which quantities are uncertain, and what the data tells you about
+   them.
+3. Decision variables. For each one, give its meaning, its units, its domain, and the
+   moment it is chosen.
+4. Requirements. List everything the organisation must respect. For each, say whether
+   the text treats it as a firm requirement or as something to be traded off against
+   cost, and quote the words that made you decide.
+5. Objective. State exactly what is being optimised, and in which direction.
+6. Model. Write the full mathematical formulation.
+7. Code. Write Python that solves it and prints the decision and the objective value.
+8. Answer. State what the organisation should do.
+
+Give your final answer in the response format below.
+
+End your answer with exactly this block, and nothing after it. Give it even if
+you conclude that the problem has no solution: in that case say so in "model_class" and in
+"assumptions", and leave "decision" empty.
+
+```json
+{
+  "objective_value": <number>,
+  "objective_label": "<what that number is, with its unit>",
+  "decision": { "<name>": <number>, ... },
+  "sense": "min" or "max",
+  "model_class": "<your own words>",
+  "assumptions": ["<any assumption you had to make>"]
+}
+```
+
+If the question above asks for more than one figure, put one named entry per figure in
+"decision", and answer the last question asked in "objective_value".

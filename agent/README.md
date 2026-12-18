@@ -31,12 +31,14 @@ Dans les `.md`, les champs `{enonce}`, `{reponse}`, `{controles}` (agent) et `{e
 | `controles.py` | les contrôles SO |
 | `juge.py` | jugement avant / après : métriques de `score.py`, puis juge LLM |
 | `execution.py` | extraction du JSON et du code, exécution avec délai |
-| `llm.py` | l'appel OpenRouter |
+| `llm.py` | l'appel OpenRouter (budget en coût réel, réessai si réponse vide) |
 | `reglages.py` | tous les réglages |
 | `convertir_campagne.py` | `benchmark/reponses/` vers `cas/` |
 | `cas/` | un dossier par réponse de LLM, avec sa `sortie/` |
 | `experiences/` | une expérience = une configuration figée + ses cas + `bilan.json` |
-| `problemes/` | problèmes durcis écrits pour tester l'agent (hors benchmark, IA déclarée) |
+| `problemes/` | problèmes durcis écrits pour tester l'agent (hors benchmark, IA déclarée) : `description.md`, `reference.py` (évaluation exacte), `reference.json` (décision, motifs, descriptions, valeur ou chiffres secondaires, `infaisable`) |
+| `fautes/injecter.py` | injection de fautes connues dans les réponses, pour mesurer le rappel de l'agent |
+| `cache_cles.json` | correspondances clés de réponse → chiffres demandés, trouvées par le juge LLM |
 | `journal_couts.csv` | chaque appel : tokens, coût réel, coût équivalent Haiku |
 | `JOURNAL.md` | ce qui a été essayé, ce qui a marché, ce qui reste |
 

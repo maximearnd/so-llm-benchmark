@@ -25,7 +25,9 @@ EFFORT_JUGE = "low"
 # Chaque appel est noté dans journal_couts.csv. Le coût est compté en « équivalent Haiku »
 # (hypothèse prudente : 1 $ / M tokens en entrée, 5 $ / M en sortie), à côté du coût réel
 # renvoyé par OpenRouter. Au-delà de BUDGET_USD, llm.appeler refuse d'appeler.
-BUDGET_USD = 2.0
+# Coût réel facturé par OpenRouter (colonne cout_reel). 0,10 $ dépensés avant la campagne du 18/12
+# (problèmes adverses), qui dispose de 1 $ : plafond total 1,10 $.
+BUDGET_USD = 1.10
 PRIX_ENTREE_PAR_M = 1.0
 PRIX_SORTIE_PAR_M = 5.0
 JOURNAL_COUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "journal_couts.csv")

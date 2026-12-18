@@ -1,0 +1,1 @@
+Itération 2 : X13-X16 (infaisable, calendrier, cinq chiffres, 24 scénarios) en B, et X03-X16 en stratégie A. Contrôle des questions toutes langues, réessai si réponse vide, juge avec correspondance des clés par LLM.

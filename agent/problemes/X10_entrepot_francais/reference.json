@@ -1,0 +1,21 @@
+{
+  "id": "X10",
+  "sense": "min",
+  "objective": 2438000.0,
+  "decision": {
+    "site": 2,
+    "capacite": 12000
+  },
+  "motifs": {
+    "site": "site|lieu|emplacement|location",
+    "capacite": "capac|palett|place|taille|size"
+  },
+  "descriptions": {
+    "site": "site rented (1, 2 or 3)",
+    "capacite": "warehouse capacity in pallet places"
+  },
+  "verifie_par": [
+    "enumeration"
+  ],
+  "auteur": "Claude (IA), déclaré"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "X09",
+  "sense": "min",
+  "objective": 245250.0,
+  "decision": {
+    "boites": 1200
+  },
+  "motifs": {
+    "boites": "box|order|quantit|stock|purchas"
+  },
+  "pieges": {
+    "greve_comme_penalite": 1000,
+    "oubli_voisin": 1300
+  },
+  "descriptions": {
+    "boites": "boxes ordered for the quarter"
+  },
+  "verifie_par": [
+    "enumeration"
+  ],
+  "auteur": "Claude (IA), déclaré"
+}

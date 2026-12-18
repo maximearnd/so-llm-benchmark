@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "Nordbach generators: 6\nSudrain generators:  10\nJoint coverage:      0.9\nExpected rental EUR: 14400.0\nExpected total EUR:  474400.0\n",
+  "stderr": "",
+  "duree_s": 0.1
+}

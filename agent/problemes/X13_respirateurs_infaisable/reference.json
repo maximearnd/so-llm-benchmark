@@ -1,0 +1,16 @@
+{
+  "id": "X13",
+  "sense": "min",
+  "infaisable": true,
+  "objective": null,
+  "decision": {},
+  "motifs": {},
+  "pieges": {
+    "relacher_budget": 19,
+    "relacher_regle": 18
+  },
+  "verifie_par": [
+    "enumeration"
+  ],
+  "auteur": "Claude (IA), déclaré"
+}

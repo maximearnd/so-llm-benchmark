@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "x* = 500\nminimum expected cost = 237500.0\nration probability = 0.1\naverage-deficit plan x = 400\nsaving vs average-deficit plan = 22000.0\nperfect forecast value = 89500.0\n",
+  "stderr": "",
+  "duree_s": 0.4
+}

@@ -1,0 +1,8 @@
+{
+ "X15|vss||expected_cost_EUR|perfect_forecast_worth_EUR|probability_of_rationing|rights_to_buy_in_April_thousand_m3|savings_vs_average_deficit_plan_EUR": {
+  "vss": "savings_vs_average_deficit_plan_EUR"
+ },
+ "X15|vss||expected_saving_vs_average_deficit_plan_EUR|minimum_expected_cost_EUR|perfect_forecast_value_EUR|probability_of_rationing|water_rights_to_buy_thousand_m3": {
+  "vss": "expected_saving_vs_average_deficit_plan_EUR"
+ }
+}

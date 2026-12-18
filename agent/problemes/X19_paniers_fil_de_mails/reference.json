@@ -1,0 +1,21 @@
+{
+  "id": "X19",
+  "sense": "min",
+  "objective": 34200.0,
+  "decision": {
+    "camionnettes": 3
+  },
+  "motifs": {
+    "camionnettes": "van|vehic|truck|lease"
+  },
+  "descriptions": {
+    "camionnettes": "vans leased for the quarter"
+  },
+  "pieges": {
+    "corrections_ignorees": 2
+  },
+  "verifie_par": [
+    "enumeration"
+  ],
+  "auteur": "Claude (IA), déclaré"
+}

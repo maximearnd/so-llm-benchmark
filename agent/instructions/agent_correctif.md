@@ -51,5 +51,6 @@ the sentence of the problem, or the line of the answer, that shows it.
 - For each problem: what is wrong, the evidence (quote), and what must be reconsidered.
   Do not give the corrected model, and never give a numerical answer.
 - Start with the failed automatic checks, if any.
-- End by asking for a corrected model, corrected code, and the same final JSON block as before.
+- End by asking for a corrected model, corrected code if the answer contains code, and the same
+  final JSON block as before.
 - If you find nothing to fix, answer exactly: RIEN A CORRIGER

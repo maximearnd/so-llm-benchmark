@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "{'N': 6, 'S': 10, 'coverage': 0.9, 'expected_rental': 14400.0, 'total_cost': 474400.0}\n",
+  "stderr": "",
+  "duree_s": 0.1
+}

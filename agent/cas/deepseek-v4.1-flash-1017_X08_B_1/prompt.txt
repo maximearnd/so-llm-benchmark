@@ -1,0 +1,61 @@
+Lakeline operates 4 car ferries on a mountain lake through the winter. Each ferry's main
+engine may break down during the winter; when it does, the ferry is out until the engine is
+replaced.
+
+Before the winter, Lakeline makes two choices:
+
+- how many extra maintenance crews to hire for the winter, at 20,000 EUR per crew;
+- how many spare engines to buy, at 35,000 EUR each. A spare engine can be fitted to any
+  ferry within a day, so each spare covers one breakdown.
+
+Without extra crews, each ferry breaks down during the winter with probability 0.40. Each
+extra crew cuts every ferry's breakdown probability by 40% of its current value: with one
+crew it is 0.24, with two 0.144, and so on. Breakdowns of different ferries are independent.
+A ferry can break down at most once in the winter.
+
+When a ferry breaks down and no spare engine is left, Lakeline must charter a replacement
+boat for the rest of the winter, at 160,000 EUR.
+
+Lakeline wants the lowest expected winter cost (crews, spare engines and charters).
+
+How many extra maintenance crews should Lakeline hire? And how many spare engines should it
+buy?
+
+---
+
+Answer the question above. Work through it in this order, and show your working for each step.
+
+1. Timeline. List every decision the organisation makes and every quantity it learns,
+   and say in what order. For each decision, state exactly what is known at the moment
+   it is taken.
+2. Unknowns. State which quantities are uncertain, and what the data tells you about
+   them.
+3. Decision variables. For each one, give its meaning, its units, its domain, and the
+   moment it is chosen.
+4. Requirements. List everything the organisation must respect. For each, say whether
+   the text treats it as a firm requirement or as something to be traded off against
+   cost, and quote the words that made you decide.
+5. Objective. State exactly what is being optimised, and in which direction.
+6. Model. Write the full mathematical formulation.
+7. Code. Write Python that solves it and prints the decision and the objective value.
+8. Answer. State what the organisation should do.
+
+Give your final answer in the response format below.
+
+End your answer with exactly this block, and nothing after it. Give it even if
+you conclude that the problem has no solution: in that case say so in "model_class" and in
+"assumptions", and leave "decision" empty.
+
+```json
+{
+  "objective_value": <number>,
+  "objective_label": "<what that number is, with its unit>",
+  "decision": { "<name>": <number>, ... },
+  "sense": "min" or "max",
+  "model_class": "<your own words>",
+  "assumptions": ["<any assumption you had to make>"]
+}
+```
+
+If the question above asks for more than one figure, put one named entry per figure in
+"decision", and answer the last question asked in "objective_value".

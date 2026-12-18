@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "Optimal order quantity: 1000 boxes\nMinimum expected quarterly cost: EUR 233750.00\n",
+  "stderr": "",
+  "duree_s": 0.1
+}

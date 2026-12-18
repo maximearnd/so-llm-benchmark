@@ -1,0 +1,26 @@
+{
+  "id": "X06",
+  "sense": "max",
+  "objective": 550000.0,
+  "decision": {
+    "contrats_a": 2,
+    "contrats_b": 2
+  },
+  "motifs": {
+    "contrats_a": "(^|[^a-z])a([^a-z]|$)|_a$|^a_|contract_?a|ppa|wind",
+    "contrats_b": "(^|[^a-z])b([^a-z]|$)|_b$|^b_|contract_?b|swap|weather"
+  },
+  "pieges": {
+    "atome_entier": "moyenne des pires scénarios en prenant 0,11 au lieu de 0,10 : (2, 5), CVaR vraie 1 885",
+    "VaR": "contrainte sur la VaR : (7, 16)"
+  },
+  "descriptions": {
+    "contrats_a": "number of A contracts (wind PPA)",
+    "contrats_b": "number of B contracts (weather swap)"
+  },
+  "verifie_par": [
+    "enumeration",
+    "CVaR par découpage d'atome"
+  ],
+  "auteur": "Claude (IA), déclaré"
+}

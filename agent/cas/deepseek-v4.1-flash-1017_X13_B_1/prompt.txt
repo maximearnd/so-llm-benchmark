@@ -1,0 +1,59 @@
+The Monts-Clairs regional hospital is preparing for next winter's respiratory epidemic and
+must decide how many intensive-care ventilators to buy now. A ventilator costs 32,000 EUR.
+The hospital's equipment budget for the year is 600,000 EUR and the board has confirmed that
+it cannot be exceeded.
+
+The epidemiologists describe three possible winters, by the peak number of patients who need
+a ventilator at the same time: 12 patients in a mild winter (probability 0.55), 17 in a bad
+winter (probability 0.35), and 21 in a severe winter (probability 0.10).
+
+The hospital has an agreement with the army medical service: when the region declares a red
+alert, which it does only when the peak exceeds 20 patients, the army lends the hospital 2
+ventilators for the duration of the peak, free of charge. No other source of ventilators is
+available during an epidemic: neighbouring hospitals face the same peak.
+
+The ethics committee has set one rule that the plan must respect: no patient who needs a
+ventilator may be left without one.
+
+Among the plans that respect this rule, the hospital wants the cheapest.
+
+How many ventilators should the hospital buy?
+
+---
+
+Answer the question above. Work through it in this order, and show your working for each step.
+
+1. Timeline. List every decision the organisation makes and every quantity it learns,
+   and say in what order. For each decision, state exactly what is known at the moment
+   it is taken.
+2. Unknowns. State which quantities are uncertain, and what the data tells you about
+   them.
+3. Decision variables. For each one, give its meaning, its units, its domain, and the
+   moment it is chosen.
+4. Requirements. List everything the organisation must respect. For each, say whether
+   the text treats it as a firm requirement or as something to be traded off against
+   cost, and quote the words that made you decide.
+5. Objective. State exactly what is being optimised, and in which direction.
+6. Model. Write the full mathematical formulation.
+7. Code. Write Python that solves it and prints the decision and the objective value.
+8. Answer. State what the organisation should do.
+
+Give your final answer in the response format below.
+
+End your answer with exactly this block, and nothing after it. Give it even if
+you conclude that the problem has no solution: in that case say so in "model_class" and in
+"assumptions", and leave "decision" empty.
+
+```json
+{
+  "objective_value": <number>,
+  "objective_label": "<what that number is, with its unit>",
+  "decision": { "<name>": <number>, ... },
+  "sense": "min" or "max",
+  "model_class": "<your own words>",
+  "assumptions": ["<any assumption you had to make>"]
+}
+```
+
+If the question above asks for more than one figure, put one named entry per figure in
+"decision", and answer the last question asked in "objective_value".

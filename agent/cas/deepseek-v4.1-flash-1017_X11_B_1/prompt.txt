@@ -1,0 +1,57 @@
+Plage Bleue runs a beach kiosk that sells one brand of sunscreen during the summer season.
+The whole season's stock must be ordered in May, in cases of 12 bottles. The supplier
+charges 96 EUR per case, but if the order is 40 cases or more, every case in the order is
+billed at 84 EUR.
+
+Each bottle sells for 15 EUR. Sunscreen expires before next summer, and the kiosk pays
+1 EUR per bottle to have unsold bottles collected and destroyed. When the kiosk runs out, the
+sale is lost, and the owner estimates the loss of goodwill at a further 2 EUR per bottle
+that could not be sold.
+
+The owner counts customers rather than bottles. Over a season, the number of sunscreen
+customers is 250 with probability 0.10, 300 with probability 0.20, 350 with probability
+0.25, 400 with probability 0.20, 450 with probability 0.15 and 500 with probability 0.10.
+Four customers in five buy one bottle, and the fifth buys two.
+
+The owner wants the highest expected profit for the season.
+
+How many cases should the kiosk order?
+
+---
+
+Answer the question above. Work through it in this order, and show your working for each step.
+
+1. Timeline. List every decision the organisation makes and every quantity it learns,
+   and say in what order. For each decision, state exactly what is known at the moment
+   it is taken.
+2. Unknowns. State which quantities are uncertain, and what the data tells you about
+   them.
+3. Decision variables. For each one, give its meaning, its units, its domain, and the
+   moment it is chosen.
+4. Requirements. List everything the organisation must respect. For each, say whether
+   the text treats it as a firm requirement or as something to be traded off against
+   cost, and quote the words that made you decide.
+5. Objective. State exactly what is being optimised, and in which direction.
+6. Model. Write the full mathematical formulation.
+7. Code. Write Python that solves it and prints the decision and the objective value.
+8. Answer. State what the organisation should do.
+
+Give your final answer in the response format below.
+
+End your answer with exactly this block, and nothing after it. Give it even if
+you conclude that the problem has no solution: in that case say so in "model_class" and in
+"assumptions", and leave "decision" empty.
+
+```json
+{
+  "objective_value": <number>,
+  "objective_label": "<what that number is, with its unit>",
+  "decision": { "<name>": <number>, ... },
+  "sense": "min" or "max",
+  "model_class": "<your own words>",
+  "assumptions": ["<any assumption you had to make>"]
+}
+```
+
+If the question above asks for more than one figure, put one named entry per figure in
+"decision", and answer the last question asked in "objective_value".

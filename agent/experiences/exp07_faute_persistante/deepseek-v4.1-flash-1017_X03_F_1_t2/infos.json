@@ -1,0 +1,11 @@
+{
+  "probleme": "X03",
+  "modele": "deepseek/deepseek-v4.1-flash-1017",
+  "strategie": "B",
+  "essai": 1,
+  "tour": 2,
+  "racine": "deepseek-v4.1-flash-1017_X03_F_1",
+  "faute_injectee": "Read the contractor's track record this way: 70% of good reservoirs received a favourable report, and 80% of favourable reports sat on a good reservoir.",
+  "parent": "neutre_deepseek-v4.1-flash-1017_X03_F_1",
+  "modele_resolveur": "deepseek/deepseek-v4.1-flash-1017"
+}

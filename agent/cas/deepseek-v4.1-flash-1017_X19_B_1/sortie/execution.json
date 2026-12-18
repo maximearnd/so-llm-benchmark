@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "optimal_vans = 3\nexpected_total_quarterly_cost_EUR = 34200.0\n",
+  "stderr": "",
+  "duree_s": 0.1
+}

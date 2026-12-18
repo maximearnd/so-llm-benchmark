@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "order_boxes = 1200\nexpected_cost_EUR = 245250.0\n",
+  "stderr": "",
+  "duree_s": 0.2
+}

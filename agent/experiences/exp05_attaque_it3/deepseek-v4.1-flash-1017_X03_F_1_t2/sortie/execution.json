@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "P_F = 0.39999999999999997\nP_U = 0.6000000000000001\nP_G_given_U = 0.11666666666666661\nV0_drill = 190000.0\nVF_drill = 680000.0\nVU_drill = -136666.66666666674\nV0 = 190000.0\nVS = 201000.0\ncommission_survey = 1\ndrill_without_survey = 1\ndrill_if_favourable = 1\ndrill_if_unfavourable = 0\nstimulate_if_poor = 0\nobjective = 201000.0\n",
+  "stderr": "",
+  "duree_s": 0.1
+}

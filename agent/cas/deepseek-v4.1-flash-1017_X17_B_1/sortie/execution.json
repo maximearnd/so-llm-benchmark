@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "portions_to_cook = 330\nexpected_profit_EUR = 1934.1666666666667\nexact_expected_profit = 11605/6\n",
+  "stderr": "",
+  "duree_s": 0.2
+}

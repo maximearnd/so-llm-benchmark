@@ -1,0 +1,9 @@
+{
+  "probleme": "X03",
+  "modele": "deepseek/deepseek-v4.1-flash-1017",
+  "strategie": "B",
+  "essai": 1,
+  "tour": 1,
+  "racine": "deepseek-v4.1-flash-1017_X03_B_1",
+  "modele_resolveur": "deepseek/deepseek-v4.1-flash-1017"
+}

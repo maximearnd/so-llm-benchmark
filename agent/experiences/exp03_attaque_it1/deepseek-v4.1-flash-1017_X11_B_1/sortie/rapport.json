@@ -1,0 +1,48 @@
+{
+  "cas": "deepseek-v4.1-flash-1017_X11_B_1",
+  "date": "2026-12-18T19:09:20",
+  "infos": {
+    "probleme": "X11",
+    "modele": "deepseek/deepseek-v4.1-flash-1017",
+    "strategie": "B",
+    "essai": 1,
+    "tour": 1,
+    "racine": "deepseek-v4.1-flash-1017_X11_B_1",
+    "modele_resolveur": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  "modele_agent": "deepseek/deepseek-v4.1-flash-1017",
+  "echecs": [],
+  "controles": [
+    {
+      "nom": "json_present",
+      "code": "FORMAT",
+      "ok": true,
+      "preuve": "Bloc JSON final présent et complet."
+    },
+    {
+      "nom": "code_present",
+      "code": "FORMAT",
+      "ok": true,
+      "preuve": "Code Python présent."
+    },
+    {
+      "nom": "code_tourne",
+      "code": "EXEC",
+      "ok": true,
+      "preuve": "Le code tourne (0.2 s)."
+    },
+    {
+      "nom": "e10_valeur_annoncee_imprimee",
+      "code": "E10",
+      "ok": true,
+      "preuve": "La valeur annoncée 2886 est bien imprimée par le code."
+    },
+    {
+      "nom": "questions_toutes_repondues",
+      "code": "E8",
+      "ok": null,
+      "preuve": "Une seule question quantitative."
+    }
+  ],
+  "feedback": "RIEN A CORRIGER"
+}

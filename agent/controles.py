@@ -70,20 +70,21 @@ def e10_valeur_annoncee_imprimee(cas):
 
 
 def questions_toutes_repondues(cas):
-    """Chaque question quantitative de l'énoncé (« How many / How much ... ? ») doit avoir sa
-    propre entrée dans la décision du JSON final. Attrape la réponse qui oublie une question."""
-    enonce = cas["prompt"].split("\n---")[0]
+    """Chaque question de l'énoncé doit avoir sa propre entrée dans la décision du JSON final.
+    Attrape la réponse qui oublie une question. Toute phrase finissant par « ? » compte, quelle
+    que soit la langue (« How many », « What », « Should », « Combien », « Quel »...)."""
+    enonce = cas["prompt"].rsplit("\n---", 1)[0]   # dernier séparateur : l'énoncé peut en contenir
     phrases = re.split(r"(?<=[.?!])\s+", " ".join(enonce.split()))
-    questions = [q for q in phrases if q.endswith("?") and re.match(r"(and )?how (many|much)", q, re.I)]
+    questions = [q for q in phrases if q.endswith("?")]
     if len(questions) < 2:
-        return {"code": "E8", "ok": None, "preuve": "Une seule question quantitative."}
+        return {"code": "E8", "ok": None, "preuve": "Une seule question."}
     n = len((cas["json"] or {}).get("decision") or {})
-    # l'énoncé répète souvent la question principale en dernière ligne : on ne signale que
-    # le cas net, une seule entrée pour plusieurs questions
-    if n >= 2:
+    # objective_value répond à la dernière question (consigne du gabarit), et l'énoncé répète
+    # souvent la question principale : on ne signale que le cas net, avec une marge de deux
+    if n + 2 >= len(questions):
         return {"code": "E8", "ok": True, "preuve": f"{len(questions)} questions, {n} entrées de décision."}
     return {"code": "E8", "ok": False,
-            "preuve": f"The text asks {len(questions)} quantitative questions but the final JSON "
+            "preuve": f"The text asks {len(questions)} questions but the final JSON "
                       f"\"decision\" has only {n} entr{'y' if n == 1 else 'ies'}. Questions asked: "
                       + " | ".join(questions)}
 

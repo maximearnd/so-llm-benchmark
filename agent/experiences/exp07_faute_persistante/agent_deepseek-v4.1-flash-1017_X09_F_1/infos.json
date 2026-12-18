@@ -1,0 +1,9 @@
+{
+  "probleme": "X09",
+  "modele": "deepseek/deepseek-v4.1-flash-1017",
+  "strategie": "B",
+  "essai": 1,
+  "tour": 1,
+  "racine": "deepseek-v4.1-flash-1017_X09_F_1",
+  "faute_injectee": "Model a shortage in the severe flu quarter like in the other quarters: whatever the van cannot bring is bought from the emergency distributor at 600 EUR per box."
+}

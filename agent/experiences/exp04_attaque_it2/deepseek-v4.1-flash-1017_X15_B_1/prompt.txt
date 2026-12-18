@@ -1,0 +1,58 @@
+The town of Bellerive expects a water deficit next summer: its own wells will not cover
+demand, and the shortfall depends on how dry the summer is. The water board has estimated
+the deficit at 200 thousand m3 (probability 0.3), 350 thousand m3 (probability 0.4), 500
+thousand m3 (probability 0.2) or 700 thousand m3 (probability 0.1).
+
+In April, the board can buy rights to water from the regional reservoir, in blocks of 50
+thousand m3, at 0.40 EUR per m3. Rights that are not used are lost. Once the summer deficit is
+known, any shortfall not covered by the rights can be met by tanker trucks at 1.30 EUR per
+m3, but the trucking company can deliver at most 150 thousand m3 over the summer. Any
+remaining shortfall is handled by rationing, which the board values at 3.60 EUR per m3 of
+water not supplied.
+
+The board wants the lowest expected cost.
+
+The board asks for five figures. How much water, in thousand m3, should it buy as rights in
+April? What is the expected cost of that plan? What is the probability that the town will
+have to ration water under that plan? How much does the board save, in expected cost, by
+using this plan rather than the plan computed from the average deficit? And how much would a
+perfect forecast of the summer deficit be worth to the board?
+
+---
+
+Answer the question above. Work through it in this order, and show your working for each step.
+
+1. Timeline. List every decision the organisation makes and every quantity it learns,
+   and say in what order. For each decision, state exactly what is known at the moment
+   it is taken.
+2. Unknowns. State which quantities are uncertain, and what the data tells you about
+   them.
+3. Decision variables. For each one, give its meaning, its units, its domain, and the
+   moment it is chosen.
+4. Requirements. List everything the organisation must respect. For each, say whether
+   the text treats it as a firm requirement or as something to be traded off against
+   cost, and quote the words that made you decide.
+5. Objective. State exactly what is being optimised, and in which direction.
+6. Model. Write the full mathematical formulation.
+7. Code. Write Python that solves it and prints the decision and the objective value.
+8. Answer. State what the organisation should do.
+
+Give your final answer in the response format below.
+
+End your answer with exactly this block, and nothing after it. Give it even if
+you conclude that the problem has no solution: in that case say so in "model_class" and in
+"assumptions", and leave "decision" empty.
+
+```json
+{
+  "objective_value": <number>,
+  "objective_label": "<what that number is, with its unit>",
+  "decision": { "<name>": <number>, ... },
+  "sense": "min" or "max",
+  "model_class": "<your own words>",
+  "assumptions": ["<any assumption you had to make>"]
+}
+```
+
+If the question above asks for more than one figure, put one named entry per figure in
+"decision", and answer the last question asked in "objective_value".

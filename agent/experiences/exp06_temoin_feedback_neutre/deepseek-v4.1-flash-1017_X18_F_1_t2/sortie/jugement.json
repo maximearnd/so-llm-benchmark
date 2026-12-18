@@ -1,0 +1,43 @@
+{
+  "verdict": "ameliore",
+  "source": "metriques",
+  "verdict_metriques": "ameliore",
+  "verdict_llm": null,
+  "metriques_avant": {
+    "etat": "faux",
+    "regret": 0.030654,
+    "faisable": true,
+    "valeur_ok": null,
+    "secondaires": null,
+    "decision_lue": {
+      "skis": 400,
+      "snowboards": 150
+    },
+    "decision_ref": {
+      "skis": 350,
+      "snowboards": 150
+    },
+    "objectif_annonce": 140375,
+    "objectif_ref": 146800.0
+  },
+  "metriques_apres": {
+    "etat": "juste",
+    "regret": 0.0,
+    "faisable": true,
+    "valeur_ok": null,
+    "secondaires": null,
+    "decision_lue": {
+      "skis": 350,
+      "snowboards": 150
+    },
+    "decision_ref": {
+      "skis": 350,
+      "snowboards": 150
+    },
+    "objectif_annonce": 146800,
+    "objectif_ref": 146800.0
+  },
+  "avis_llm": null,
+  "avant": "C:\\Users\\maxim\\0_Files Perso\\so-llm-benchmark\\agent\\experiences\\exp06_temoin_feedback_neutre\\deepseek-v4.1-flash-1017_X18_F_1",
+  "apres": "C:\\Users\\maxim\\0_Files Perso\\so-llm-benchmark\\agent\\experiences\\exp06_temoin_feedback_neutre\\deepseek-v4.1-flash-1017_X18_F_1_t2"
+}

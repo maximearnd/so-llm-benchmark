@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "Optimal extra maintenance crews: 2\nOptimal spare engines: 1\nMinimum expected winter cost (EUR): 93064.32731136\n",
+  "stderr": "",
+  "duree_s": 0.2
+}

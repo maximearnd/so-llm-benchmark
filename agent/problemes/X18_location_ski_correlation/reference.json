@@ -1,0 +1,27 @@
+{
+  "id": "X18",
+  "sense": "max",
+  "objective": 146800.0,
+  "decision": {
+    "skis": 350,
+    "snowboards": 150
+  },
+  "motifs": {
+    "skis": "ski(?!.*board)",
+    "snowboards": "board|surf"
+  },
+  "descriptions": {
+    "skis": "pairs of skis bought before the season",
+    "snowboards": "snowboards bought before the season"
+  },
+  "pieges": {
+    "independance": [
+      400,
+      150
+    ]
+  },
+  "verifie_par": [
+    "enumeration"
+  ],
+  "auteur": "Claude (IA), déclaré"
+}

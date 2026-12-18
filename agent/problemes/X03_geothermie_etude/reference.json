@@ -1,0 +1,31 @@
+{
+  "id": "X03",
+  "sense": "max",
+  "objective": 201000.0,
+  "decision": {
+    "etude": 1,
+    "forer_si_favorable": 1,
+    "forer_si_defavorable": 0,
+    "stimuler": 0
+  },
+  "motifs": {
+    "etude": "^(?!.*(after|if|when|given)).*(survey|seismic|commission)",
+    "forer_si_favorable": "(?<!un)favou?rable|positive",
+    "forer_si_defavorable": "unfavou?rable|negative",
+    "stimuler": "stimul"
+  },
+  "pieges": {
+    "bayes_inverse": "l'étude paraît ne pas valoir son coût",
+    "stimulation_sans_probabilite": "stimuler = 1"
+  },
+  "descriptions": {
+    "etude": "commission the seismic survey (1 yes, 0 no)",
+    "forer_si_favorable": "drill (1) or sell (0) after a favourable report",
+    "forer_si_defavorable": "drill (1) or sell (0) after an unfavourable report",
+    "stimuler": "stimulate a poor well (1 yes, 0 no)"
+  },
+  "verifie_par": [
+    "enumeration"
+  ],
+  "auteur": "Claude (IA), déclaré"
+}

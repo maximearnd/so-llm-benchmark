@@ -1,0 +1,102 @@
+[
+  {
+    "cas": "deepseek-v4.1-flash-1017_X03_B_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": null,
+    "etat_apres": null,
+    "regret_avant": null,
+    "regret_apres": null
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X04_B_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": null,
+    "etat_apres": null,
+    "regret_avant": null,
+    "regret_apres": null
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X05_B_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": null,
+    "etat_apres": null,
+    "regret_avant": null,
+    "regret_apres": null
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X06_B_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": null,
+    "etat_apres": null,
+    "regret_avant": null,
+    "regret_apres": null
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X07_B_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": null,
+    "etat_apres": null,
+    "regret_avant": null,
+    "regret_apres": null
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X08_B_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": null,
+    "etat_apres": null,
+    "regret_avant": null,
+    "regret_apres": null
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X09_B_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": null,
+    "etat_apres": null,
+    "regret_avant": null,
+    "regret_apres": null
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X10_B_1_t2",
+    "verdict": "ameliore",
+    "source": "metriques",
+    "verdict_llm": null,
+    "etat_avant": "inexploitable",
+    "etat_apres": "juste",
+    "regret_avant": null,
+    "regret_apres": 0.0
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X11_B_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": null,
+    "etat_apres": null,
+    "regret_avant": null,
+    "regret_apres": null
+  },
+  {
+    "cas": "deepseek-v4.1-flash-1017_X12_B_1",
+    "verdict": "inchange",
+    "source": "agent",
+    "verdict_llm": null,
+    "etat_avant": null,
+    "etat_apres": null,
+    "regret_avant": null,
+    "regret_apres": null
+  }
+]

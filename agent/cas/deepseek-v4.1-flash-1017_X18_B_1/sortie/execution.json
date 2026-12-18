@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "Buy skis: 350\nBuy snowboards: 150\nExpected profit: 146800.0\n",
+  "stderr": "",
+  "duree_s": 0.4
+}

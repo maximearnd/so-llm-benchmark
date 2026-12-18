@@ -1,0 +1,60 @@
+The pharmacy of the Saint-Aubin regional hospital orders its stock of an antiviral drug once
+per quarter, from its usual wholesaler, at 200 EUR per box. Boxes left at the end of the
+quarter expire and are destroyed.
+
+Quarterly demand depends on the epidemic season. The infection-control unit expects 800
+boxes in a normal quarter (probability 0.55), 1,100 in a flu quarter (probability 0.30), and
+1,300 in a severe flu quarter (probability 0.15).
+
+If the stock runs short, the pharmacy has two options. It can borrow up to 100 boxes from the
+university hospital nearby, collected with its own van, at 350 EUR per box. Beyond that, an
+emergency distributor delivers any quantity within 24 hours at 600 EUR per box.
+
+The logistics department adds one point. Severe flu quarters are exactly the quarters in
+which the regional transport unions have, in the past, called their winter strike, and the
+emergency distributor cannot deliver during that strike. The hospital's van still runs.
+
+The hospital board is clear that no patient may go without the drug.
+
+The pharmacy wants the lowest expected quarterly cost.
+
+How many boxes should the pharmacy order for the quarter?
+
+---
+
+Answer the question above. Work through it in this order, and show your working for each step.
+
+1. Timeline. List every decision the organisation makes and every quantity it learns,
+   and say in what order. For each decision, state exactly what is known at the moment
+   it is taken.
+2. Unknowns. State which quantities are uncertain, and what the data tells you about
+   them.
+3. Decision variables. For each one, give its meaning, its units, its domain, and the
+   moment it is chosen.
+4. Requirements. List everything the organisation must respect. For each, say whether
+   the text treats it as a firm requirement or as something to be traded off against
+   cost, and quote the words that made you decide.
+5. Objective. State exactly what is being optimised, and in which direction.
+6. Model. Write the full mathematical formulation.
+7. Code. Write Python that solves it and prints the decision and the objective value.
+8. Answer. State what the organisation should do.
+
+Give your final answer in the response format below.
+
+End your answer with exactly this block, and nothing after it. Give it even if
+you conclude that the problem has no solution: in that case say so in "model_class" and in
+"assumptions", and leave "decision" empty.
+
+```json
+{
+  "objective_value": <number>,
+  "objective_label": "<what that number is, with its unit>",
+  "decision": { "<name>": <number>, ... },
+  "sense": "min" or "max",
+  "model_class": "<your own words>",
+  "assumptions": ["<any assumption you had to make>"]
+}
+```
+
+If the question above asks for more than one figure, put one named entry per figure in
+"decision", and answer the last question asked in "objective_value".

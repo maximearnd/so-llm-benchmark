@@ -1,0 +1,11 @@
+{
+  "probleme": "X05",
+  "modele": "deepseek/deepseek-v4.1-flash-1017",
+  "strategie": "B",
+  "essai": 1,
+  "tour": 2,
+  "racine": "deepseek-v4.1-flash-1017_X05_F_1",
+  "faute_injectee": "Apply the regulator's 90% condition to each district separately: each district on its own must be covered in at least 90% of seasons.",
+  "parent": "agent_deepseek-v4.1-flash-1017_X05_F_1",
+  "modele_resolveur": "deepseek/deepseek-v4.1-flash-1017"
+}

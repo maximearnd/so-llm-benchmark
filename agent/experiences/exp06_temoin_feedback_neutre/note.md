@@ -1,0 +1,1 @@
+Témoin de l'itération 3 : mêmes réponses fautives, mais feedback neutre (aucun diagnostic). Mesure ce que le simple nouvel essai corrige sans l'agent (le nouvel essai ne contient plus la consigne fautive).

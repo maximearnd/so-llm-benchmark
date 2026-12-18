@@ -1,0 +1,1 @@
+Itération 3 : X17-X19 (ventes censurées, corrélation en mots, fil de mails) en A et B ; 6 fautes injectées (X03, X05, X09, X14, X17, X18) pour mesurer le rappel de l'agent. Instructions v3.

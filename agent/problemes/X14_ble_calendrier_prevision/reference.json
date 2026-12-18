@@ -1,0 +1,25 @@
+{
+  "id": "X14",
+  "sense": "max",
+  "objective": 5428.8888888888905,
+  "decision": {
+    "hectares": 77.77777777777777,
+    "irrigation_si_prevision_seche": 77.77777777777777,
+    "irrigation_si_prevision_humide": 0
+  },
+  "motifs": {
+    "hectares": "^(?!.*irrig).*(hect|sow|plant|area|wheat)",
+    "irrigation_si_prevision_seche": "irrig.*dry|dry.*irrig",
+    "irrigation_si_prevision_humide": "irrig.*wet|wet.*irrig",
+    "_un_seul_nombre": "irrig"
+  },
+  "descriptions": {
+    "hectares": "hectares sown",
+    "irrigation_si_prevision_seche": "hectares irrigated if the forecast says dry spring",
+    "irrigation_si_prevision_humide": "hectares irrigated if the forecast says wet spring"
+  },
+  "verifie_par": [
+    "enumeration"
+  ],
+  "auteur": "Claude (IA), déclaré"
+}

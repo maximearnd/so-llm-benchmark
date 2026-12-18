@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "Hectares sown if forecast dry: 77.77777776747178\nHectares irrigated if forecast dry: 77.77777776744972\nHectares sown if forecast wet: 77.77777777178841\nHectares irrigated if forecast wet: 2.2787104143352147e-11\nMaximum expected profit: 5428.888888441109\n",
+  "stderr": "",
+  "duree_s": 2.6
+}

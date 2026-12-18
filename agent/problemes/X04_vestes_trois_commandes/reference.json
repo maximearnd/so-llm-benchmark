@@ -1,0 +1,25 @@
+{
+  "id": "X04",
+  "sense": "max",
+  "objective": 62091.0,
+  "decision": {
+    "septembre": 1100,
+    "novembre_si_500": 200,
+    "novembre_si_300": 0
+  },
+  "motifs": {
+    "septembre": "sept|first|initial|round.?1|order_?1",
+    "novembre_si_500": "(nov|second|round.?2|order_?2).*500|500.*(nov|second)|(nov|second).*(high)",
+    "novembre_si_300": "(nov|second|round.?2|order_?2).*300|300.*(nov|second)|(nov|second).*(low)",
+    "_un_seul_nombre": "nov|second"
+  },
+  "descriptions": {
+    "septembre": "jackets ordered in September",
+    "novembre_si_500": "jackets ordered end of November if Oct-Nov demand was 500",
+    "novembre_si_300": "jackets ordered end of November if Oct-Nov demand was 300"
+  },
+  "verifie_par": [
+    "programmation dynamique exhaustive"
+  ],
+  "auteur": "Claude (IA), déclaré"
+}

@@ -1,0 +1,48 @@
+{
+  "cas": "deepseek-v4.1-flash-1017_X18_A_1",
+  "date": "2026-12-18T19:24:49",
+  "infos": {
+    "probleme": "X18",
+    "modele": "deepseek/deepseek-v4.1-flash-1017",
+    "strategie": "A",
+    "essai": 1,
+    "tour": 1,
+    "racine": "deepseek-v4.1-flash-1017_X18_A_1",
+    "modele_resolveur": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  "modele_agent": null,
+  "echecs": [],
+  "controles": [
+    {
+      "nom": "json_present",
+      "code": "FORMAT",
+      "ok": true,
+      "preuve": "Bloc JSON final présent et complet."
+    },
+    {
+      "nom": "code_present",
+      "code": "FORMAT",
+      "ok": null,
+      "preuve": "Le prompt ne demande pas de code."
+    },
+    {
+      "nom": "code_tourne",
+      "code": "EXEC",
+      "ok": null,
+      "preuve": "Pas de code à exécuter."
+    },
+    {
+      "nom": "e10_valeur_annoncee_imprimee",
+      "code": "E10",
+      "ok": null,
+      "preuve": "Non applicable (pas de code qui tourne ou pas de valeur annoncée)."
+    },
+    {
+      "nom": "questions_toutes_repondues",
+      "code": "E8",
+      "ok": null,
+      "preuve": "Une seule question."
+    }
+  ],
+  "feedback": null
+}

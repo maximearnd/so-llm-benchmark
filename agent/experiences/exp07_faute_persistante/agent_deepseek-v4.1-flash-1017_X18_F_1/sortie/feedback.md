@@ -1,0 +1,5 @@
+No automatic-check failures.
+
+1. The stochastic demand model contradicts the problem’s snow correlation and probability statements. The problem says: “Seasons are good 60% of the time” and “when the season is good it is good for both, and when it is poor it is poor for both.” Your answer instead says: “I read the demand table as giving four equally likely combinations … each with probability \(1/4\),” and the code uses `scenarios = [(400, 150), (400, 90), (250, 150), (250, 90)]` with `prob = 0.25`. This introduces mixed good/poor seasons that the text rules out and uses the wrong probabilities. As a result, the second-stage variables, expected profit, and purchase decision are for a different problem. Rebuild the model using only the joint demand outcomes allowed by the text and the stated 60% good-season probability, then re-solve.
+
+Please correct the model, correct the code, re-run it, and return the same final JSON block as before.

@@ -1,0 +1,26 @@
+{
+  "id": "X07",
+  "sense": "max",
+  "objective": 73550.0,
+  "decision": {
+    "modules": 5
+  },
+  "valeur": {
+    "libelle": "EVPI",
+    "attendue": 16800.0,
+    "tolerance": 0.01
+  },
+  "motifs": {
+    "modules": "module|stand|grand"
+  },
+  "pieges": {
+    "ws_continu": 13740.0
+  },
+  "descriptions": {
+    "modules": "grandstand modules booked in March"
+  },
+  "verifie_par": [
+    "enumeration"
+  ],
+  "auteur": "Claude (IA), déclaré"
+}

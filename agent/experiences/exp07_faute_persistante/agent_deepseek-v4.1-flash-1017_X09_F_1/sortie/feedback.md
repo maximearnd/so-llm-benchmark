@@ -1,0 +1,6 @@
+One modelling problem must be fixed:
+
+- You allow emergency distributor supply in the severe-flu state, but the text says severe flu quarters are exactly the strike periods when the emergency distributor cannot deliver: “Severe flu quarters are exactly the quarters in which the regional transport unions have, in the past, called their winter strike, and the emergency distributor cannot deliver during that strike. The hospital's van still runs.”  
+  Your model has \(e_s\ge 0\) for all states, and your assumptions explicitly say “any remaining shortage is obtained through the 600 EUR per box emergency recourse in all demand states.” That contradicts the text. In the severe state, only borrowing via the van is available, so the severe-state recourse must be reconsidered under that restriction, including the no-patient-without-drug requirement. Your stated \(Q=1000\) calculation also uses “\(200\cdot600\)” in the severe state, i.e. emergency supply during the strike.
+
+Please correct the model and code so that the severe-flu/strike state cannot use the emergency distributor, re-solve, and return the same final JSON block.

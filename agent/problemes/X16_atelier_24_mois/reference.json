@@ -1,0 +1,18 @@
+{
+  "id": "X16",
+  "sense": "max",
+  "objective": 9865.15625,
+  "decision": {
+    "heures": 598
+  },
+  "motifs": {
+    "heures": "hour|capacit|reserv"
+  },
+  "descriptions": {
+    "heures": "machine hours reserved"
+  },
+  "verifie_par": [
+    "enumeration (pas d'une heure)"
+  ],
+  "auteur": "Claude (IA), déclaré"
+}

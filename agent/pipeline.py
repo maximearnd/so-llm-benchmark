@@ -151,7 +151,9 @@ def boucler(dossier, tours=1, avec_juge_llm=None):
         cas = analyser(courant)
         if reglages.MARQUEUR_RIEN_A_CORRIGER in cas["feedback"]:
             # l'agent n'a rien trouvé : la réponse reste celle du tour courant
-            j = {"verdict": "inchange", "source": "agent", "avant": dossier, "apres": courant}
+            m = _juge.metriques(cas)   # pour le bilan : l'état de la réponse laissée telle quelle
+            j = {"verdict": "inchange", "source": "agent", "avant": dossier, "apres": courant,
+                 "metriques_avant": m, "metriques_apres": m}
             _ecrire(courant, "jugement.json", j)
             jugements.append(j)
             break

@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "Reconstructed demands: [240, 310, 275, 360, 220, 330, 295, 380, 260, 345, 300, 405]\nOptimal Q: 330\nTotal profit across scenarios: 23210\nExpected profit per game: 1934.1666666666667\n",
+  "stderr": "",
+  "duree_s": 0.1
+}

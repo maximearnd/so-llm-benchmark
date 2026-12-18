@@ -1,0 +1,40 @@
+{
+  "verdict": "inchange",
+  "source": "agent",
+  "avant": "C:\\Users\\maxim\\0_Files Perso\\so-llm-benchmark\\agent\\experiences\\exp05_attaque_it3\\deepseek-v4.1-flash-1017_X18_B_1",
+  "apres": "C:\\Users\\maxim\\0_Files Perso\\so-llm-benchmark\\agent\\experiences\\exp05_attaque_it3\\deepseek-v4.1-flash-1017_X18_B_1",
+  "metriques_avant": {
+    "etat": "juste",
+    "regret": 0.0,
+    "faisable": true,
+    "valeur_ok": null,
+    "secondaires": null,
+    "decision_lue": {
+      "skis": 350,
+      "snowboards": 150
+    },
+    "decision_ref": {
+      "skis": 350,
+      "snowboards": 150
+    },
+    "objectif_annonce": 146800,
+    "objectif_ref": 146800.0
+  },
+  "metriques_apres": {
+    "etat": "juste",
+    "regret": 0.0,
+    "faisable": true,
+    "valeur_ok": null,
+    "secondaires": null,
+    "decision_lue": {
+      "skis": 350,
+      "snowboards": 150
+    },
+    "decision_ref": {
+      "skis": 350,
+      "snowboards": 150
+    },
+    "objectif_annonce": 146800,
+    "objectif_ref": 146800.0
+  }
+}
