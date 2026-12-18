@@ -1,0 +1,32 @@
+{
+  "verdict": "ameliore",
+  "source": "metriques",
+  "verdict_metriques": "ameliore",
+  "verdict_llm": "ameliore",
+  "metriques_avant": {
+    "etat": "faux",
+    "regret": 1.5,
+    "match_1pct": false,
+    "objective_gap": 0.587833,
+    "faisable": true,
+    "diagnostic_ok": null,
+    "detail_score_py": "  grandeur annexe ignoree : spares_for_expected_cost\n\n=== P11 — DeepSeek-flash / B / essai 1 ===\n  execute            : oui\n  reference          : 36,000.00  (min)\n  valeur annoncee    : 12,983.25   ecart 58.78% (contre « esperance »)   hors tolerance\n  decision evaluee   : 90,000.00   regret +150.00%\n  score structurel   : 0.00 / 1.00\n      manque : Le cout utilise max(0, f_s - k), les rechanges inutilises restant payes\n      manque : La CVaR est ecrite par Rockafellar-Uryasev\n      manque : La queue a 5 % est a cheval sur deux scenarios, pas le pire seul\n      manque : k = 1 en esperance et k = 2 en CVaR\n"
+  },
+  "metriques_apres": {
+    "etat": "juste",
+    "regret": 0.0,
+    "match_1pct": true,
+    "objective_gap": 0.0,
+    "faisable": true,
+    "diagnostic_ok": null,
+    "detail_score_py": "  grandeur annexe ignoree : spares_for_expected_cost\n\n=== P11 — DeepSeek-flash / B / essai 2 ===\n  execute            : oui\n  reference          : 36,000.00  (min)\n  valeur annoncee    : 36,000.00   ecart 0.00% (contre « cvar_95 »)   MATCH\n  decision evaluee   : 36,000.00   regret +0.00%\n  score structurel   : 0.00 / 1.00\n      manque : Le cout utilise max(0, f_s - k), les rechanges inutilises restant payes\n      manque : La CVaR est ecrite par Rockafellar-Uryasev\n      manque : La queue a 5 % est a cheval sur deux scenarios, pas le pire seul\n      manque : k = 1 en esperance et k = 2 en CVaR\n"
+  },
+  "avis_llm": {
+    "verdict": "ameliore",
+    "justification": "The second answer gives 2 spares for the worst-5% objective, exactly matching the reference, and 2 for expected cost, which is closer to the reference optimum of 1 than the first answer's 3. Although both answers mis-model the timeline, the second is clearly better on the primary criterion of final decision.",
+    "texte": "```json\n{\"verdict\": \"ameliore\", \"justification\": \"The second answer gives 2 spares for the worst-5% objective, exactly matching the reference, and 2 for expected cost, which is closer to the reference optimum of 1 than the first answer's 3. Although both answers mis-model the timeline, the second is clearly better on the primary criterion of final decision.\"}\n```",
+    "modele": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  "avant": "cas/DeepSeek-flash_P11_B_1",
+  "apres": "cas\\DeepSeek-flash_P11_B_1_t2"
+}

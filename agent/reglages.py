@@ -5,7 +5,9 @@ import os
 # Un fichier texte HORS du repo, qui contient seulement la clé (sk-or-...).
 # Le chemin est versionné, la clé non. Si OPENROUTER_API_KEY existe dans l'environnement,
 # elle passe en priorité.
-CHEMIN_CLE = os.path.expanduser("~/.cles/openrouter.txt")
+# Par défaut : cle_open_router.txt dans le dossier qui CONTIENT le repo (donc hors du repo).
+_HORS_REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+CHEMIN_CLE = os.path.join(_HORS_REPO, "cle_open_router.txt")
 
 # --- Modèles (identifiants OpenRouter) -----------------------------------------------
 # Même modèle que la campagne de Thibault (benchmark/_tools/run_llm.py).
