@@ -1,0 +1,29 @@
+{
+  "problem": "P05",
+  "llm": "DeepSeek-flash",
+  "strategy": "C",
+  "run": 1,
+  "executes": true,
+  "reported_objective": 0,
+  "decision": {},
+  "structure": {},
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "infeasible stochastic linear program",
+  "_label_objectif": "no finite objective value because no feasible plan exists; 0 is a placeholder",
+  "_hypotheses": [
+    "The weekly production volumes 48,000, 62,000, and 75,000 litres are treated as exact scenario totals for modelling.",
+    "All produced milk must be delivered to the plant; there is no storage, dumping, or alternative buyer.",
+    "The plant limit of 70,000 litres per week is a firm upper bound.",
+    "In the wet scenario, 75,000 litres exceed the plant limit of 70,000 litres, so no capacity vector can satisfy all firm requirements.",
+    "The reported objective_value is 0 only as a placeholder; there is no finite optimal objective value."
+  ],
+  "_parse": "ok",
+  "_tours": 2,
+  "_cout_usd": 0.009535,
+  "_trace": "traces\\P05_1",
+  "_controles_echoues": [
+    "valeur_annoncee_imprimee"
+  ]
+}

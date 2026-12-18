@@ -1,0 +1,27 @@
+{
+  "problem": "X13",
+  "llm": "DeepSeek-flash",
+  "strategy": "C",
+  "run": 1,
+  "executes": true,
+  "reported_objective": null,
+  "decision": {},
+  "structure": {},
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "Infeasible integer robust procurement model with hard budget and worst-case no-shortage constraints",
+  "_label_objectif": "No feasible objective value; the minimum no-shortage purchase would cost 608000 EUR but violates the 600000 EUR budget",
+  "_hypotheses": [
+    "The hospital starts with zero existing intensive-care ventilators unless stated otherwise.",
+    "The no-patient-left-without-a-ventilator rule is a hard worst-case requirement covering all listed winter scenarios, not an expected-value or probabilistic target.",
+    "Ventilator purchases must be integer and made before the winter severity is known.",
+    "The army lends exactly 2 ventilators only when the peak exceeds 20 patients, and no other surge source is available.",
+    "The annual equipment budget cannot be exceeded."
+  ],
+  "_parse": "ok",
+  "_tours": 2,
+  "_cout_usd": 0.00463,
+  "_trace": "traces\\X13_1",
+  "_controles_echoues": []
+}

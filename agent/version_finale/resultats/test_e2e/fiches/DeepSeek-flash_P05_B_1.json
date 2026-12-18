@@ -1,0 +1,28 @@
+{
+  "problem": "P05",
+  "llm": "DeepSeek-flash",
+  "strategy": "B",
+  "run": 1,
+  "executes": true,
+  "reported_objective": 0,
+  "decision": {},
+  "structure": {},
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "infeasible stochastic linear program",
+  "_label_objectif": "no finite optimum because the requirements are infeasible",
+  "_hypotheses": [
+    "The scenario totals 48,000, 62,000, and 75,000 litres are treated as exact weekly production volumes for modelling.",
+    "All produced milk must be delivered to the plant; no dumping, storage, or alternative buyer is allowed.",
+    "The plant's 70,000 litre weekly absorption limit is a firm upper bound.",
+    "Costs are per week and proportional to contracted capacity and volumes moved; season length would multiply all costs equally and does not affect feasibility."
+  ],
+  "_parse": "ok",
+  "_tours": 1,
+  "_cout_usd": 0.005045,
+  "_trace": "traces\\P05_1",
+  "_controles_echoues": [
+    "valeur_annoncee_imprimee"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "problem": "X05",
+  "llm": "DeepSeek-flash",
+  "strategy": "agent",
+  "run": 1,
+  "executes": true,
+  "reported_objective": 474400,
+  "decision": {
+    "Nordbach": 6,
+    "Sudrain": 10
+  },
+  "structure": {},
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "Two-stage stochastic integer program with a joint chance/service constraint",
+  "_label_objectif": "Expected total cost in EUR (purchases plus expected emergency rentals)",
+  "_hypotheses": [
+    "The listed scenario probabilities are used for both the expected cost and the 90% service condition.",
+    "Generators are indivisible integer units and unused purchased generators have no salvage value.",
+    "Emergency rentals cover every realized shortage at 45,000 EUR per missing generator for the season."
+  ],
+  "_parse": "ok",
+  "_tours": 1,
+  "_cout_usd": 0.007388,
+  "_trace": "traces\\X05_1",
+  "_controles_echoues": []
+}

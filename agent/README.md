@@ -1,5 +1,7 @@
 # Bonus : agent correctif
 
+> **Version à rendre : [`version_finale/`](version_finale/README.md).** Le reste de ce dossier est l'atelier de mise au point (prototype, campagne d'attaque, expériences).
+
 Boucle de la slide 14 du brief : le LLM formule, son code tourne, des contrôles SO le vérifient, un agent rédige le retour, le LLM corrige, un juge dit si c'est mieux.
 Objectifs et barème : [docs/bonus_agent/bonus_agent_objectifs_et_marche_a_suivre.pdf](../docs/bonus_agent/bonus_agent_objectifs_et_marche_a_suivre.pdf).
 

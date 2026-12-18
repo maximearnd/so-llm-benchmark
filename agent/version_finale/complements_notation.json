@@ -1,0 +1,38 @@
+{
+  "_doc": "Compléments de notation pour notre banque, lus par notation.py seulement (jamais par la boucle). Ajoutés en mémoire à score.py, sans modifier les fichiers de benchmark/.",
+  "alias": {
+    "_doc": "Noms de décision absents de benchmark/_tools/alias.json, même format.",
+    "P14": {
+      "expected_cost_minimizing_bottled_water_m3": "chargement_m3",
+      "expected_cost_bottled_water_m3": "chargement_m3",
+      "_ignorer": [
+        "bottled_water_to_avoid_airdrop_m3"
+      ]
+    }
+  },
+  "objectifs_acceptes": {
+    "_doc": "Chiffrages légitimes en plus de benchmark/_tools/notation.json.",
+    "P14": {
+      "ecart_plan_garanti_moins_stochastique": 1680.0
+    }
+  },
+  "decisions_secondaires": {
+    "_doc": "score.py ne note qu'une décision par carte ; ces cartes en demandent deux. La clé de la réponse est trouvée par le motif (regex) ; la valeur doit égaler 'attendu' à 'tolerance' près ; absente = fausse.",
+    "P11": [
+      {
+        "nom": "rechanges_esperance",
+        "motif": "expect|mean|average|esperance|risk.?neutral",
+        "attendu": 1,
+        "tolerance": 0.5
+      }
+    ],
+    "P14": [
+      {
+        "nom": "plan_garanti_m3",
+        "motif": "no.?airdrop|guarant|without.?airdrop|no.?drop|avoid.?airdrop",
+        "attendu": 340,
+        "tolerance": 1.0
+      }
+    ]
+  }
+}
