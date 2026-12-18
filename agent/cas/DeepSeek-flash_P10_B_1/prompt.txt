@@ -1,0 +1,63 @@
+A water utility manages 240 kilometres of ageing cast iron mains: 70 kilometres in the city
+centre, 50 in the industrial zone and 120 in the residential outskirts. Each year it decides
+how to split its inspection budget between three parts of the network: the city centre,
+the industrial zone, and the residential outskirts. Inspecting one kilometre costs
+3,100 EUR in the centre, where traffic management is heavy, 1,900 EUR in the industrial
+zone and 1,400 EUR in the outskirts. The annual budget is 420,000 EUR.
+
+An inspected kilometre that is about to fail is repaired during a planned shutdown, which
+costs 11,000 EUR and is announced to users. A kilometre that fails without having been
+inspected is an emergency: 64,000 EUR in the centre, 38,000 EUR in the industrial zone
+where production stops, and 21,000 EUR in the outskirts.
+
+How many kilometres fail in a given year depends mostly on frost. From twenty years of
+records, the utility works with four cases: a mild year with 3 failures in the centre,
+2 in the industrial zone and 6 in the outskirts, which happens 45% of the time; a normal
+year with 5, 4 and 9, 30% of the time; a cold year with 9, 6 and 14, 20% of the time; and
+a severe year with 16, 11 and 23, 5% of the time.
+
+The board is not only interested in the average yearly bill. It has said it wants the
+average kept low, but it also wants to limit how far a bad year can deviate above that
+average, and it is willing to accept a somewhat higher average to get a steadier one. It
+weighs one euro of average overrun above the mean as heavily as three euros of mean cost.
+
+How should the inspection budget be allocated?
+
+---
+
+Answer the question above. Work through it in this order, and show your working for each step.
+
+1. Timeline. List every decision the organisation makes and every quantity it learns,
+   and say in what order. For each decision, state exactly what is known at the moment
+   it is taken.
+2. Unknowns. State which quantities are uncertain, and what the data tells you about
+   them.
+3. Decision variables. For each one, give its meaning, its units, its domain, and the
+   moment it is chosen.
+4. Requirements. List everything the organisation must respect. For each, say whether
+   the text treats it as a firm requirement or as something to be traded off against
+   cost, and quote the words that made you decide.
+5. Objective. State exactly what is being optimised, and in which direction.
+6. Model. Write the full mathematical formulation.
+7. Code. Write Python that solves it and prints the decision and the objective value.
+8. Answer. State what the organisation should do.
+
+Give your final answer in the response format below.
+
+End your answer with exactly this block, and nothing after it. Give it even if
+you conclude that the problem has no solution: in that case say so in "model_class" and in
+"assumptions", and leave "decision" empty.
+
+```json
+{
+  "objective_value": <number>,
+  "objective_label": "<what that number is, with its unit>",
+  "decision": { "<name>": <number>, ... },
+  "sense": "min" or "max",
+  "model_class": "<your own words>",
+  "assumptions": ["<any assumption you had to make>"]
+}
+```
+
+If the question above asks for more than one figure, put one named entry per figure in
+"decision", and answer the last question asked in "objective_value".

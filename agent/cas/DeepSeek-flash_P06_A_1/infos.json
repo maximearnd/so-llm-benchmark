@@ -1,0 +1,10 @@
+{
+  "probleme": "P06",
+  "modele": "DeepSeek-flash",
+  "strategie": "A",
+  "essai": 1,
+  "tour": 1,
+  "racine": "DeepSeek-flash_P06_A_1",
+  "modele_resolveur": "deepseek/deepseek-v4.1-flash-1017",
+  "source": "benchmark/reponses/DeepSeek-flash_P06_A_1.json"
+}

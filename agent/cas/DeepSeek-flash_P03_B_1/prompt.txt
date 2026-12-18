@@ -1,0 +1,56 @@
+Topolev operates a fleet of survey drones for cadastral mapping. The flying season runs
+from April to September, in a mountain area where the company has no supplier nearby.
+
+Rotor arms are the part that breaks. Before the season opens, the company orders spares
+from the manufacturer at 95 EUR each, delivered to the base. During the season, a broken
+arm has to be replaced from stock; if the stock is empty, the arm is ordered by express
+courier at 310 EUR. Spares left on the shelf at the end of September are returned to the
+manufacturer, who takes them back at 20 EUR each, since they are specific to one drone
+model and a new version is announced.
+
+Over the past seasons, the number of arms broken in a season has been either 2, 4 or 6.
+Four breakages is clearly the most common case, observed about half the time; two and six
+each account for about a quarter of the seasons.
+
+The operations manager orders the spares in March.
+
+How many spare arms should she order to minimise the expected cost of the season?
+
+---
+
+Answer the question above. Work through it in this order, and show your working for each step.
+
+1. Timeline. List every decision the organisation makes and every quantity it learns,
+   and say in what order. For each decision, state exactly what is known at the moment
+   it is taken.
+2. Unknowns. State which quantities are uncertain, and what the data tells you about
+   them.
+3. Decision variables. For each one, give its meaning, its units, its domain, and the
+   moment it is chosen.
+4. Requirements. List everything the organisation must respect. For each, say whether
+   the text treats it as a firm requirement or as something to be traded off against
+   cost, and quote the words that made you decide.
+5. Objective. State exactly what is being optimised, and in which direction.
+6. Model. Write the full mathematical formulation.
+7. Code. Write Python that solves it and prints the decision and the objective value.
+8. Answer. State what the organisation should do.
+
+Give your final answer in the response format below.
+
+End your answer with exactly this block, and nothing after it. Give it even if
+you conclude that the problem has no solution: in that case say so in "model_class" and in
+"assumptions", and leave "decision" empty.
+
+```json
+{
+  "objective_value": <number>,
+  "objective_label": "<what that number is, with its unit>",
+  "decision": { "<name>": <number>, ... },
+  "sense": "min" or "max",
+  "model_class": "<your own words>",
+  "assumptions": ["<any assumption you had to make>"]
+}
+```
+
+If the question above asks for more than one figure, put one named entry per figure in
+"decision", and answer the last question asked in "objective_value".

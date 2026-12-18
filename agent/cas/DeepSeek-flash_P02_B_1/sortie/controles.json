@@ -1,0 +1,26 @@
+[
+  {
+    "nom": "json_present",
+    "code": "FORMAT",
+    "ok": true,
+    "preuve": "Bloc JSON final présent et complet."
+  },
+  {
+    "nom": "code_present",
+    "code": "FORMAT",
+    "ok": true,
+    "preuve": "Code Python présent."
+  },
+  {
+    "nom": "code_tourne",
+    "code": "EXEC",
+    "ok": true,
+    "preuve": "Le code tourne (0.1 s)."
+  },
+  {
+    "nom": "e10_valeur_annoncee_imprimee",
+    "code": "E10",
+    "ok": true,
+    "preuve": "La valeur annoncée 67991 est bien imprimée par le code."
+  }
+]

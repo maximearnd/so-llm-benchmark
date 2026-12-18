@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "True Optimization terminated successfully. (HiGHS Status 7: Optimal)\nx_C, x_I, x_O = [70. 50.  0.]\nq = [     0.      0. 160350. 481350.]\nmean cost = 610650.0\nobjective = 779062.5\n",
+  "stderr": "",
+  "duree_s": 0.8
+}

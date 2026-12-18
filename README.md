@@ -37,6 +37,8 @@ Le brief complet : [docs/brief/SO_mini_challenge_slides_1.pdf](docs/brief/SO_min
 │   ├── prompts/         ← les 45 prompts générés (15 problèmes × 3 stratégies)
 │   └── reponses/        ← réponses des LLM, brutes, code rendu, fiches notées
 │
+├── agent/               ← bonus : agent correctif (pipeline.ipynb), voir agent/README.md
+│
 └── rapport/             ← le rapport final du 28/02 (10 pages max)
 ```
 

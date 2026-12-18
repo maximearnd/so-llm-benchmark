@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "forward_blocks = 18\nobjective_CVaR95_EUR = 2124000.0\n",
+  "stderr": "",
+  "duree_s": 0.1
+}

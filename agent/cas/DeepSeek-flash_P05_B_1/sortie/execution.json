@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "xN, xH, xV, xT = 41.25 22.5 11.25 33.75\nFontbelle via hill by scenario = [ 7.2   9.3  11.25]\nCapacity cost EUR/week = 26775.0\nExpected variable cost EUR/week = 1722.825\nExpected total cost EUR/week = 28497.825\n",
+  "stderr": "",
+  "duree_s": 0.7
+}

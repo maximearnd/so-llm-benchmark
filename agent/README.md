@@ -1,0 +1,58 @@
+# Bonus : agent correctif
+
+Boucle de la slide 14 du brief : le LLM formule, son code tourne, des contrôles SO le vérifient, un agent rédige le retour, le LLM corrige, un juge dit si c'est mieux.
+Objectifs et barème : [docs/bonus_agent/bonus_agent_objectifs_et_marche_a_suivre.pdf](../docs/bonus_agent/bonus_agent_objectifs_et_marche_a_suivre.pdf).
+
+## Démarrer
+
+1. Mettre la clé OpenRouter dans un fichier texte **hors du repo** : `~/.cles/openrouter.txt` (seulement la clé). Autre chemin : changer `CHEMIN_CLE` dans `reglages.py`.
+2. `pip install -r requirements.txt` (RSOME sert au code rendu par les LLM et à `score.py`).
+3. Ouvrir `agent/pipeline.ipynb` et lancer les cellules dans l'ordre.
+
+## Ce qu'on modifie, et où
+
+| Quoi | Fichier |
+|---|---|
+| Instructions de l'agent correctif | `instructions/agent_correctif.md` |
+| Instructions du juge | `instructions/juge.md` |
+| Contrôles automatiques | `controles.py` : écrire une fonction, l'ajouter à `CONTROLES` |
+| Modèles, clé, délais, seuils, contrôles désactivés | `reglages.py` |
+
+Dans les `.md`, les champs `{enonce}`, `{reponse}`, `{controles}` (agent) et `{enonce}`, `{reference}`, `{reponse_avant}`, `{reponse_apres}` (juge) sont remplis par la pipeline. Une accolade littérale s'écrit `{{` `}}`.
+
+## Les fichiers
+
+| Fichier | Rôle |
+|---|---|
+| `pipeline.ipynb` | point d'entrée |
+| `pipeline.py` | `analyser`, `reessayer`, `juger`, `boucler` |
+| `controles.py` | les contrôles SO |
+| `juge.py` | jugement avant / après : métriques de `score.py`, puis juge LLM |
+| `execution.py` | extraction du JSON et du code, exécution avec délai |
+| `llm.py` | l'appel OpenRouter |
+| `reglages.py` | tous les réglages |
+| `convertir_campagne.py` | `benchmark/reponses/` vers `cas/` |
+| `cas/` | un dossier par réponse de LLM, avec sa `sortie/` |
+
+## Un dossier de cas
+
+```
+cas/<nom>/
+  prompt.txt          énoncé envoyé au résolveur (obligatoire)
+  reponse.md          sa réponse (obligatoire)
+  infos.json          probleme (P01..P15), modele, strategie, tour
+  conversation.json   historique, à partir du tour 2
+  sortie/             controles.json, feedback.md, rapport.json, jugement.json, ...
+```
+
+Le tour suivant d'un cas s'appelle `<nom>_t2`, `<nom>_t3`...
+
+## Règle d'étanchéité
+
+L'agent et les contrôles ne lisent jamais la référence (`reference.*`, `results.json`, `grille.json`, `alias.json`, `metadata.yaml`), sinon ils ne marcheront pas sur un problème inconnu. Seul le juge la lit, puisqu'il sert à évaluer.
+
+## Limites connues
+
+- Le code des LLM tourne en local dans un sous-processus avec un délai maximal (`-I`, dossier temporaire). Ce n'est pas un vrai bac à sable.
+- Les réponses en stratégie A ne contiennent pas de code : le contrôle `code_present` échoue sur elles. À désactiver si l'on part de A.
+- Le contrôle E10 cherche la valeur annoncée parmi les nombres imprimés par le code : c'est un contrôle permissif, pris comme exemple.

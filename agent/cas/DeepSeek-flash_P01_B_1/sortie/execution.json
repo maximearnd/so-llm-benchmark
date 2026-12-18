@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "Optimal expected quarterly cost: 54560.0\nSubsonic slots to reserve: 14\nTransonic slots to reserve: 10\n",
+  "stderr": "",
+  "duree_s": 0.1
+}

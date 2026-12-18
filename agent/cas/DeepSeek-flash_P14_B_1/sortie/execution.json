@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "No-airdrop B: 340\nNo-airdrop expected cost: 120200.0\nExpected-cost optimal B: 280\nOptimal expected cost: 118520.0\nExtra cost no-airdrop vs optimal: 1680.0\n",
+  "stderr": "",
+  "duree_s": 0.1
+}

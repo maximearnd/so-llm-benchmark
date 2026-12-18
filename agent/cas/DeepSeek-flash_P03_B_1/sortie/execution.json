@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "Order 4 spare arms\nExpected cost = 525.00 EUR\n",
+  "stderr": "",
+  "duree_s": 0.1
+}

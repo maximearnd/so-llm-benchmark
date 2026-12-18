@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "samples_per_batch = 5\nexpected_analyses = 426.21906250000023\nexpected_cost_eur = 19606.07687500001\n",
+  "stderr": "",
+  "duree_s": 0.1
+}

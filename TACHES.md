@@ -12,6 +12,7 @@ Mettre son nom **avant** de commencer, commit + push. Passer en "fait" à la fin
 | Noter à la main la campagne DeepSeek-flash (A et B) | `benchmark/reponses/` | | à faire |
 | Choisir les LLM testés pour la campagne finale | `docs/decisions/` | | à faire |
 | Remplir auteur et date dans les `metadata.yaml` | `benchmark/p*/metadata.yaml` | | à faire |
+| Bonus : agent correctif | `agent/` | Maxime | en cours |
 | Gel du protocole | tout `benchmark/` | groupe | 20/01/2027 |
 | Paquet benchmark | `benchmark/_tools/faire_paquet.sh` | | 31/01/2027 |
 | Rapport final | `rapport/` | | 28/02/2027 |
