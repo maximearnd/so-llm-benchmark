@@ -1,0 +1,36 @@
+{
+  "problem": "P09",
+  "llm": "DeepSeek-flash",
+  "strategy": "A",
+  "run": 1,
+  "executes": null,
+  "reported_objective": 2124000,
+  "decision": {
+    "forward_blocks": 18
+  },
+  "structure": {
+    "prix_du_scenario": false,
+    "formulation_RU": false,
+    "lineaire": false,
+    "deux_reponses": false
+  },
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "5% worst-tail CVaR cost minimization with integer forward hedging",
+  "_hypotheses": [
+    "Quarterly demand is exactly 18 GWh.",
+    "Forward purchases are limited to between 0 and 18 blocks of 1 GWh.",
+    "No transaction costs or other constraints apply.",
+    "The 5% worst outcomes are represented by the 340 EUR/MWh scenario, which has probability 0.05.",
+    "objective_value is total quarterly cost in EUR; this equals 118 EUR/MWh when all 18 GWh are hedged."
+  ],
+  "_parse": "ok",
+  "_duree_s": 30.0,
+  "_tokens": {
+    "prompt": 422,
+    "completion": 4508
+  },
+  "_brut": "brut/DeepSeek-flash_P09_A_1.json",
+  "_code": null
+}

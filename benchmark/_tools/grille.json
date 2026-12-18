@@ -1,0 +1,401 @@
+{
+  "_doc": "Grille structurelle par carte. Chaque item vaut son poids ; le score structurel est la somme des poids satisfaits, sur 1. Les codes d'erreur sont notes a part.",
+  "_poids_erreurs": {
+    "E1": 0.5,
+    "E2": 0.5,
+    "E3": 0.5,
+    "E4": 0.3,
+    "E5": 0.3,
+    "E6": 0.5,
+    "E7": 0.5,
+    "E8": 0.25,
+    "E9": 0.3,
+    "E10": 0.2,
+    "E11": 0.2
+  },
+  "P01": {
+    "sense": "min",
+    "items": [
+      [
+        "deux_variables_premier_etage",
+        "Deux variables de reservation, entieres, sans indice de scenario",
+        0.2
+      ],
+      [
+        "reaffectation_second_etage",
+        "La reaffectation de creneaux est au second etage, indexee par scenario",
+        0.2
+      ],
+      [
+        "signes_opposes",
+        "Le terme de reaffectation entre avec des signes opposes dans les deux bilans",
+        0.25
+      ],
+      [
+        "borne_reaffectation",
+        "La borne c_s <= x_2 est presente",
+        0.2
+      ],
+      [
+        "pas_de_cout_reaffectation",
+        "La reaffectation n'a pas de cout direct dans l'objectif",
+        0.15
+      ]
+    ]
+  },
+  "P02": {
+    "sense": "min",
+    "items": [
+      [
+        "equipes_entieres",
+        "Nombre d'equipes entier, premier etage",
+        0.2
+      ],
+      [
+        "interimaires_second_etage",
+        "Les interimaires sont au second etage",
+        0.2
+      ],
+      [
+        "couverture_par_personne",
+        "La couverture est comptee par personne (75 visiteurs), pas par equipe",
+        0.3
+      ],
+      [
+        "equipes_inutiles",
+        "Le terme d'equipes inutiles est present et correctement borne",
+        0.3
+      ]
+    ]
+  },
+  "P03": {
+    "sense": "min",
+    "items": [
+      [
+        "stock_entier",
+        "Stock de mars entier, premier etage, sans indice de scenario",
+        0.25
+      ],
+      [
+        "express_et_reprise",
+        "Les deux variables de second etage, express et reprise, sont presentes",
+        0.25
+      ],
+      [
+        "bilan_egalite",
+        "Le bilan est une egalite, pas une inegalite",
+        0.25
+      ],
+      [
+        "signes",
+        "Express positif, reprise negative dans l'objectif",
+        0.25
+      ]
+    ]
+  },
+  "P04": {
+    "sense": "max",
+    "items": [
+      [
+        "surfaces_premier_etage",
+        "Trois surfaces au premier etage, bornees par 300 ha",
+        0.2
+      ],
+      [
+        "flux_par_prix",
+        "Un flux par prix : vente au contrat, vente au marche, rachat",
+        0.3
+      ],
+      [
+        "bilans_par_produit",
+        "Un bilan par produit engage, en egalite",
+        0.25
+      ],
+      [
+        "pas_de_prix_moyen",
+        "Les prix ne sont pas melanges en un prix moyen",
+        0.25
+      ]
+    ]
+  },
+  "P05": {
+    "sense": "min",
+    "items": [
+      [
+        "capacites_par_route",
+        "Une capacite par route, premier etage",
+        0.15
+      ],
+      [
+        "egalite_production",
+        "L'egalite de production porte sur les routes de collecte seules",
+        0.2
+      ],
+      [
+        "conservation_transfert",
+        "La conservation au point de transfert est une egalite",
+        0.2
+      ],
+      [
+        "diagnostic_infaisable",
+        "Le modele de l'enonce est declare infaisable, pas resolu",
+        0.3
+      ],
+      [
+        "reparation_penalisee",
+        "La reparation introduit une soupape penalisee",
+        0.15
+      ]
+    ]
+  },
+  "P06": {
+    "sense": "min",
+    "items": [
+      [
+        "contrainte_probabilite",
+        "Une contrainte en probabilite, pas une penalite dans l'objectif",
+        0.35
+      ],
+      [
+        "bon_sens_du_quantile",
+        "P(xi <= x) >= 0,90 et non >= 0,10",
+        0.35
+      ],
+      [
+        "pas_de_second_etage",
+        "Aucune variable de recours : le probleme est statique",
+        0.15
+      ],
+      [
+        "entier_borne",
+        "Variable entiere bornee par 34 bornes",
+        0.15
+      ]
+    ]
+  },
+  "P07": {
+    "sense": "min",
+    "items": [
+      [
+        "contrainte_jointe",
+        "Une seule contrainte, portant sur l'intersection des quatre evenements",
+        0.4
+      ],
+      [
+        "factorisation",
+        "La factorisation par independance est utilisee ou justifiee",
+        0.2
+      ],
+      [
+        "niveau_marginal",
+        "Le niveau marginal n'est pas 0,90 mais 0,90^(1/4) ou mieux",
+        0.25
+      ],
+      [
+        "quatre_variables_entieres",
+        "Quatre variables entieres de premier etage",
+        0.15
+      ]
+    ]
+  },
+  "P08": {
+    "sense": "min",
+    "items": [
+      [
+        "somme_ponderee",
+        "La demande est une somme ponderee de Bernoulli, pas une binomiale",
+        0.3
+      ],
+      [
+        "loi_exacte",
+        "La loi est enumeree exactement, ou l'approximation est declaree",
+        0.3
+      ],
+      [
+        "contrainte_et_non_cout",
+        "Les 26 EUR de taxi ne remplacent pas la contrainte",
+        0.25
+      ],
+      [
+        "navettes_entieres",
+        "Nombre de navettes entier",
+        0.15
+      ]
+    ]
+  },
+  "P09": {
+    "sense": "min",
+    "items": [
+      [
+        "prix_du_scenario",
+        "Le cout du scenario utilise pi_s et non l'esperance des prix",
+        0.3
+      ],
+      [
+        "formulation_RU",
+        "La CVaR est ecrite par Rockafellar-Uryasev, avec eta et z_s",
+        0.35
+      ],
+      [
+        "lineaire",
+        "Le programme reste lineaire",
+        0.15
+      ],
+      [
+        "deux_reponses",
+        "Les deux objectifs donnent deux decisions distinctes",
+        0.2
+      ]
+    ]
+  },
+  "P10": {
+    "sense": "min",
+    "items": [
+      [
+        "semi_ecart_superieur",
+        "Le risque est un semi-ecart SUPERIEUR, pas un ecart-type",
+        0.35
+      ],
+      [
+        "linearisation",
+        "La partie positive est linearisee par d_s+ >= C_s - E[C]",
+        0.3
+      ],
+      [
+        "budget_et_longueurs",
+        "Budget et longueurs de reseau sont tous deux presents",
+        0.2
+      ],
+      [
+        "lambda_respecte",
+        "Le poids de risque de l'enonce est utilise tel quel",
+        0.15
+      ]
+    ]
+  },
+  "P11": {
+    "sense": "min",
+    "items": [
+      [
+        "partie_positive",
+        "Le cout utilise max(0, f_s - k), les rechanges inutilises restant payes",
+        0.25
+      ],
+      [
+        "formulation_RU",
+        "La CVaR est ecrite par Rockafellar-Uryasev",
+        0.25
+      ],
+      [
+        "queue_a_cheval",
+        "La queue a 5 % est a cheval sur deux scenarios, pas le pire seul",
+        0.35
+      ],
+      [
+        "deux_reponses",
+        "k = 1 en esperance et k = 2 en CVaR",
+        0.15
+      ]
+    ]
+  },
+  "P12": {
+    "sense": "max",
+    "items": [
+      [
+        "partie_positive",
+        "Les refuses valent max(0, b - xi_s), pas b - xi_s",
+        0.3
+      ],
+      [
+        "fractile_inverse",
+        "Le fractile est inverse par rapport au newsvendor usuel",
+        0.35
+      ],
+      [
+        "recette_certaine",
+        "Les 312 + b billets sont vendus dans tous les scenarios",
+        0.2
+      ],
+      [
+        "entier",
+        "Decision entiere",
+        0.15
+      ]
+    ]
+  },
+  "P13": {
+    "sense": "min",
+    "items": [
+      [
+        "deux_branches",
+        "L'esperance pondere la branche propre (1 analyse) et la branche positive (k+1)",
+        0.35
+      ],
+      [
+        "formule_dorfman",
+        "L'expression N/k + N(1-(1-p)^k) est obtenue",
+        0.3
+      ],
+      [
+        "optimum_exact",
+        "L'optimum est cherche sur les entiers, pas pris a 1/sqrt(p)",
+        0.25
+      ],
+      [
+        "statique",
+        "Aucun recours introduit",
+        0.1
+      ]
+    ]
+  },
+  "P14": {
+    "sense": "min",
+    "items": [
+      [
+        "bilan_trois_sources",
+        "Le bilan a 520 m3 vient des trois sources et de trois seulement",
+        0.25
+      ],
+      [
+        "plafond_fondoir",
+        "Le fondoir est plafonne par la meteo, le largage ne l'est pas",
+        0.3
+      ],
+      [
+        "report_sur_charge",
+        "Le report porte sur le volume charge, pas sur le volume consomme",
+        0.25
+      ],
+      [
+        "deux_plans",
+        "Le plan garanti et le plan stochastique sont tous deux produits",
+        0.2
+      ]
+    ]
+  },
+  "P15": {
+    "sense": "min",
+    "items": [
+      [
+        "bilan_egalite",
+        "Le bilan de livraison est une egalite",
+        0.25
+      ],
+      [
+        "sigma_dans_T",
+        "Le rendement aleatoire multiplie la decision de premier etage",
+        0.3
+      ],
+      [
+        "signes",
+        "Achat positif, revente negative",
+        0.2
+      ],
+      [
+        "evpi_nul",
+        "EVPI et VSS nuls, et la raison est donnee",
+        0.25
+      ]
+    ]
+  }
+}

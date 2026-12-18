@@ -1,0 +1,40 @@
+{
+  "problem": "P07",
+  "llm": "DeepSeek-flash",
+  "strategy": "B",
+  "run": 1,
+  "executes": null,
+  "reported_objective": 1717.9,
+  "decision": {
+    "A": 110,
+    "B": 85,
+    "C": 154,
+    "D": 70
+  },
+  "structure": {
+    "contrainte_jointe": false,
+    "factorisation": false,
+    "niveau_marginal": false,
+    "quatre_variables_entieres": false
+  },
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "chance-constrained integer programming with independent discrete-uniform demand",
+  "_hypotheses": [
+    "Demand is integer-valued and uniformly distributed over each inclusive range.",
+    "The four hospital demands are independent, and the same distribution applies each morning.",
+    "A stationary daily loading policy is used, chosen before that morning's demand is observed.",
+    "Loading beyond a hospital's maximum possible demand is dominated and never optimal.",
+    "The 4.10 EUR cost is charged per pack loaded per morning; no separate unused-pack wash-cost coefficient is supplied.",
+    "Ties in minimum cost are broken by maximizing joint success probability."
+  ],
+  "_parse": "ok",
+  "_duree_s": 82.8,
+  "_tokens": {
+    "prompt": 617,
+    "completion": 21645
+  },
+  "_brut": "brut/DeepSeek-flash_P07_B_1.json",
+  "_code": "code/DeepSeek-flash_P07_B_1.py"
+}

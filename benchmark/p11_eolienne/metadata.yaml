@@ -1,0 +1,23 @@
+id: P11
+title: "Spare transformer for an offshore wind farm"
+model_class: "risk-averse"
+subtype: "CVaR a 95 % comparee a l'esperance"
+origin: "original"
+source: ""
+author: ""
+date: ""
+language: "en"
+status: "draft"
+
+difficulty: "medium"
+pitfalls: >
+  Les deux questions ont des reponses DIFFERENTES : un rechange en esperance,
+  deux en CVaR a 95 %. Un LLM qui rend le meme nombre aux deux a traite "CVaR"
+  comme un synonyme de "cout".
+target_error_codes: [E7]
+memorisation_risk: "low"
+notes: >
+  Verifie : E[cout] vaut 81 000 pour k=0, 31 500 pour k=1, 36 000 pour k=2, donc
+  l'optimum en esperance est k=1. CVaR a 95 % vaut 720 000 pour k=0, 288 000 pour k=1,
+  36 000 pour k=2, donc l'optimum en CVaR est k=2. Les deux reponses tiennent sur une
+  feuille, ce qui rend la reference incontestable.

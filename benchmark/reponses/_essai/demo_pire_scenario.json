@@ -1,0 +1,5 @@
+{"problem":"P11","llm":"DEMO-pire-scenario","strategy":"naif","run":1,
+ "executes":true,"reported_objective":468000,
+ "decision":{"rechanges":1},
+ "structure":{"partie_positive":true,"formulation_RU":true,"queue_a_cheval":false,"deux_reponses":false},
+ "error_codes":["E7"]}

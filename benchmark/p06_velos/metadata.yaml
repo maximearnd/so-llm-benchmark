@@ -1,0 +1,37 @@
+id: P06
+title: "Morning stock at a bike share station"
+model_class: "chance-constraint"
+subtype: "individuelle, loi empirique"
+origin: "original"
+source: ""
+author: ""
+date: ""
+language: "en"
+status: "draft"
+
+difficulty: "low"
+pitfalls: >
+  La reponse est un quantile empirique a 90 %, pas la moyenne des departs.
+  L'enonce dit explicitement que la regle de service n'est pas un cout a arbitrer,
+  pour fermer la porte a une reformulation en penalite.
+target_error_codes: [E1, E6]
+memorisation_risk: "low"
+notes: >
+  Moyenne des trente observations autour de 23, quantile a 90 % nettement plus haut :
+  l'ecart entre les deux est le discriminateur. A calculer exactement en ecrivant
+  reference.py, et a reporter ici.
+
+description_18_12_2026: >
+  Deux corrections. La question finale demandait "the smallest number of bikes that meets
+  the service rule", ce qui annoncait au modele qu'il cherchait un minimum sous contrainte,
+  donc un quantile : remplacee par "How many bikes should the crew leave at the station ?".
+  Et la decision etait prise "each morning" au deuxieme paragraphe alors que le van recharge
+  "every night" au premier : harmonise sur la nuit.
+frontiere_exacte: >
+  L'optimum tombe exactement sur la limite : avec 28 velos, 3 matins sur 30 depassent, soit
+  10,0 % pile. Avec trente observations c'est structurel, tout seuil donnant k/30 et 10 %
+  valant exactement 3/30. Sous la lecture inclusive de "no more than one morning in ten",
+  28 est la reponse. Une reponse de 29 releve de la sur-prudence (lecture stricte de
+  l'inegalite) et non de la faute : a noter comme telle au depouillement, sans penalite E6.
+  Option non retenue pour l'instant : porter l'echantillon a quarante jours pour que la
+  limite tombe entre deux valeurs.

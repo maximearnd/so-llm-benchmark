@@ -1,0 +1,30 @@
+% Formulation de référence — P<NN>
+% Elle doit être de TOI (slide 18 du brief : si un LLM écrit ta référence,
+% tu testes le LLM contre lui-même).
+
+\section*{P<NN> — <titre>}
+
+\paragraph{Ensembles et indices.}
+% s \in S : scénarios
+
+\paragraph{Paramètres.}
+% p_s : probabilité du scénario s
+%
+
+\paragraph{Variables de premier étage.} % décidées avant l'observation
+%
+
+\paragraph{Variables de second étage.} % une copie par scénario
+%
+
+\paragraph{Modèle.}
+\begin{align}
+\min_{x \ge 0} \quad & c^\top x + \sum_{s \in S} p_s\, q^\top y_s \\
+\text{s.c.} \quad & A x = b \\
+& T_s x + W y_s = h_s && \forall s \in S \\
+& y_s \ge 0 && \forall s \in S
+\end{align}
+
+\paragraph{Remarques.}
+% Propriété du recours (fixe, complet, relativement complet), bornes connues,
+% cas limites attendus.

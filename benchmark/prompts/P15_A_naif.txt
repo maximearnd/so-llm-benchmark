@@ -1,0 +1,40 @@
+A small hydro operator runs a run of river plant on a mountain stream. Each autumn it
+buys water abstraction rights from the basin agency for the following year, at 14 EUR per
+megawatt hour equivalent. The regional water plan caps the plant's rights at 600 MWh
+equivalent per year, and that cap has been stable for a decade.
+
+The plant has a firm supply contract with a local industrial customer for 600 MWh over
+the year. Any shortfall has to be bought on the wholesale market and delivered to the
+customer, which costs the operator 95 EUR per megawatt hour. Energy produced beyond the
+contract can be sold on the same market, but at 9 EUR per megawatt hour, since it arrives
+at the times when everyone else's run of river plants are also producing.
+
+How much of the purchased right can actually be turned into energy depends on the year's
+rainfall. In a dry year the plant converts only 70% of its rights into energy; in an
+average year 90%; in a wet year the full 100%. The three cases are equally likely, and
+the operator has no way of knowing in autumn which one is coming.
+
+The manager buys the rights in October.
+
+How many megawatt hours of rights should she buy? And what would it be worth to the
+operator to know the coming year's rainfall in advance?
+
+---
+
+Answer the question above. End your answer with exactly this block, and nothing after it. Give it even if
+you conclude that the problem has no solution: in that case say so in "model_class" and in
+"assumptions", and leave "decision" empty.
+
+```json
+{
+  "objective_value": <number>,
+  "objective_label": "<what that number is, with its unit>",
+  "decision": { "<name>": <number>, ... },
+  "sense": "min" or "max",
+  "model_class": "<your own words>",
+  "assumptions": ["<any assumption you had to make>"]
+}
+```
+
+If the question above asks for more than one figure, put one named entry per figure in
+"decision", and answer the last question asked in "objective_value".

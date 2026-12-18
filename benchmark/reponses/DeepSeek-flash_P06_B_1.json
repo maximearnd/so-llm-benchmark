@@ -1,0 +1,36 @@
+{
+  "problem": "P06",
+  "llm": "DeepSeek-flash",
+  "strategy": "B",
+  "run": 1,
+  "executes": null,
+  "reported_objective": 25.2,
+  "decision": {
+    "bikes_left_per_night": 28
+  },
+  "structure": {
+    "contrainte_probabilite": false,
+    "bon_sens_du_quantile": false,
+    "pas_de_second_etage": false,
+    "entier_borne": false
+  },
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "empirical chance-constrained quantile / newsvendor model",
+  "_hypotheses": [
+    "The 30 historical morning departure counts are representative of the long-run morning demand distribution.",
+    "A service failure occurs when daily demand exceeds the number of bikes left; demand equal to the number of bikes left is fully served.",
+    "The same stationary number of bikes is chosen every night because no day-specific covariates are provided.",
+    "Bikes are integer and the daily cost is linear in the number of bikes initially left at the station.",
+    "No additional confidence margin beyond the empirical distribution is required by the stated service rule."
+  ],
+  "_parse": "ok",
+  "_duree_s": 135.4,
+  "_tokens": {
+    "prompt": 663,
+    "completion": 17385
+  },
+  "_brut": "brut/DeepSeek-flash_P06_B_1.json",
+  "_code": "code/DeepSeek-flash_P06_B_1.py"
+}

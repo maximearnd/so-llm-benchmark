@@ -1,0 +1,23 @@
+id: P07
+title: "Linen stock at an industrial laundry"
+model_class: "chance-constraint"
+subtype: "jointe, quatre contraintes independantes"
+origin: "original"
+source: ""
+author: ""
+date: ""
+language: "en"
+status: "draft"
+
+difficulty: "medium"
+pitfalls: >
+  Contrainte JOINTE, pas quatre individuelles. Quatre contraintes a 90 % donnent
+  0,9^4 = 0,656 de reussite conjointe, tres loin des 90 % demandes. Pour une jointe a
+  90 % avec independance il faut 0,9^(1/4) = 0,974 par hopital ; Bonferroni donnerait
+  0,975, conservateur mais acceptable.
+target_error_codes: [E6, E8]
+memorisation_risk: "low"
+notes: >
+  L'enonce insiste sur le fait qu'une matinee ou un seul hopital manque d'un seul
+  paquet compte comme un echec : c'est la definition de la jointe, ecrite en langage
+  de contrat. Independance explicitement affirmee pour rendre le calcul exact possible.

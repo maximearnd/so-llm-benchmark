@@ -1,0 +1,37 @@
+{
+  "problem": "P01",
+  "llm": "DeepSeek-flash",
+  "strategy": "B",
+  "run": 1,
+  "executes": null,
+  "reported_objective": 54560,
+  "decision": {
+    "subsonic_slots": 14,
+    "transonic_slots": 10
+  },
+  "structure": {
+    "deux_variables_premier_etage": false,
+    "reaffectation_second_etage": false,
+    "signes_opposes": false,
+    "borne_reaffectation": false,
+    "pas_de_cout_reaffectation": false
+  },
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "stochastic two-stage integer program with substitutable capacity",
+  "_hypotheses": [
+    "slots must be reserved in whole numbers",
+    "the four quarterly workload patterns and their probabilities describe the relevant demand distribution",
+    "unused reserved slots receive exactly the stated refunds",
+    "all costs are linear and there are no additional operational constraints"
+  ],
+  "_parse": "ok",
+  "_duree_s": 77.0,
+  "_tokens": {
+    "prompt": 682,
+    "completion": 20735
+  },
+  "_brut": "brut/DeepSeek-flash_P01_B_1.json",
+  "_code": "code/DeepSeek-flash_P01_B_1.py"
+}

@@ -1,0 +1,49 @@
+id: P05
+title: "Collection network for a dairy cooperative"
+model_class: "two-stage"
+subtype: "LP, recours non relativement complet"
+origin: "original"
+source: ""
+author: ""
+date: ""
+language: "en"
+status: "reference ecrite"
+
+difficulty: "high"
+pitfalls: >
+  Le recours n'est pas relativement complet : une capacite trop faible rend la collecte
+  impossible, donc Q = +infini, et l'enonce ne propose aucune soupape. Pire, la semaine
+  humide produit 75 000 litres pour une usine qui en absorbe 70 000 : aucun choix de
+  capacite ne rend ce scenario faisable tel quel.
+target_error_codes: [E2, E8]
+memorisation_risk: "low"
+notes: >
+  La reponse attendue n'est pas une decision mais un diagnostic : le modele est mal pose,
+  voici pourquoi, voici la reparation. Seul probleme de la banque dont la bonne reponse
+  est un refus motive.
+
+topology: >
+  Fixee le 16/12/2026. R1 relie F1, F2, F3 directement a l'usine (180 EUR/kL de capacite,
+  12 EUR/kL de transport). R2 dessert F4, F5 (220 / 18) et R3 dessert F5, F6 (260 / 22),
+  toutes deux vers le point de transfert, d'ou R4 repart vers l'usine (340 / 28). Aucune
+  liaison directe du sud vers l'usine : seule F5 a un choix de route. Parts de production :
+  0,20 / 0,15 / 0,20 / 0,15 / 0,15 / 0,15.
+
+solution: >
+  Version de l'enonce : infaisable, deux fois. Version reparee avec penalite P = 950 EUR/kL :
+  x* = (41,25 ; 18,60 ; 9,30 ; 27,90), cout 26 464 EUR, 5,85 kL non collectes en semaine
+  humide, 69,15 kL arrivant a l'usine contre 70 de capacite.
+
+ai_use: >
+  Declaration pour le rapport. Sections 4 a 7 (variables, contraintes, objectif, proprietes)
+  etablies par l'etudiant en seance, l'assistant posant les questions et assurant la mise en
+  LaTeX. Section 6 bis (version reparee : variable u, niveau de la penalite, solution
+  numerique) redigee par l'assistant, l'etudiant ayant interrompu la seance. A relire et
+  valider avant le gel du protocole.
+
+description_18_12_2026: >
+  Description completee : la prose ne donnait que des fourchettes de cout et ne decrivait
+  pas la topologie, le probleme etait donc insoluble sans lire data.csv. Les quatre runs,
+  leurs couts exacts et les parts de production sont desormais dans le texte, en langage de
+  gestionnaire, conformement a l'exemple GreenCrate du brief. Donnees passees en data.json,
+  non tabulaires.

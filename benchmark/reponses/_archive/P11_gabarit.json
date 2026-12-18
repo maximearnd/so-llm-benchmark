@@ -1,0 +1,19 @@
+{
+  "problem": "P11",
+  "llm": "",
+  "strategy": "",
+  "run": 1,
+  "executes": false,
+  "reported_objective": null,
+  "decision": {
+    "rechanges": null
+  },
+  "structure": {
+    "partie_positive": false,
+    "formulation_RU": false,
+    "queue_a_cheval": false,
+    "deux_reponses": false
+  },
+  "error_codes": [],
+  "transcript": ""
+}

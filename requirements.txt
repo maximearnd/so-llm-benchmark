@@ -1,0 +1,4 @@
+# Python 3.10+ ; installer avec : pip install -r requirements.txt
+rsome==1.3.1
+numpy
+scipy

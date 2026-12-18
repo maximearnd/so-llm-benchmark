@@ -1,0 +1,18 @@
+id: P<NN>
+title: ""
+model_class: ""        # two-stage | chance-constraint | risk-averse | free
+subtype: ""            # LP | MILP | individual CC | joint CC | CVaR | mean-risk | static | robust | DRO
+origin: ""             # original | adapted | textbook   (3 textbook maximum sur la banque)
+source: ""             # si adapted ou textbook : référence précise
+author: ""
+date: ""
+language: ""           # identique pour toute la banque
+status: ""             # draft | reference-computed | verified | tested
+
+difficulty: ""         # low | medium | high
+pitfalls: >
+  # Ce qui devrait faire trébucher un LLM ici, en une ou deux phrases.
+target_error_codes: []  # ex. [E1, E4] — taxonomie du brief
+memorisation_risk: ""   # low | medium | high : ce problème ressemble-t-il à un cas de manuel ?
+notes: >
+  # Observations libres : ambiguïtés repérées, choix de calibrage, pièges de rédaction.

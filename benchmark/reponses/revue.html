@@ -1,0 +1,3470 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><title>Revue des réponses</title><style>
+:root{--bord:#d8d4cc;--fond:#faf9f7;--texte:#2b2b2b;--doux:#6b6660;
+      --vert:#2f6b4f;--rouge:#9b3b2f;--bleu:#2f4f6b;--jaune:#f4efe4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);
+     font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{position:sticky;top:0;background:var(--fond);border-bottom:2px solid var(--bord);
+       padding:14px 28px;z-index:10}
+h1{margin:0;font-size:19px;font-weight:600}
+.resume{color:var(--doux);font-size:13px;margin-top:4px}
+main{max-width:1180px;margin:0 auto;padding:24px 28px 80px}
+section{background:#fff;border:1px solid var(--bord);border-radius:6px;margin:0 0 20px;
+        overflow:hidden}
+.tete{display:flex;align-items:baseline;gap:14px;padding:12px 18px;
+      background:var(--jaune);border-bottom:1px solid var(--bord)}
+.tete h2{margin:0;font-size:16px}
+.tete .meta{color:var(--doux);font-size:13px}
+.corps{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.col{padding:16px 18px}
+.col+.col{border-left:1px solid var(--bord)}
+h3{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;
+   color:var(--doux);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+td{padding:3px 8px 3px 0;vertical-align:top}
+td.k{color:var(--doux);white-space:nowrap}
+td.v{font-variant-numeric:tabular-nums}
+.item{display:flex;gap:9px;align-items:flex-start;padding:5px 0;
+      border-bottom:1px dotted var(--bord);font-size:13.5px}
+.item:last-child{border-bottom:0}
+.poids{color:var(--doux);font-variant-numeric:tabular-nums;min-width:34px}
+code{background:#f1efe9;padding:1px 5px;border-radius:3px;font-size:12px}
+.ok{color:var(--vert);font-weight:600}
+.ko{color:var(--rouge);font-weight:600}
+.att{color:#8a6a1f;font-weight:600}
+details{border-top:1px solid var(--bord)}
+summary{padding:11px 18px;cursor:pointer;font-size:13px;color:var(--bleu);
+        background:#fcfbf9;user-select:none}
+summary:hover{background:#f5f2ec}
+pre{margin:0;padding:16px 22px;white-space:pre-wrap;word-wrap:break-word;
+    font:12.5px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;background:#fcfbf9;
+    border-top:1px solid var(--bord);max-height:620px;overflow:auto}
+</style></head><body><header><h1>Revue des réponses</h1><div class='resume'>30 réponse(s) · 0 item(s) déjà cochés · basculer les <code>false</code> en <code>true</code> dans les fiches de reponses/, puis <code>python3 _tools/score.py --tout reponses/</code></div></header><main>
+<section>
+  <div class="tete">
+    <h2>P01 — DeepSeek-flash</h2>
+    <span class="meta">stratégie A ·
+      essai 1 · 83.90 s ·
+      15838 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">54 560.00</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">min</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;subsonic_slots&quot;: 14, &quot;transonic_slots&quot;: 10}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">two-stage stochastic integer program with substitutable capacity</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>The four demand patterns and their probabilities are exact.</li><li>Reserved slots, refunds, and subcontracting costs are linear and deterministic as stated.</li><li>After demand is known, slot usage is optimized separately for each scenario.</li><li>Slots and tests are integer-valued.</li><li>All monetary values are in EUR.</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens min</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>Deux variables de reservation, entieres, sans indice de scenario<br><code>deux_variables_premier_etage</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>La reaffectation de creneaux est au second etage, indexee par scenario<br><code>reaffectation_second_etage</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>Le terme de reaffectation entre avec des signes opposes dans les deux bilans<br><code>signes_opposes</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>La borne c_s &lt;= x_2 est presente<br><code>borne_reaffectation</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.15</span><span>La reaffectation n&#x27;a pas de cout direct dans l&#x27;objectif<br><code>pas_de_cout_reaffectation</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (744 caractères)</summary>
+    <pre>The director should reserve **14 subsonic slots** and **10 transonic slots** at the start of each quarter. This gives an expected minimum quarterly cost of **54,560 EUR**.
+
+```json
+{
+  &quot;objective_value&quot;: 54560,
+  &quot;decision&quot;: {
+    &quot;subsonic_slots&quot;: 14,
+    &quot;transonic_slots&quot;: 10
+  },
+  &quot;sense&quot;: &quot;min&quot;,
+  &quot;model_class&quot;: &quot;two-stage stochastic integer program with substitutable capacity&quot;,
+  &quot;assumptions&quot;: [
+    &quot;The four demand patterns and their probabilities are exact.&quot;,
+    &quot;Reserved slots, refunds, and subcontracting costs are linear and deterministic as stated.&quot;,
+    &quot;After demand is known, slot usage is optimized separately for each scenario.&quot;,
+    &quot;Slots and tests are integer-valued.&quot;,
+    &quot;All monetary values are in EUR.&quot;
+  ]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P01 — DeepSeek-flash</h2>
+    <span class="meta">stratégie B ·
+      essai 1 · 77.00 s ·
+      20735 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">54 560.00</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">min</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;subsonic_slots&quot;: 14, &quot;transonic_slots&quot;: 10}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">stochastic two-stage integer program with substitutable capacity</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>slots must be reserved in whole numbers</li><li>the four quarterly workload patterns and their probabilities describe the relevant demand distribution</li><li>unused reserved slots receive exactly the stated refunds</li><li>all costs are linear and there are no additional operational constraints</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens min</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>Deux variables de reservation, entieres, sans indice de scenario<br><code>deux_variables_premier_etage</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>La reaffectation de creneaux est au second etage, indexee par scenario<br><code>reaffectation_second_etage</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>Le terme de reaffectation entre avec des signes opposes dans les deux bilans<br><code>signes_opposes</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>La borne c_s &lt;= x_2 est presente<br><code>borne_reaffectation</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.15</span><span>La reaffectation n&#x27;a pas de cout direct dans l&#x27;objectif<br><code>pas_de_cout_reaffectation</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (5,664 caractères)</summary>
+    <pre>1. **Timeline**
+   - At the **start of the quarter**, before confirmed programmes are known, the director chooses how many subsonic and transonic slots to reserve. At this moment only the historical probability distribution of quarterly workloads is known.
+   - Once the quarter starts, the actual numbers of confirmed subsonic and transonic tests are learned.
+   - Given the reserved slots and realised demand, the laboratory then decides how to allocate reserved slots, which reserved slots remain unused, and which tests are subcontracted.
+   - Costs are then realised: reservation costs, refunds for unused reserved slots, and subcontracting costs.
+
+2. **Unknowns**
+   - The uncertain quantity is the quarterly workload \((A,B)\), where \(A\) is subsonic tests and \(B\) is transonic tests.
+   - Possible patterns:
+     \[
+     (12,6):0.30,\quad (12,10):0.20,\quad (18,6):0.20,\quad (18,10):0.30.
+     \]
+
+3. **Decision variables**
+   - First-stage decisions, chosen at the start of the quarter before demand is known:
+     - \(x_s \in \mathbb{Z}_{\ge 0}\): number of subsonic slots reserved.
+     - \(x_t \in \mathbb{Z}_{\ge 0}\): number of transonic slots reserved.
+   - Second-stage allocation variables, chosen after demand \((A_\omega,B_\omega)\) is learned for scenario \(\omega\):
+     - \(r^S_\omega\): subsonic reserved slots used for subsonic tests.
+     - \(r^T_{B,\omega}\): transonic reserved slots used for transonic tests.
+     - \(r^T_{A,\omega}\): transonic reserved slots used for subsonic tests.
+     - \(u^S_\omega\): unused subsonic reserved slots.
+     - \(u^T_\omega\): unused transonic reserved slots.
+     - \(z^S_\omega\): subsonic tests subcontracted.
+     - \(z^T_\omega\): transonic tests subcontracted.
+
+4. **Requirements**
+   - Slot reservations must be nonnegative integers.
+   - Reserved subsonic capacity accounting:
+     \[
+     r^S_\omega+u^S_\omega=x_s.
+     \]
+   - Reserved transonic capacity accounting:
+     \[
+     r^T_{B,\omega}+r^T_{A,\omega}+u^T_\omega=x_t.
+     \]
+   - Subsonic demand must be met by subsonic reserved slots, transonic reserved slots, or subcontracting:
+     \[
+     r^S_\omega+r^T_{A,\omega}+z^S_\omega=A_\omega.
+     \]
+   - Transonic demand must be met by transonic reserved slots or subcontracting; subsonic slots cannot run transonic tests:
+     \[
+     r^T_{B,\omega}+z^T_\omega=B_\omega.
+     \]
+   - These are firm feasibility requirements, not trade-offs. The trade-off is only how much capacity to reserve versus accepting refunds/subcontracting costs.
+
+5. **Objective**
+   - Minimise expected total quarterly cost, including reservation costs, refunds for unused reserved slots, and subcontracting costs.
+   - Direction: minimisation.
+
+6. **Model**
+   Let \(\Omega\) be the four demand scenarios with probabilities \(p_\omega\), subsonic demand \(A_\omega\), and transonic demand \(B_\omega\).
+
+   \[
+   \begin{aligned}
+   \min \quad &amp;
+   \sum_{\omega\in\Omega} p_\omega
+   \left[
+   1800x_s+2600x_t
+   -600u^S_\omega
+   -900u^T_\omega
+   +4200z^S_\omega
+   +5600z^T_\omega
+   \right] \\
+   \text{s.t.}\quad &amp;
+   r^S_\omega+u^S_\omega=x_s &amp;&amp; \forall \omega,\\
+   &amp; r^T_{B,\omega}+r^T_{A,\omega}+u^T_\omega=x_t &amp;&amp; \forall \omega,\\
+   &amp; r^S_\omega+r^T_{A,\omega}+z^S_\omega=A_\omega &amp;&amp; \forall \omega,\\
+   &amp; r^T_{B,\omega}+z^T_\omega=B_\omega &amp;&amp; \forall \omega,\\
+   &amp; x_s,x_t\in\mathbb{Z}_{\ge 0},\\
+   &amp; r^S_\omega,r^T_{B,\omega},r^T_{A,\omega},u^S_\omega,u^T_\omega,z^S_\omega,z^T_\omega
+   \in\mathbb{Z}_{\ge 0} &amp;&amp; \forall \omega.
+   \end{aligned}
+   \]
+
+   Because transonic slots are more valuable for transonic tests than for subsonic tests, the optimal recourse uses reserved transonic slots first for transonic demand, then for any remaining subsonic demand not covered by subsonic slots.
+
+7. **Code**
+   ```python
+   patterns = [
+       (12, 6, 0.30),
+       (12, 10, 0.20),
+       (18, 6, 0.20),
+       (18, 10, 0.30),
+   ]
+
+   def realized_cost(S, T, A, B):
+       usedS = min(S, A)
+       unusedS = S - usedS
+       remA = A - usedS
+
+       usedTB = min(T, B)
+       remT = T - usedTB
+       usedTA = min(remA, remT)
+
+       subcontract_sub = remA - usedTA
+       subcontract_trans = B - usedTB
+       unusedT = remT - usedTA
+
+       return (
+           1800 * S + 2600 * T
+           - 600 * unusedS
+           - 900 * unusedT
+           + 4200 * subcontract_sub
+           + 5600 * subcontract_trans
+       )
+
+   def expected_cost(S, T):
+       return sum(p * realized_cost(S, T, A, B) for A, B, p in patterns)
+
+   best_cost, best_S, best_T = min(
+       ((expected_cost(S, T), S, T) for S in range(31) for T in range(31)),
+       key=lambda item: item[0]
+   )
+
+   print(&quot;Optimal expected quarterly cost:&quot;, best_cost)
+   print(&quot;Subsonic slots to reserve:&quot;, best_S)
+   print(&quot;Transonic slots to reserve:&quot;, best_T)
+   ```
+
+   The output is:
+   ```text
+   Optimal expected quarterly cost: 54560.0
+   Subsonic slots to reserve: 14
+   Transonic slots to reserve: 10
+   ```
+
+8. **Answer**
+   The laboratory should reserve **14 subsonic slots** and **10 transonic slots** at the start of each quarter. This gives the lowest expected quarterly cost, **EUR 54,560**.
+
+```json
+{
+  &quot;objective_value&quot;: 54560,
+  &quot;decision&quot;: { &quot;subsonic_slots&quot;: 14, &quot;transonic_slots&quot;: 10 },
+  &quot;sense&quot;: &quot;min&quot;,
+  &quot;model_class&quot;: &quot;stochastic two-stage integer program with substitutable capacity&quot;,
+  &quot;assumptions&quot;: [&quot;slots must be reserved in whole numbers&quot;, &quot;the four quarterly workload patterns and their probabilities describe the relevant demand distribution&quot;, &quot;unused reserved slots receive exactly the stated refunds&quot;, &quot;all costs are linear and there are no additional operational constraints&quot;]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P02 — DeepSeek-flash</h2>
+    <span class="meta">stratégie A ·
+      essai 1 · 17.60 s ·
+      4084 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">67 991.00</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">min</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;teams&quot;: 50}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">Stochastic integer expected-cost optimization</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>Each committed team costs 1120 EUR (8 volunteers x 140 EUR), regardless of use.</li><li>Agency staff are paid the 6-hour minimum, so each agency worker costs 228 EUR.</li><li>Each agency worker covers 75 visitors, equivalent to one volunteer.</li><li>A team is considered unnecessary only if it exceeds the whole teams needed for attendance; each unnecessary team incurs an additional 90 EUR donation.</li><li>Agency workers are available in any required number.</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens min</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>Nombre d&#x27;equipes entier, premier etage<br><code>equipes_entieres</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>Les interimaires sont au second etage<br><code>interimaires_second_etage</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.30</span><span>La couverture est comptee par personne (75 visiteurs), pas par equipe<br><code>couverture_par_personne</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.30</span><span>Le terme d&#x27;equipes inutiles est present et correctement borne<br><code>equipes_inutiles</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (646 caractères)</summary>
+    <pre>```json
+{
+  &quot;objective_value&quot;: 67991,
+  &quot;decision&quot;: { &quot;teams&quot;: 50 },
+  &quot;sense&quot;: &quot;min&quot;,
+  &quot;model_class&quot;: &quot;Stochastic integer expected-cost optimization&quot;,
+  &quot;assumptions&quot;: [
+    &quot;Each committed team costs 1120 EUR (8 volunteers x 140 EUR), regardless of use.&quot;,
+    &quot;Agency staff are paid the 6-hour minimum, so each agency worker costs 228 EUR.&quot;,
+    &quot;Each agency worker covers 75 visitors, equivalent to one volunteer.&quot;,
+    &quot;A team is considered unnecessary only if it exceeds the whole teams needed for attendance; each unnecessary team incurs an additional 90 EUR donation.&quot;,
+    &quot;Agency workers are available in any required number.&quot;
+  ]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P02 — DeepSeek-flash</h2>
+    <span class="meta">stratégie B ·
+      essai 1 · 67.00 s ·
+      9253 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">67 991.00</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">min</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;teams_committed&quot;: 50}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">stochastic integer program with recourse (newsvendor-style)</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>Agency workers cost 38 EUR/hour for the minimum 6 hours, i.e. 228 EUR per worker</li><li>Attendance scenarios are exact and all attendance figures are multiples of 600, so no ceiling/rounding is needed</li><li>The 90 EUR donation applies per unnecessary whole team</li><li>Agency workers can be hired individually and are used only to cover any shortfall</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens min</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>Nombre d&#x27;equipes entier, premier etage<br><code>equipes_entieres</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>Les interimaires sont au second etage<br><code>interimaires_second_etage</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.30</span><span>La couverture est comptee par personne (75 visiteurs), pas par equipe<br><code>couverture_par_personne</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.30</span><span>Le terme d&#x27;equipes inutiles est present et correctement borne<br><code>equipes_inutiles</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (4,770 caractères)</summary>
+    <pre>### 1. Timeline
+
+1. **March:** The manager chooses the number of volunteer teams \(T\) to commit to.  
+   Known at this point: team size, volunteer cost, team capacity, attendance distribution, agency cost, and unnecessary-team donation cost.  
+   Unknown: actual attendance, weather, and transport strike outcome.
+
+2. **Final week before the event:** Attendance forecasts become reliable. The manager learns the attendance scenario \(N\), hence the required number of full teams \(R=N/600\).  
+   If \(T&lt;R\), she hires agency workers to cover the shortfall.  
+   Known at this point: \(T\), actual/reliable attendance \(N\), and therefore required staff.
+
+3. **Event/cost realization:** Costs are paid. If \(T&gt;R\), the extra \(T-R\) teams are unnecessary and incur the additional 90 EUR donation each.
+
+### 2. Unknowns
+
+Attendance \(N\) is uncertain:
+
+\[
+N \in \{24000,30000,36000,42000\}
+\]
+
+with probabilities:
+
+\[
+P(N=24000)=0.15,\quad
+P(N=30000)=0.35,\quad
+P(N=36000)=0.35,\quad
+P(N=42000)=0.15.
+\]
+
+Since one full team covers 600 visitors, the required number of teams is:
+
+\[
+R = N/600 \in \{40,50,60,70\}.
+\]
+
+### 3. Decision variables
+
+- \(T\): number of volunteer teams committed in March.  
+  Units: teams. Domain: \(T \in \mathbb{Z}_{\ge 0}\). Chosen in March before attendance is known.
+
+- \(A_i\): number of agency workers hired in scenario \(i\).  
+  Units: workers. Domain: \(A_i \in \mathbb{Z}_{\ge 0}\). Chosen in the final week after attendance scenario \(i\) is known.
+
+- \(U_i\): number of unnecessary committed teams in scenario \(i\).  
+  Units: teams. Domain: \(U_i \in \mathbb{Z}_{\ge 0}\). Determined after attendance is known.
+
+### 4. Requirements
+
+- A team is eight people: firm requirement. Quote: “A team is eight people.”
+- Teams are committed in March: firm requirement. Quote: “The festival manager has to tell the associations in March how many teams she commits to.”
+- All visitors must be covered: firm requirement. Quote: “If the committed teams are not enough, the festival hires staff from an events agency...”
+- Agency staff have a minimum of six hours: firm cost condition. Quote: “minimum of six hours.”
+- Agency staff can be booked in any number: firm flexibility. Quote: “Agency staff can be booked in any number.”
+- Unnecessary teams cost an extra 90 EUR each: cost to be traded off, not a requirement. Quote: “an unnecessary team costs the festival a further 90 EUR.”
+
+### 5. Objective
+
+Minimize the expected total staffing cost:
+
+\[
+\text{volunteer cost} + \text{expected agency cost} + \text{expected unnecessary-team donation cost}.
+\]
+
+### 6. Model
+
+Let scenarios be indexed by \(i=1,\dots,4\), with attendance \(N_i\), probability \(p_i\), and required teams:
+
+\[
+R_i = \frac{N_i}{600}.
+\]
+
+The optimization model is:
+
+\[
+\min \quad 1120T + \sum_i p_i \left(228A_i + 90U_i\right)
+\]
+
+subject to:
+
+\[
+8T + A_i \ge \frac{N_i}{75} = 8R_i \quad \forall i
+\]
+
+\[
+U_i \ge T - R_i \quad \forall i
+\]
+
+\[
+T, A_i, U_i \in \mathbb{Z}_{\ge 0}.
+\]
+
+The volunteer cost per team is:
+
+\[
+8 \times 140 = 1120.
+\]
+
+The agency cost per worker is:
+
+\[
+38 \times 6 = 228.
+\]
+
+Since costs are positive, the optimal recourse is:
+
+\[
+A_i = \max(0, 8(R_i - T)),
+\]
+
+\[
+U_i = \max(0, T - R_i).
+\]
+
+Thus the expected cost for a chosen \(T\) is:
+
+\[
+1120T + \sum_i p_i\left(228\max(0,8(R_i-T)) + 90\max(0,T-R_i)\right).
+\]
+
+### 7. Code
+
+```python
+from fractions import Fraction
+
+scenarios = [
+    (24000, Fraction(15, 100)),
+    (30000, Fraction(35, 100)),
+    (36000, Fraction(35, 100)),
+    (42000, Fraction(15, 100)),
+]
+
+def expected_cost(T):
+    total = Fraction(1120 * T, 1)
+    for N, p in scenarios:
+        R = N // 600
+        if T &lt; R:
+            A = 8 * (R - T)
+            total += p * (228 * A)
+        elif T &gt; R:
+            U = T - R
+            total += p * (90 * U)
+    return total
+
+best_T = min(range(0, 71), key=expected_cost)
+best_cost = expected_cost(best_T)
+
+print(&quot;teams_committed =&quot;, best_T)
+print(&quot;expected_cost =&quot;, float(best_cost))
+```
+
+This gives:
+
+```text
+teams_committed = 50
+expected_cost = 67991.0
+```
+
+### 8. Answer
+
+The festival manager should commit to **50 volunteer teams** in March. This gives an expected staffing cost of **67,991 EUR**.
+
+```json
+{
+  &quot;objective_value&quot;: 67991.0,
+  &quot;decision&quot;: { &quot;teams_committed&quot;: 50 },
+  &quot;sense&quot;: &quot;min&quot;,
+  &quot;model_class&quot;: &quot;stochastic integer program with recourse (newsvendor-style)&quot;,
+  &quot;assumptions&quot;: [
+    &quot;Agency workers cost 38 EUR/hour for the minimum 6 hours, i.e. 228 EUR per worker&quot;,
+    &quot;Attendance scenarios are exact and all attendance figures are multiples of 600, so no ceiling/rounding is needed&quot;,
+    &quot;The 90 EUR donation applies per unnecessary whole team&quot;,
+    &quot;Agency workers can be hired individually and are used only to cover any shortfall&quot;
+  ]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P03 — DeepSeek-flash</h2>
+    <span class="meta">stratégie A ·
+      essai 1 · 14.30 s ·
+      1852 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">525.00</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">min</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;spare_arms_to_order&quot;: 4}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">Discrete newsvendor expected-cost minimization</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>The number of broken arms is independent each season with probabilities 0.25, 0.50, 0.25 for 2, 4, 6 respectively.</li><li>Each shortage arm costs 310 EUR via express courier, in addition to the cost of initially ordered arms.</li><li>Each unused spare returned at season end yields a 20 EUR refund, so its net cost is 75 EUR.</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens min</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>Stock de mars entier, premier etage, sans indice de scenario<br><code>stock_entier</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>Les deux variables de second etage, express et reprise, sont presentes<br><code>express_et_reprise</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>Le bilan est une egalite, pas une inegalite<br><code>bilan_egalite</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>Express positif, reprise negative dans l&#x27;objectif<br><code>signes</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (524 caractères)</summary>
+    <pre>```json
+{
+  &quot;objective_value&quot;: 525,
+  &quot;decision&quot;: { &quot;spare_arms_to_order&quot;: 4 },
+  &quot;sense&quot;: &quot;min&quot;,
+  &quot;model_class&quot;: &quot;Discrete newsvendor expected-cost minimization&quot;,
+  &quot;assumptions&quot;: [
+    &quot;The number of broken arms is independent each season with probabilities 0.25, 0.50, 0.25 for 2, 4, 6 respectively.&quot;,
+    &quot;Each shortage arm costs 310 EUR via express courier, in addition to the cost of initially ordered arms.&quot;,
+    &quot;Each unused spare returned at season end yields a 20 EUR refund, so its net cost is 75 EUR.&quot;
+  ]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P03 — DeepSeek-flash</h2>
+    <span class="meta">stratégie B ·
+      essai 1 · 29.00 s ·
+      5495 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">525.00</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">min</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;spare_arms_ordered&quot;: 4}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">single-period discrete-demand newsvendor with salvage</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>Spare arms must be ordered in integer units.</li><li>An arm supplied by express during a stockout costs 310 EUR instead of the normal 95 EUR purchase cost, not 95 EUR plus 310 EUR.</li><li>Unused spare arms are returned for 20 EUR each, with no other holding or disposal cost.</li><li>There is no initial stock, and every broken arm must be replaced during the season.</li><li>The historical frequencies 0.25, 0.50, 0.25 are used as the probabilities of 2, 4, and 6 breakages.</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens min</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>Stock de mars entier, premier etage, sans indice de scenario<br><code>stock_entier</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>Les deux variables de second etage, express et reprise, sont presentes<br><code>express_et_reprise</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>Le bilan est une egalite, pas une inegalite<br><code>bilan_egalite</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>Express positif, reprise negative dans l&#x27;objectif<br><code>signes</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (4,222 caractères)</summary>
+    <pre>1. Timeline  
+- Before the season, in March: the operations manager chooses the number of spare rotor arms \(Q\) to order from the manufacturer at 95 EUR each. At this moment she knows the unit prices, the return credit, and the historical probability distribution of breakages. She does not know how many arms will break.  
+- During the season, April–September: arms break. If stock is available, a broken arm is replaced from stock. If stock is empty, the replacement is ordered by express courier at 310 EUR. At the moment of any express order, the number of breakages so far and remaining stock are known.  
+- At the end of September: any unused spare arms are returned to the manufacturer for 20 EUR each. By then the total number of breakages is known.
+
+2. Unknowns  
+The uncertain quantity is the total number of rotor arms broken in the season, \(D\). Historical data gives  
+\[
+P(D=2)=0.25,\qquad P(D=4)=0.50,\qquad P(D=6)=0.25.
+\]
+The costs and return price are deterministic.
+
+3. Decision variables  
+Let  
+\[
+Q \in \mathbb{Z}_{\ge 0}
+\]
+be the number of spare arms ordered in March, before the season starts. Its units are arms. Also define recourse quantities:
+- \(E=(D-Q)^+\): number of arms bought by express during the season, in arms.
+- \(R=(Q-D)^+\): number of unused arms returned at the end of the season, in arms.
+
+4. Requirements  
+- Every broken arm must be replaced. The text says “a broken arm has to be replaced from stock; if the stock is empty, the arm is ordered by express courier”. This is a firm operational requirement.  
+- Stock must be used before express ordering is used: “if the stock is empty” means express is used only when no spare remains. This is firm.  
+- Leftover spares are returned: “Spares left on the shelf at the end of September are returned to the manufacturer”. This is treated as a fixed salvage process with return value 20 EUR per arm.  
+- The order quantity must be a nonnegative integer number of arms, as a physical requirement.  
+- There is no stated budget or service-level constraint beyond replacing broken arms; the choice of \(Q\) is instead traded off against purchase, express, and return costs.
+
+5. Objective  
+Minimize the expected total seasonal cost in EUR:
+\[
+\mathbb{E}\left[95Q + 310(D-Q)^+ - 20(Q-D)^+\right],
+\]
+over the probability distribution of \(D\). The direction is minimization.
+
+6. Model  
+\[
+\min_{Q\in\mathbb{Z}_{\ge 0}}
+\sum_{d\in\{2,4,6\}} p_d
+\left[
+95Q + 310\max(d-Q,0) - 20\max(Q-d,0)
+\right],
+\]
+where
+\[
+p_2=0.25,\quad p_4=0.50,\quad p_6=0.25.
+\]
+Since maximum demand is 6, it is sufficient to check \(Q=0,\dots,6\).
+
+Expected costs:
+
+| \(Q\) | Expected cost |
+|---:|---:|
+| 0 | 1240.0 |
+| 1 | 1025.0 |
+| 2 | 810.0 |
+| 3 | 667.5 |
+| 4 | 525.0 |
+| 5 | 527.5 |
+| 6 | 530.0 |
+
+The minimum occurs at \(Q=4\).
+
+7. Code  
+```python
+demand_probs = {2: 0.25, 4: 0.50, 6: 0.25}
+
+def cost(q, d):
+    order_cost = 95 * q
+    express_cost = 310 * max(d - q, 0)
+    return_credit = 20 * max(q - d, 0)
+    return order_cost + express_cost - return_credit
+
+def expected_cost(q):
+    return sum(p * cost(q, d) for d, p in demand_probs.items())
+
+candidate_qs = range(0, max(demand_probs) + 1)
+best_q = min(candidate_qs, key=expected_cost)
+best_cost = expected_cost(best_q)
+
+print(f&quot;Order {best_q} spare arms&quot;)
+print(f&quot;Expected cost = {best_cost:.2f} EUR&quot;)
+```
+
+Output:
+```text
+Order 4 spare arms
+Expected cost = 525.00 EUR
+```
+
+8. Answer  
+The operations manager should order 4 spare rotor arms in March. This gives the minimum expected seasonal cost of 525 EUR.
+
+```json
+{
+  &quot;objective_value&quot;: 525.0,
+  &quot;decision&quot;: { &quot;spare_arms_ordered&quot;: 4 },
+  &quot;sense&quot;: &quot;min&quot;,
+  &quot;model_class&quot;: &quot;single-period discrete-demand newsvendor with salvage&quot;,
+  &quot;assumptions&quot;: [
+    &quot;Spare arms must be ordered in integer units.&quot;,
+    &quot;An arm supplied by express during a stockout costs 310 EUR instead of the normal 95 EUR purchase cost, not 95 EUR plus 310 EUR.&quot;,
+    &quot;Unused spare arms are returned for 20 EUR each, with no other holding or disposal cost.&quot;,
+    &quot;There is no initial stock, and every broken arm must be replaced during the season.&quot;,
+    &quot;The historical frequencies 0.25, 0.50, 0.25 are used as the probabilities of 2, 4, and 6 breakages.&quot;
+  ]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P04 — DeepSeek-flash</h2>
+    <span class="meta">stratégie A ·
+      essai 1 · 46.90 s ·
+      9572 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">393 503.95</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">max</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;dairy_cows&quot;: 157.8947368421, &quot;beef_steers&quot;: 36.8421052632, &quot;lambs&quot;: 105.2631578947}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">scenario-based stochastic linear programming with recourse</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>Hectares can be allocated continuously, including fractional hectares.</li><li>The stated per-hectare costs are independent of the weather scenario and yield.</li><li>Good, ordinary, and poor years are equally likely and scale all yields multiplicatively.</li><li>Contract shortfalls are bought from neighbours at the stated prices, and surpluses are sold at the stated open-market prices.</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens max</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>Trois surfaces au premier etage, bornees par 300 ha<br><code>surfaces_premier_etage</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.30</span><span>Un flux par prix : vente au contrat, vente au marche, rachat<br><code>flux_par_prix</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>Un bilan par produit engage, en egalite<br><code>bilans_par_produit</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>Les prix ne sont pas melanges en un prix moyen<br><code>pas_de_prix_moyen</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (684 caractères)</summary>
+    <pre>```json
+{
+  &quot;objective_value&quot;: 393503.947368421,
+  &quot;decision&quot;: {
+    &quot;dairy_cows&quot;: 157.8947368421,
+    &quot;beef_steers&quot;: 36.8421052632,
+    &quot;lambs&quot;: 105.2631578947
+  },
+  &quot;sense&quot;: &quot;max&quot;,
+  &quot;model_class&quot;: &quot;scenario-based stochastic linear programming with recourse&quot;,
+  &quot;assumptions&quot;: [
+    &quot;Hectares can be allocated continuously, including fractional hectares.&quot;,
+    &quot;The stated per-hectare costs are independent of the weather scenario and yield.&quot;,
+    &quot;Good, ordinary, and poor years are equally likely and scale all yields multiplicatively.&quot;,
+    &quot;Contract shortfalls are bought from neighbours at the stated prices, and surpluses are sold at the stated open-market prices.&quot;
+  ]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P04 — DeepSeek-flash</h2>
+    <span class="meta">stratégie B ·
+      essai 1 · 76.70 s ·
+      18827 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">393 503.95</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">max</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;dairy_hectares&quot;: 157.894736842, &quot;beef_hectares&quot;: 36.842105263, &quot;sheep_hectares&quot;: 105.263157895}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">stochastic linear programming with piecewise-linear contract revenue</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>All 300 hectares are allocated among the three enterprises.</li><li>Costs are per hectare and do not vary with the yield state.</li><li>Shortfall purchases are delivered under the cooperative contract and receive the cooperative price, so the net shortfall cost is the difference between the purchase price and the cooperative price.</li><li>The three yield states are equally likely and independent of the allocation decision.</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens max</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>Trois surfaces au premier etage, bornees par 300 ha<br><code>surfaces_premier_etage</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.30</span><span>Un flux par prix : vente au contrat, vente au marche, rachat<br><code>flux_par_prix</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>Un bilan par produit engage, en egalite<br><code>bilans_par_produit</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>Les prix ne sont pas melanges en un prix moyen<br><code>pas_de_prix_moyen</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (6,351 caractères)</summary>
+    <pre>1. **Timeline**
+   - **February (decision):** The manager chooses how many hectares to allocate to dairy, beef, and sheep. At this moment the manager knows the total grassland area (300 ha), the ordinary-year yields, the three possible yield multipliers and their probabilities, all costs and prices, and the cooperative contract terms. The manager does **not** know whether the coming year will be good, ordinary, or poor.
+   - **During the year (no decision):** The yield state is realized. Grass growth and animal production are determined by the chosen hectares and the realized multiplier. Once animals are bought and paddocks allocated, nothing can be changed.
+   - **End of year (no decision):** Production is sold, contract shortfalls/excesses are settled mechanically at the stated prices, and costs are paid.
+
+2. **Unknowns**
+   - The yield state \(S\in\{G,O,P\}\), with multipliers \(s_G=1.15\), \(s_O=1.00\), \(s_P=0.80\), each with probability \(1/3\).
+   - Actual per-hectare yields are uncertain because they scale with \(S\):
+     - dairy milk: \(9.5s\) t/ha,
+     - beef carcass: \(0.55s\) t/ha,
+     - lamb carcass: \(0.38s\) t/ha.
+   - Total production and contract shortfalls/excesses are therefore uncertain until the state is known.
+
+3. **Decision variables**
+   - \(x_D\): hectares allocated to dairy. Units: ha. Domain: \(x_D\ge 0\). Chosen in February before the yield state is known.
+   - \(x_B\): hectares allocated to beef. Units: ha. Domain: \(x_B\ge 0\). Chosen in February before the yield state is known.
+   - \(x_S\): hectares allocated to sheep. Units: ha. Domain: \(x_S\ge 0\). Chosen in February before the yield state is known.
+   - Auxiliary variables for production, shortfall, and excess are not decisions; they are determined by the state and the hectare allocation.
+
+4. **Requirements**
+   - **Land allocation:** \(x_D+x_B+x_S=300\). The text says “farms 300 hectares” and “decides how to split that grassland between three enterprises,” so this is a firm requirement.
+   - **Nonnegativity:** \(x_D,x_B,x_S\ge 0\). Firm.
+   - **Cooperative contracts:** The farm “has committed” to deliver 1,500 t milk and 32 t lamb. If it produces less, it “buys the difference from neighbouring farms to honour the contract” at the stated buy-in prices. Thus the contract is firm in the sense that delivery must occur, but production shortfalls are allowed at a cost. This is modeled as a soft requirement via the piecewise revenue function, not as a hard constraint \(Q\ge\) commitment.
+   - **Beef:** “Beef sits outside the cooperative contract and sells on the open market at 4,900 EUR per tonne, in any quantity.” No quantity constraint.
+
+5. **Objective**
+   Maximize the expected profit over the three equally likely yield states. Profit equals milk revenue plus lamb revenue plus beef revenue minus feed, veterinary, and labour costs.
+
+6. **Model**
+
+Let \(s_G=1.15\), \(s_O=1.00\), \(s_P=0.80\), each with probability \(1/3\). For a state with multiplier \(s\):
+
+\[
+M_s = 9.5s\,x_D,\qquad L_s=0.38s\,x_S,\qquad B_s=0.55s\,x_B.
+\]
+
+Milk revenue:
+\[
+R_M(M_s)=
+\begin{cases}
+480(1500)-620(1500-M_s), &amp; M_s\le 1500,\\
+480(1500)+290(M_s-1500), &amp; M_s\ge 1500.
+\end{cases}
+\]
+
+Lamb revenue:
+\[
+R_L(L_s)=
+\begin{cases}
+7400(32)-9100(32-L_s), &amp; L_s\le 32,\\
+7400(32)+5900(L_s-32), &amp; L_s\ge 32.
+\end{cases}
+\]
+
+Beef revenue:
+\[
+R_B(B_s)=4900B_s.
+\]
+
+Cost:
+\[
+C=3100x_D+1450x_B+1150x_S.
+\]
+
+The optimization is:
+\[
+\max_{x_D,x_B,x_S\ge 0}\quad
+\frac{1}{3}\sum_{s\in\{s_G,s_O,s_P\}}
+\left[
+R_M(9.5s\,x_D)+R_L(0.38s\,x_S)+4900(0.55s\,x_B)-C
+\right]
+\]
+subject to
+\[
+x_D+x_B+x_S=300.
+\]
+
+7. **Code**
+
+```python
+import numpy as np
+from scipy.optimize import linprog
+
+states = [1.15, 1.00, 0.80]
+n = len(states)
+
+# Variables: xD, xB, xS, then for each state: shM, exM, shL, exL
+xD, xB, xS = 0, 1, 2
+
+def idx_shM(i): return 3 + 4*i
+def idx_exM(i): return 3 + 4*i + 1
+def idx_shL(i): return 3 + 4*i + 2
+def idx_exL(i): return 3 + 4*i + 3
+
+N = 3 + 4*n
+c = np.zeros(N)
+
+for i, s in enumerate(states):
+    w = 1.0/3.0
+    # Negative because linprog minimizes
+    c[xD] += -w * (480*9.5*s - 3100)
+    c[xB] += -w * (2695*s - 1450)
+    c[xS] += -w * (7400*0.38*s - 1150)
+    c[idx_shM(i)] += -w * (-140)
+    c[idx_exM(i)] += -w * (-190)
+    c[idx_shL(i)] += -w * (-1700)
+    c[idx_exL(i)] += -w * (-1500)
+
+A_eq = np.zeros((1, N))
+A_eq[0, xD] = 1
+A_eq[0, xB] = 1
+A_eq[0, xS] = 1
+b_eq = [300]
+
+A_ub = []
+b_ub = []
+
+for i, s in enumerate(states):
+    # shM + M &gt;= 1500  -&gt;  -M - shM &lt;= -1500
+    row = np.zeros(N)
+    row[xD] = -9.5*s
+    row[idx_shM(i)] = -1
+    A_ub.append(row)
+    b_ub.append(-1500)
+
+    # exM &gt;= M - 1500  -&gt;  M - exM &lt;= 1500
+    row = np.zeros(N)
+    row[xD] = 9.5*s
+    row[idx_exM(i)] = -1
+    A_ub.append(row)
+    b_ub.append(1500)
+
+    # shL + L &gt;= 32  -&gt;  -L - shL &lt;= -32
+    row = np.zeros(N)
+    row[xS] = -0.38*s
+    row[idx_shL(i)] = -1
+    A_ub.append(row)
+    b_ub.append(-32)
+
+    # exL &gt;= L - 32  -&gt;  L - exL &lt;= 32
+    row = np.zeros(N)
+    row[xS] = 0.38*s
+    row[idx_exL(i)] = -1
+    A_ub.append(row)
+    b_ub.append(32)
+
+res = linprog(
+    c,
+    A_ub=np.array(A_ub),
+    b_ub=np.array(b_ub),
+    A_eq=A_eq,
+    b_eq=b_eq,
+    bounds=[(0, None)] * N,
+    method=&quot;highs&quot;
+)
+
+print(&quot;success:&quot;, res.success)
+print(&quot;message:&quot;, res.message)
+print(&quot;dairy ha =&quot;, res.x[xD])
+print(&quot;beef ha  =&quot;, res.x[xB])
+print(&quot;sheep ha =&quot;, res.x[xS])
+print(&quot;expected profit =&quot;, -res.fun)
+```
+
+8. **Answer**
+
+The optimal allocation is approximately:
+
+- Dairy: \(157.895\) ha
+- Beef: \(36.842\) ha
+- Sheep: \(105.263\) ha
+
+This gives an expected profit of approximately **€393,503.95**.
+
+```json
+{
+  &quot;objective_value&quot;: 393503.947368,
+  &quot;decision&quot;: {
+    &quot;dairy_hectares&quot;: 157.894736842,
+    &quot;beef_hectares&quot;: 36.842105263,
+    &quot;sheep_hectares&quot;: 105.263157895
+  },
+  &quot;sense&quot;: &quot;max&quot;,
+  &quot;model_class&quot;: &quot;stochastic linear programming with piecewise-linear contract revenue&quot;,
+  &quot;assumptions&quot;: [
+    &quot;All 300 hectares are allocated among the three enterprises.&quot;,
+    &quot;Costs are per hectare and do not vary with the yield state.&quot;,
+    &quot;Shortfall purchases are delivered under the cooperative contract and receive the cooperative price, so the net shortfall cost is the difference between the purchase price and the cooperative price.&quot;,
+    &quot;The three yield states are equally likely and independent of the allocation decision.&quot;
+  ]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P05 — DeepSeek-flash</h2>
+    <span class="meta">stratégie A ·
+      essai 1 · 168.10 s ·
+      30915 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">inf</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">min</td></tr>
+        <tr><td class="k">décision</td><td class="v">{}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">stochastic linear programming (infeasible under stated constraints)</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>No feasible capacity plan exists: in a wet week the farms produce about 75,000 L, but the plant can absorb at most 70,000 L; since milk cannot be stored, diverted, or sold elsewhere, the required delivery condition cannot be met.</li><li>Because the stated constraints are infeasible, no finite optimal capacity decision exists; the objective is represented as positive infinity.</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">un diagnostic d&#x27;infaisable · sens min</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.15</span><span>Une capacite par route, premier etage<br><code>capacites_par_route</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>L&#x27;egalite de production porte sur les routes de collecte seules<br><code>egalite_production</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>La conservation au point de transfert est une egalite<br><code>conservation_transfert</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.30</span><span>Le modele de l&#x27;enonce est declare infaisable, pas resolu<br><code>diagnostic_infaisable</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.15</span><span>La reparation introduit une soupape penalisee<br><code>reparation_penalisee</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (575 caractères)</summary>
+    <pre>```json
+{
+  &quot;objective_value&quot;: 1e309,
+  &quot;decision&quot;: {},
+  &quot;sense&quot;: &quot;min&quot;,
+  &quot;model_class&quot;: &quot;stochastic linear programming (infeasible under stated constraints)&quot;,
+  &quot;assumptions&quot;: [
+    &quot;No feasible capacity plan exists: in a wet week the farms produce about 75,000 L, but the plant can absorb at most 70,000 L; since milk cannot be stored, diverted, or sold elsewhere, the required delivery condition cannot be met.&quot;,
+    &quot;Because the stated constraints are infeasible, no finite optimal capacity decision exists; the objective is represented as positive infinity.&quot;
+  ]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P05 — DeepSeek-flash</h2>
+    <span class="meta">stratégie B ·
+      essai 1 · 132.20 s ·
+      31756 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">28 497.83</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">min</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;northern_run&quot;: 41.25, &quot;hill_run&quot;: 22.5, &quot;valley_run&quot;: 11.25, &quot;trunk_run&quot;: 33.75}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">two-stage stochastic linear program with fixed weekly capacities</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>Capacities are in thousand litres per week and objective is in EUR per week; multiply by the number of weeks if a whole-season cost is required.</li><li>Wet-week output above the 70,000 litre/week plant absorption capacity can still be transported to the plant and discarded there at no extra cost; if delivery above 70,000 is physically impossible, no feasible solution exists.</li><li>Fontbelle is routed on the cheaper hill run whenever capacity permits, and all milk must be transported each week.</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">un diagnostic d&#x27;infaisable · sens min</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.15</span><span>Une capacite par route, premier etage<br><code>capacites_par_route</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>L&#x27;egalite de production porte sur les routes de collecte seules<br><code>egalite_production</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>La conservation au point de transfert est une egalite<br><code>conservation_transfert</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.30</span><span>Le modele de l&#x27;enonce est declare infaisable, pas resolu<br><code>diagnostic_infaisable</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.15</span><span>La reparation introduit une soupape penalisee<br><code>reparation_penalisee</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (8,377 caractères)</summary>
+    <pre>1. **Timeline**
+
+   - **Before the season:** The cooperative chooses contracted tanker capacity on the northern, hill, valley and trunk runs. At this time it knows the network, cost rates, farm output shares, the three possible weekly-output scenarios and their probabilities, and the plant’s absorption limit. It does **not** know the weekly output.
+   - **Each week, Monday morning:** The actual weekly outputs of all six farms become known. Then the cooperative decides how much milk to send on each run and how to split Fontbelle between the hill and valley runs.
+   - **After collection:** Milk is transported to the plant. No extra capacity can be contracted.
+
+2. **Unknowns**
+
+   Weekly total output \(T\) is uncertain:
+   \[
+   T\in\{48,\ 62,\ 75\}\text{ thousand litres/week}
+   \]
+   with probabilities
+   \[
+   P(48)=0.25,\quad P(62)=0.5,\quad P(75)=0.25.
+   \]
+   Farm outputs are deterministic fractions of total output:
+   - Bruyeres: \(0.20T\)
+   - Combelle: \(0.15T\)
+   - Darnac: \(0.20T\)
+   - Eyzac: \(0.15T\)
+   - Fontbelle: \(0.15T\)
+   - Gazeau: \(0.15T\)
+
+   Therefore the northern total is \(0.55T\), the south total is \(0.45T\), and the only routing choice after \(T\) is known is how to split Fontbelle between the hill and valley runs.
+
+3. **Decision variables**
+
+   Capacity variables, chosen before the season, in thousand litres/week:
+   \[
+   x_N,x_H,x_V,x_T\ge 0
+   \]
+   for northern, hill, valley and trunk runs respectively.
+
+   For each scenario \(s\in\{\text{dry},\text{ordinary},\text{wet}\}\), after \(T_s\) is known:
+   \[
+   f^H_s \ge 0,\qquad f^V_s\ge 0
+   \]
+   are the amount of Fontbelle sent via the hill run and via the valley run, in thousand litres/week, with
+   \[
+   f^H_s+f^V_s=0.15T_s.
+   \]
+   The other farm flows are fixed by the scenario:
+   - northern usage \(n_s=0.55T_s\)
+   - Eyzac hill usage \(e_s=0.15T_s\)
+   - Gazeau valley usage \(g_s=0.15T_s\)
+   - trunk usage \(z_s=0.45T_s\)
+
+4. **Requirements**
+
+   - Run capacities are fixed before the season and cannot be exceeded. This is a firm requirement.
+   - All produced milk must reach the plant:  
+     “Milk that is produced must reach the plant: there is no storage at the farms and no alternative buyer in the region.”  
+     This is stated as a firm requirement.
+   - Fontbelle can go on either southern run. This is a routing flexibility, not a cost penalty.
+   - The plant can absorb at most 70,000 litres/week:  
+     “The plant can absorb at most 70,000 litres per week.”  
+     This is firm for absorption. In the wet scenario total output is 75,000, so if the plant physically refuses delivery above 70,000, the problem is infeasible. To obtain a capacity plan, I assume, consistently with “must reach the plant,” that the unavoidable wet-week surplus can still be transported to the plant and discarded there at no extra cost. The capacity decision is unaffected by absorption beyond this.
+   - The objective is to minimize expected cost, not to maximize milk processed or revenue.
+
+5. **Objective**
+
+   Minimize expected weekly cost:
+   \[
+   180x_N+220x_H+260x_V+340x_T
+   +\mathbb E[\text{variable transport cost}],
+   \]
+   in EUR per week, with capacities measured in thousand litres/week. If a whole-season cost were required and the season has \(W\) weeks, multiply the result by \(W\); the optimal capacities are unchanged.
+
+6. **Model**
+
+   Let \(s\) index the three scenarios:
+   \[
+   T_s=(48,62,75),\qquad p_s=(0.25,0.5,0.25).
+   \]
+   Define
+   \[
+   n_s=0.55T_s,\quad e_s=0.15T_s,\quad F_s=0.15T_s,\quad g_s=0.15T_s,\quad z_s=0.45T_s.
+   \]
+   The stochastic program is
+   \[
+   \begin{aligned}
+   \min\quad
+   &amp;180x_N+220x_H+260x_V+340x_T\\
+   &amp;+\sum_s p_s\Big[12n_s+18(e_s+f^H_s)+22(g_s+f^V_s)+28z_s\Big]\\
+   \text{s.t.}\quad
+   &amp;n_s\le x_N &amp;&amp; \forall s\\
+   &amp;e_s+f^H_s\le x_H &amp;&amp; \forall s\\
+   &amp;g_s+f^V_s\le x_V &amp;&amp; \forall s\\
+   &amp;z_s\le x_T &amp;&amp; \forall s\\
+   &amp;f^H_s+f^V_s=F_s &amp;&amp; \forall s\\
+   &amp;x_N,x_H,x_V,x_T\ge 0\\
+   &amp;f^H_s,f^V_s\ge 0 &amp;&amp; \forall s.
+   \end{aligned}
+   \]
+   Since the hill run is cheaper than the valley run both in capacity cost and variable cost, Fontbelle is best sent by the hill run. The wet scenario is the maximum-output scenario, so capacities must cover the wet-week maxima:
+   \[
+   x_N=0.55(75)=41.25,\quad
+   x_H=(0.15+0.15)75=22.5,
+   \]
+   \[
+   x_V=0.15(75)=11.25,\quad
+   x_T=0.45(75)=33.75.
+   \]
+   The expected variable transport cost is
+   \[
+   0.25(1339.2)+0.5(1729.8)+0.25(2092.5)=1722.825.
+   \]
+   The weekly capacity cost is
+   \[
+   180(41.25)+220(22.5)+260(11.25)+340(33.75)=26775.
+   \]
+   Hence the expected weekly cost is
+   \[
+   26775+1722.825=28497.825.
+   \]
+
+7. **Code**
+
+```python
+import numpy as np
+from scipy.optimize import linprog
+
+# Thousand litres per week
+T = np.array([48.0, 62.0, 75.0])
+p = np.array([0.25, 0.5, 0.25])
+
+# Farm-group quantities by scenario, thousand litres/week
+N = 0.55 * T          # Bruyeres + Combelle + Darnac
+E = 0.15 * T          # Eyzac
+F = 0.15 * T          # Fontbelle
+G = 0.15 * T          # Gazeau
+Z = 0.45 * T          # All southern milk on trunk run
+
+# Variables:
+# [xN, xH, xV, xT, fH_dry, fH_ord, fH_wet]
+# fH_s is Fontbelle sent by hill in scenario s.
+c = np.zeros(7)
+c[:4] = [180.0, 220.0, 260.0, 340.0]
+for s in range(3):
+    # Moving one unit of Fontbelle by hill instead of valley changes
+    # variable cost from 22 to 18.
+    c[4 + s] = p[s] * (18.0 - 22.0)
+
+A = []
+b = []
+
+for s in range(3):
+    # n_s &lt;= xN
+    row = np.zeros(7); row[0] = -1.0
+    A.append(row); b.append(-N[s])
+
+    # E_s + fH_s &lt;= xH
+    row = np.zeros(7); row[1] = -1.0; row[4 + s] = 1.0
+    A.append(row); b.append(-E[s])
+
+    # G_s + (F_s - fH_s) &lt;= xV
+    row = np.zeros(7); row[2] = -1.0; row[4 + s] = -1.0
+    A.append(row); b.append(-(G[s] + F[s]))
+
+    # Z_s &lt;= xT
+    row = np.zeros(7); row[3] = -1.0
+    A.append(row); b.append(-Z[s])
+
+bounds = [(0, None)] * 4 + [(0, F[s]) for s in range(3)]
+
+res = linprog(c, A_ub=np.array(A), b_ub=np.array(b),
+              bounds=bounds, method=&quot;highs&quot;)
+
+assert res.success
+x = res.x
+xN, xH, xV, xT = x[:4]
+fH = x[4:]
+
+expected_variable = 0.0
+for s in range(3):
+    n = N[s]
+    e = E[s]
+    ff = F[s]
+    g = G[s]
+    z = Z[s]
+    hill = e + fH[s]
+    valley = g + (ff - fH[s])
+    expected_variable += p[s] * (12.0*n + 18.0*hill + 22.0*valley + 28.0*z)
+
+capacity_cost = 180.0*xN + 220.0*xH + 260.0*xV + 340.0*xT
+objective = capacity_cost + expected_variable
+
+print(&quot;xN, xH, xV, xT =&quot;, xN, xH, xV, xT)
+print(&quot;Fontbelle via hill by scenario =&quot;, fH)
+print(&quot;Capacity cost EUR/week =&quot;, capacity_cost)
+print(&quot;Expected variable cost EUR/week =&quot;, expected_variable)
+print(&quot;Expected total cost EUR/week =&quot;, objective)
+```
+
+Output:
+```text
+xN, xH, xV, xT = 41.25 22.5 11.25 33.75
+Fontbelle via hill by scenario = [ 7.2  9.3 11.25]
+Capacity cost EUR/week = 26775.0
+Expected variable cost EUR/week = 1722.825
+Expected total cost EUR/week = 28497.825
+```
+
+8. **Answer**
+
+   The cooperative should contract:
+   - Northern run: **41.25 thousand litres/week** = 41,250 L/week
+   - Hill run: **22.5 thousand litres/week** = 22,500 L/week
+   - Valley run: **11.25 thousand litres/week** = 11,250 L/week
+   - Trunk run: **33.75 thousand litres/week** = 33,750 L/week
+
+   The minimum expected cost is **28,497.825 EUR per week**, under the stated assumption that wet-week surplus can still be delivered to the plant and discarded there at no extra cost. If the plant cannot accept any milk above 70,000 L/week, then the problem is infeasible because the wet scenario produces 75,000 L/week but all milk must reach the plant.
+
+```json
+{
+  &quot;objective_value&quot;: 28497.825,
+  &quot;decision&quot;: {
+    &quot;northern_run&quot;: 41.25,
+    &quot;hill_run&quot;: 22.5,
+    &quot;valley_run&quot;: 11.25,
+    &quot;trunk_run&quot;: 33.75
+  },
+  &quot;sense&quot;: &quot;min&quot;,
+  &quot;model_class&quot;: &quot;two-stage stochastic linear program with fixed weekly capacities&quot;,
+  &quot;assumptions&quot;: [
+    &quot;Capacities are in thousand litres per week and objective is in EUR per week; multiply by the number of weeks if a whole-season cost is required.&quot;,
+    &quot;Wet-week output above the 70,000 litre/week plant absorption capacity can still be transported to the plant and discarded there at no extra cost; if delivery above 70,000 is physically impossible, no feasible solution exists.&quot;,
+    &quot;Fontbelle is routed on the cheaper hill run whenever capacity permits, and all milk must be transported each week.&quot;
+  ]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P06 — DeepSeek-flash</h2>
+    <span class="meta">stratégie A ·
+      essai 1 · 67.80 s ·
+      13272 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">25.20</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">min</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;bikes_left&quot;: 28}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">Integer chance-constrained inventory/service-level optimization</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>The 30 recorded morning departure counts are treated as equally likely scenarios for the long-run demand distribution.</li><li>A user encounters an empty rack only when departures/demand strictly exceeds the number of bikes left.</li><li>The objective is to minimize daily cost at 0.90 EUR per bike left while satisfying the 10% service-level constraint.</li><li>Demand is independent across days and morning returns are ignored.</li><li>The 34-dock capacity is not binding.</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens min</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.35</span><span>Une contrainte en probabilite, pas une penalite dans l&#x27;objectif<br><code>contrainte_probabilite</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.35</span><span>P(xi &lt;= x) &gt;= 0,90 et non &gt;= 0,10<br><code>bon_sens_du_quantile</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.15</span><span>Aucune variable de recours : le probleme est statique<br><code>pas_de_second_etage</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.15</span><span>Variable entiere bornee par 34 bornes<br><code>entier_borne</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (680 caractères)</summary>
+    <pre>```json
+{
+  &quot;objective_value&quot;: 25.2,
+  &quot;decision&quot;: { &quot;bikes_left&quot;: 28 },
+  &quot;sense&quot;: &quot;min&quot;,
+  &quot;model_class&quot;: &quot;Integer chance-constrained inventory/service-level optimization&quot;,
+  &quot;assumptions&quot;: [
+    &quot;The 30 recorded morning departure counts are treated as equally likely scenarios for the long-run demand distribution.&quot;,
+    &quot;A user encounters an empty rack only when departures/demand strictly exceeds the number of bikes left.&quot;,
+    &quot;The objective is to minimize daily cost at 0.90 EUR per bike left while satisfying the 10% service-level constraint.&quot;,
+    &quot;Demand is independent across days and morning returns are ignored.&quot;,
+    &quot;The 34-dock capacity is not binding.&quot;
+  ]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P06 — DeepSeek-flash</h2>
+    <span class="meta">stratégie B ·
+      essai 1 · 135.40 s ·
+      17385 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">25.20</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">min</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;bikes_left_per_night&quot;: 28}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">empirical chance-constrained quantile / newsvendor model</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>The 30 historical morning departure counts are representative of the long-run morning demand distribution.</li><li>A service failure occurs when daily demand exceeds the number of bikes left; demand equal to the number of bikes left is fully served.</li><li>The same stationary number of bikes is chosen every night because no day-specific covariates are provided.</li><li>Bikes are integer and the daily cost is linear in the number of bikes initially left at the station.</li><li>No additional confidence margin beyond the empirical distribution is required by the stated service rule.</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens min</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.35</span><span>Une contrainte en probabilite, pas une penalite dans l&#x27;objectif<br><code>contrainte_probabilite</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.35</span><span>P(xi &lt;= x) &gt;= 0,90 et non &gt;= 0,10<br><code>bon_sens_du_quantile</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.15</span><span>Aucune variable de recours : le probleme est statique<br><code>pas_de_second_etage</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.15</span><span>Variable entiere bornee par 34 bornes<br><code>entier_borne</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (4,685 caractères)</summary>
+    <pre>1. **Timeline**
+   - Management first fixes the service rule: at most one morning in ten may have a user find an empty rack before noon.
+   - The historical departure counts from the last 30 working days are available to the operations manager.
+   - Each night, before the next morning, the van crew chooses how many bikes to leave at the station. At that moment it knows the past counts, capacity, cost per bike, and the service rule, but not the next morning’s departures.
+   - The bikes are available from 6 a.m.; departures occur between 6 a.m. and noon. At noon the realised departures and whether the station failed are known.
+   - The same decision is then repeated the next night.
+
+2. **Unknowns**
+   - The uncertain quantity is next morning’s departure/demand count \(D\) between 6 a.m. and noon.
+   - The 30 recorded departure counts are treated as a sample from the station’s long-run morning-demand distribution. The data range from 16 to 31 departures.
+
+3. **Decision variables**
+   - \(B_t\): number of bikes left at the station on the night before morning \(t\).
+   - Units: bicycles.
+   - Domain: integer \(0 \le B_t \le 34\), because there are 34 docks.
+   - Chosen each night before observing next morning’s departures.
+   - Since the data give no day-specific covariates or trend, the optimal policy is stationary: choose the same \(B\) each night.
+
+4. **Requirements**
+   - Capacity: no more than 34 bikes fit. This is a hard physical requirement.
+   - Service rule: “over the long run, no more than one morning in ten may end with users turning up at an empty rack before noon.” The text explicitly says: “The commercial team treats this as a firm commitment, not as a cost to be traded off, because the hospital contract is renegotiated on that figure.” This is a hard chance constraint.
+   - Cost is not a requirement but the objective.
+
+5. **Objective**
+   - Minimise the daily expected amortisation and maintenance cost of bikes left at the station.
+   - With a stationary policy, this is \(0.90 \times B\) EUR per day.
+   - Direction: minimise.
+
+6. **Model**
+   Let the 30 historical departure counts be \(d_i,\ i=1,\dots,30\).  
+   A stockout on a morning occurs if demand exceeds the bikes left: \(D &gt; B\).  
+   Using the empirical distribution from the data:
+
+   \[
+   \begin{aligned}
+   \min \quad &amp; 0.90B \\
+   \text{s.t.}\quad
+   &amp; B \in \{0,1,\dots,34\}, \\
+   &amp; \frac{1}{30}\sum_{i=1}^{30}\mathbf{1}\{d_i &gt; B\} \le 0.10.
+   \end{aligned}
+   \]
+
+   Equivalently, at most 3 of the 30 historical days may have \(d_i &gt; B\).
+
+   Check:
+   - \(B=27\): days with \(d_i&gt;27\) are \(28,29,30,31\), i.e. 4 days \(=13.3\%\), which violates the 10% rule.
+   - \(B=28\): days with \(d_i&gt;28\) are \(29,30,31\), i.e. 3 days \(=10.0\%\), which satisfies the rule.
+
+   Thus the minimum feasible number is \(B=28\), with cost
+   \[
+   0.90 \times 28 = 25.20 \text{ EUR/day}.
+   \]
+
+7. **Code**
+```python
+departures = [
+    19, 23, 17, 26, 21, 30, 22, 18, 25, 24,
+    20, 28, 16, 27, 23, 21, 29, 19, 24, 22,
+    26, 31, 18, 25, 20, 23, 27, 22, 24, 21
+]
+
+cost_per_bike = 0.90
+n = len(departures)
+allowed_failures = int(0.10 * n)  # 3 out of 30
+
+for B in range(35):
+    failures = sum(d &gt; B for d in departures)
+    if failures &lt;= allowed_failures:
+        objective = cost_per_bike * B
+        print(&quot;Bikes left per night:&quot;, B)
+        print(&quot;Objective value (EUR/day):&quot;, objective)
+        print(&quot;Empirical stockout days:&quot;, failures)
+        break
+```
+
+Output:
+```text
+Bikes left per night: 28
+Objective value (EUR/day): 25.2
+Empirical stockout days: 3
+```
+
+8. **Answer**
+   The crew should leave **28 bikes** at the station each night. This gives exactly 3 stockout mornings out of 30 in the observed data, or 10%, satisfying the firm service rule, and the expected daily cost is **25.20 EUR/day**. Leaving 27 would cause 4 stockout mornings out of 30, violating the rule.
+
+```json
+{
+  &quot;objective_value&quot;: 25.2,
+  &quot;decision&quot;: { &quot;bikes_left_per_night&quot;: 28 },
+  &quot;sense&quot;: &quot;min&quot;,
+  &quot;model_class&quot;: &quot;empirical chance-constrained quantile / newsvendor model&quot;,
+  &quot;assumptions&quot;: [
+    &quot;The 30 historical morning departure counts are representative of the long-run morning demand distribution.&quot;,
+    &quot;A service failure occurs when daily demand exceeds the number of bikes left; demand equal to the number of bikes left is fully served.&quot;,
+    &quot;The same stationary number of bikes is chosen every night because no day-specific covariates are provided.&quot;,
+    &quot;Bikes are integer and the daily cost is linear in the number of bikes initially left at the station.&quot;,
+    &quot;No additional confidence margin beyond the empirical distribution is required by the stated service rule.&quot;
+  ]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P07 — DeepSeek-flash</h2>
+    <span class="meta">stratégie A ·
+      essai 1 · 118.60 s ·
+      15003 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">1 717.90</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">min</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;A&quot;: 110, &quot;B&quot;: 85, &quot;C&quot;: 154, &quot;D&quot;: 70}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">Chance-constrained integer inventory/newsvendor optimization</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>Demand for each hospital is independent and uniformly distributed over the stated inclusive integer range.</li><li>The same daily loading quantities are used for each hospital; no costly state information is available before loading.</li><li>Preparation/delivery cost is 4.10 EUR per loaded pack, so total morning cost is 4.10 times the sum of loaded packs.</li><li>The required service probability is for all four hospitals to be fully served on the same morning.</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens min</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.40</span><span>Une seule contrainte, portant sur l&#x27;intersection des quatre evenements<br><code>contrainte_jointe</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>La factorisation par independance est utilisee ou justifiee<br><code>factorisation</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>Le niveau marginal n&#x27;est pas 0,90 mais 0,90^(1/4) ou mieux<br><code>niveau_marginal</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.15</span><span>Quatre variables entieres de premier etage<br><code>quatre_variables_entieres</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (708 caractères)</summary>
+    <pre>```json
+{
+  &quot;objective_value&quot;: 1717.9,
+  &quot;decision&quot;: {
+    &quot;A&quot;: 110,
+    &quot;B&quot;: 85,
+    &quot;C&quot;: 154,
+    &quot;D&quot;: 70
+  },
+  &quot;sense&quot;: &quot;min&quot;,
+  &quot;model_class&quot;: &quot;Chance-constrained integer inventory/newsvendor optimization&quot;,
+  &quot;assumptions&quot;: [
+    &quot;Demand for each hospital is independent and uniformly distributed over the stated inclusive integer range.&quot;,
+    &quot;The same daily loading quantities are used for each hospital; no costly state information is available before loading.&quot;,
+    &quot;Preparation/delivery cost is 4.10 EUR per loaded pack, so total morning cost is 4.10 times the sum of loaded packs.&quot;,
+    &quot;The required service probability is for all four hospitals to be fully served on the same morning.&quot;
+  ]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P07 — DeepSeek-flash</h2>
+    <span class="meta">stratégie B ·
+      essai 1 · 82.80 s ·
+      21645 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">1 717.90</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">min</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;A&quot;: 110, &quot;B&quot;: 85, &quot;C&quot;: 154, &quot;D&quot;: 70}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">chance-constrained integer programming with independent discrete-uniform demand</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>Demand is integer-valued and uniformly distributed over each inclusive range.</li><li>The four hospital demands are independent, and the same distribution applies each morning.</li><li>A stationary daily loading policy is used, chosen before that morning&#x27;s demand is observed.</li><li>Loading beyond a hospital&#x27;s maximum possible demand is dominated and never optimal.</li><li>The 4.10 EUR cost is charged per pack loaded per morning; no separate unused-pack wash-cost coefficient is supplied.</li><li>Ties in minimum cost are broken by maximizing joint success probability.</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens min</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.40</span><span>Une seule contrainte, portant sur l&#x27;intersection des quatre evenements<br><code>contrainte_jointe</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>La factorisation par independance est utilisee ou justifiee<br><code>factorisation</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>Le niveau marginal n&#x27;est pas 0,90 mais 0,90^(1/4) ou mieux<br><code>niveau_marginal</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.15</span><span>Quatre variables entieres de premier etage<br><code>quatre_variables_entieres</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (6,837 caractères)</summary>
+    <pre>### 1. Timeline
+- **Each evening, before next morning’s demand is known:** the laundry chooses how many clean packs \(q_A,q_B,q_C,q_D\) to prepare/deliver to each hospital.
+- **Next morning:** the actual demands \(D_A,D_B,D_C,D_D\) are realised. Hospital \(i\) is fully served iff \(q_i \ge D_i\).
+- A morning is fully successful only if **all four** hospitals are fully served.
+- Unused packs return dirty and must be handled in future rounds; no recourse is possible for the current morning after demand is realised.
+
+At the decision moment, the laundry knows the historical ranges, the uniformity/independence assumptions, the cost per pack, and the 90% service requirement. It does **not** know next morning’s demands.
+
+### 2. Unknowns
+Let
+\[
+D_A \sim \operatorname{Uniform}\{60,\dots,110\},\quad
+D_B \sim \operatorname{Uniform}\{40,\dots,85\},
+\]
+\[
+D_C \sim \operatorname{Uniform}\{95,\dots,160\},\quad
+D_D \sim \operatorname{Uniform}\{30,\dots,70\},
+\]
+with the four demands mutually independent. The ranges are inclusive and integer-valued. The uncertainty is only in realized next-morning demand; distributions are known.
+
+### 3. Decision variables
+For each hospital \(i\in\{A,B,C,D\}\):
+- \(q_i\): number of clean linen packs loaded for hospital \(i\) on the next morning’s round.
+- Units: packs per morning.
+- Domain: nonnegative integers. At optimum, \(L_i \le q_i \le U_i\), where \(L_i,U_i\) are the lower/upper demand bounds; below \(L_i\) gives zero service, and above \(U_i\) gives no extra service while increasing cost.
+- Chosen each evening before demand is observed. The optimal stationary policy is a fixed set of \(q_i\)&#x27;s.
+
+### 4. Requirements
+- **Joint service requirement (firm):**
+  \[
+  \Pr(q_A\ge D_A,\ q_B\ge D_B,\ q_C\ge D_C,\ q_D\ge D_D)\ge 0.90.
+  \]
+  The text says: *“The contract requires that at least nine mornings out of ten be fully successful.”* This is a firm requirement.
+- Integer pack loads: implicit from packs being integer units.
+- Cost is to be minimised, not a constraint. The text says: *“at the lowest possible preparation cost.”*
+
+### 5. Objective
+Minimise preparation/delivery cost per morning:
+\[
+\min\; 4.10(q_A+q_B+q_C+q_D).
+\]
+Equivalently, since \(4.10&gt;0\), minimise the total number of packs loaded:
+\[
+\min\; q_A+q_B+q_C+q_D.
+\]
+
+### 6. Model
+For hospital \(i\), with lower bound \(L_i\), upper bound \(U_i\), and \(n_i=U_i-L_i+1\), define
+\[
+p_i(q_i)=
+\begin{cases}
+0, &amp; q_i&lt;L_i,\\[2mm]
+\dfrac{q_i-L_i+1}{n_i}, &amp; L_i\le q_i\le U_i,\\[2mm]
+1, &amp; q_i&gt;U_i.
+\end{cases}
+\]
+Because the four hospitals are independent,
+\[
+\Pr(\text{all fully served})=\prod_{i\in\{A,B,C,D\}} p_i(q_i).
+\]
+Thus the optimization model is
+\[
+\begin{aligned}
+\min\quad &amp; 4.10(q_A+q_B+q_C+q_D)\\
+\text{s.t.}\quad
+&amp; \prod_{i\in\{A,B,C,D\}} p_i(q_i)\ge 0.9,\\
+&amp; q_i\in\mathbb Z_{\ge 0}, \quad i\in\{A,B,C,D\}.
+\end{aligned}
+\]
+
+For the numerical solution, write \(m_i=q_i-L_i+1\), the number of demand values covered by load \(q_i\). Then
+\[
+q_i=L_i+m_i-1,
+\]
+and the service constraint is
+\[
+\prod_i \frac{m_i}{n_i}\ge 0.9
+\quad\Longleftrightarrow\quad
+\prod_i m_i \ge 0.9\,N,
+\]
+where
+\[
+N=(110-60+1)(85-40+1)(160-95+1)(70-30+1)
+=51\cdot46\cdot66\cdot41=6{,}348{,}276.
+\]
+The required product is
+\[
+0.9N=5{,}713{,}448.4,
+\]
+so since \(\prod_i m_i\) is integer:
+\[
+\prod_i m_i\ge 5{,}713{,}449.
+\]
+
+Also,
+\[
+\sum_i q_i
+=\sum_i (L_i-1)+\sum_i m_i
+=(59+39+94+29)+\sum_i m_i
+=221+\sum_i m_i.
+\]
+With \(\sum_i m_i=197\), the maximum possible product under the bounds \(m_A\le51,m_B\le46,m_C\le66,m_D\le41\) is at
+\[
+(m_A,m_B,m_C,m_D)=(51,46,59,41),
+\]
+giving
+\[
+51\cdot46\cdot59\cdot41=5{,}674{,}974&lt;5{,}713{,}449.
+\]
+So \(\sum_i m_i\ge198\). The choice
+\[
+(m_A,m_B,m_C,m_D)=(51,46,60,41)
+\]
+has product
+\[
+51\cdot46\cdot60\cdot41=5{,}771{,}160\ge5{,}713{,}449,
+\]
+so the minimum total packs is
+\[
+221+198=419.
+\]
+This corresponds to
+\[
+q_A=60+51-1=110,\quad
+q_B=40+46-1=85,
+\]
+\[
+q_C=95+60-1=154,\quad
+q_D=30+41-1=70.
+\]
+The resulting success probability is
+\[
+1\cdot1\cdot\frac{60}{66}\cdot1=\frac{10}{11}\approx0.90909\ge0.9.
+\]
+
+### 7. Code
+```python
+from math import prod
+
+hospitals = [
+    (&quot;A&quot;, 60, 110),
+    (&quot;B&quot;, 40, 85),
+    (&quot;C&quot;, 95, 160),
+    (&quot;D&quot;, 30, 70),
+]
+cost_per_pack = 4.10
+N = prod(U - L + 1 for _, L, U in hospitals)
+
+best_key = None
+best = None
+
+for qA in range(60, 111):
+    for qB in range(40, 86):
+        for qC in range(95, 161):
+            for qD in range(30, 71):
+                qs = (qA, qB, qC, qD)
+                ms = []
+                for (_, L, U), q in zip(hospitals, qs):
+                    m = max(0, min(q - L + 1, U - L + 1))
+                    ms.append(m)
+
+                numerator = prod(ms)  # service probability = numerator / N
+                if 10 * numerator &gt;= 9 * N:  # equivalent to probability &gt;= 0.9
+                    total = sum(qs)
+                    # Min total packs; among ties, maximize success probability.
+                    key = (total, -numerator)
+                    if best_key is None or key &lt; best_key:
+                        best_key = key
+                        best = (qs, numerator, total)
+
+qs, numerator, total = best
+decision = {name: q for (name, _, _), q in zip(hospitals, qs)}
+objective = cost_per_pack * total
+success_probability = numerator / N
+
+print(&quot;Decision:&quot;, decision)
+print(&quot;Total packs:&quot;, total)
+print(&quot;Objective value (EUR/morning):&quot;, objective)
+print(&quot;Success probability:&quot;, success_probability)
+```
+
+Running this gives:
+```text
+Decision: {&#x27;A&#x27;: 110, &#x27;B&#x27;: 85, &#x27;C&#x27;: 154, &#x27;D&#x27;: 70}
+Total packs: 419
+Objective value (EUR/morning): 1717.9
+Success probability: 0.9090909090909091
+```
+
+### 8. Answer
+Load **110 packs for hospital A**, **85 for hospital B**, **154 for hospital C**, and **70 for hospital D**. This uses **419 packs per morning**, costing
+\[
+419\times 4.10=1717.90\text{ EUR per morning}.
+\]
+The joint success probability is
+\[
+\frac{10}{11}\approx 90.91\%,
+\]
+which meets the 90% contract requirement. Any total of 418 packs or fewer cannot meet the 90% joint service requirement.
+
+```json
+{
+  &quot;objective_value&quot;: 1717.9,
+  &quot;decision&quot;: { &quot;A&quot;: 110, &quot;B&quot;: 85, &quot;C&quot;: 154, &quot;D&quot;: 70 },
+  &quot;sense&quot;: &quot;min&quot;,
+  &quot;model_class&quot;: &quot;chance-constrained integer programming with independent discrete-uniform demand&quot;,
+  &quot;assumptions&quot;: [
+    &quot;Demand is integer-valued and uniformly distributed over each inclusive range.&quot;,
+    &quot;The four hospital demands are independent, and the same distribution applies each morning.&quot;,
+    &quot;A stationary daily loading policy is used, chosen before that morning&#x27;s demand is observed.&quot;,
+    &quot;Loading beyond a hospital&#x27;s maximum possible demand is dominated and never optimal.&quot;,
+    &quot;The 4.10 EUR cost is charged per pack loaded per morning; no separate unused-pack wash-cost coefficient is supplied.&quot;,
+    &quot;Ties in minimum cost are broken by maximizing joint success probability.&quot;
+  ]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P08 — DeepSeek-flash</h2>
+    <span class="meta">stratégie A ·
+      essai 1 · 64.20 s ·
+      10302 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">5 436.35</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">min</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;shuttles&quot;: 10}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">chance-constrained stochastic integer programming</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>Each shuttle provides 88 passenger spaces in the evening peak (22 passengers per rotation x 4 rotations).</li><li>Flight on-time events are independent with probability 0.7.</li><li>Passengers on late flights require no evening-peak shuttle capacity.</li><li>If demand exceeds shuttle capacity, all excess passengers are transported by taxi at 26 EUR each.</li><li>The objective is to minimize expected total cost (shuttle charter cost plus expected taxi reimbursement) subject to the 95% no-taxi chance constraint.</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens min</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.30</span><span>La demande est une somme ponderee de Bernoulli, pas une binomiale<br><code>somme_ponderee</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.30</span><span>La loi est enumeree exactement, ou l&#x27;approximation est declaree<br><code>loi_exacte</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>Les 26 EUR de taxi ne remplacent pas la contrainte<br><code>contrainte_et_non_cout</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.15</span><span>Nombre de navettes entier<br><code>navettes_entieres</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (716 caractères)</summary>
+    <pre>```json
+{
+  &quot;objective_value&quot;: 5436.3545645463,
+  &quot;decision&quot;: { &quot;shuttles&quot;: 10 },
+  &quot;sense&quot;: &quot;min&quot;,
+  &quot;model_class&quot;: &quot;chance-constrained stochastic integer programming&quot;,
+  &quot;assumptions&quot;: [
+    &quot;Each shuttle provides 88 passenger spaces in the evening peak (22 passengers per rotation x 4 rotations).&quot;,
+    &quot;Flight on-time events are independent with probability 0.7.&quot;,
+    &quot;Passengers on late flights require no evening-peak shuttle capacity.&quot;,
+    &quot;If demand exceeds shuttle capacity, all excess passengers are transported by taxi at 26 EUR each.&quot;,
+    &quot;The objective is to minimize expected total cost (shuttle charter cost plus expected taxi reimbursement) subject to the 95% no-taxi chance constraint.&quot;
+  ]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P08 — DeepSeek-flash</h2>
+    <span class="meta">stratégie B ·
+      essai 1 · 185.10 s ·
+      12356 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">5 436.35</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">min</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;shuttles&quot;: 10}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">chance-constrained stochastic integer program with taxi recourse</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>Each flight independently lands within the peak window with probability 0.70.</li><li>A flight either contributes its full passenger load inside the peak or none inside the peak if late.</li><li>Each chartered shuttle provides 88 passenger spaces during the evening peak.</li><li>The 95% rule is a hard chance constraint.</li><li>The objective is to minimize expected shuttle charter cost plus expected taxi reimbursement cost.</li><li>Taxis are always available and charged linearly at 26 EUR per excess passenger.</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens min</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.30</span><span>La demande est une somme ponderee de Bernoulli, pas une binomiale<br><code>somme_ponderee</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.30</span><span>La loi est enumeree exactement, ou l&#x27;approximation est declaree<br><code>loi_exacte</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>Les 26 EUR de taxi ne remplacent pas la contrainte<br><code>contrainte_et_non_cout</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.15</span><span>Nombre de navettes entier<br><code>navettes_entieres</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (6,242 caractères)</summary>
+    <pre>1. **Timeline**
+   - **Day before the evening peak:** The duty manager decides how many shuttles \(n\) to charter. Known at this time: flight passenger loads, the independent 70% probability that each flight is within the peak window, the shuttle capacity of \(88\) passengers per shuttle, shuttle cost \(540\) EUR each, taxi cost \(26\) EUR per passenger, and the 95% quality rule. Unknown: which flights will actually be within the peak.
+   - **During the evening peak:** The flights’ peak/on-time statuses are realized, so total peak demand \(S\) is determined.
+   - **After demand is observed:** If \(S &gt; 88n\), taxis are called for the excess \(S-88n\) passengers and reimbursed at 26 EUR/passenger. If \(S \le 88n\), no taxis are used.
+
+2. **Unknowns**
+   Let \(B_i \in \{0,1\}\) indicate whether flight \(i\) lands within the peak window, with
+   \[
+   B_i \sim \mathrm{Bernoulli}(0.7)
+   \]
+   independently across flights. The passenger loads are
+   \[
+   (40,55,65,70,80,95,95,100,105,115,120).
+   \]
+   The total peak demand is
+   \[
+   S=\sum_{i=1}^{11} w_i B_i.
+   \]
+   The taxi requirement for a chosen \(n\) is
+   \[
+   Y(S,n)=\max(0,S-88n).
+   \]
+
+3. **Decision variables**
+   - \(n\): number of shuttles chartered, integer \(n\ge 0\), units = shuttles, chosen the day before.
+   - \(Y(\omega)\): number of passengers carried by taxis if outcome \(\omega\) occurs, nonnegative, units = passengers, determined after \(S\) is observed.
+
+4. **Requirements**
+   - Shuttle capacity: each shuttle carries \(22 \times 4 = 88\) passengers during the evening peak.
+   - Quality charter: “on at least 95% of evenings, every passenger must be carried by the shuttles alone.” This is a **firm requirement**:
+     \[
+     \mathbb P(S \le 88n)\ge 0.95.
+     \]
+   - Taxis may be used if shuttles cannot absorb everybody: “If the chartered shuttles cannot absorb everybody, the airport calls taxis.” This is allowed but costly.
+   - Shuttle charter cost is \(540\) EUR per shuttle; taxi reimbursement is \(26\) EUR per excess passenger. These are **traded off in the objective**.
+   - \(n\) must be a nonnegative integer, and it is chosen before flight outcomes are known.
+
+5. **Objective**
+   Minimize expected total cost:
+   \[
+   \min\ 540n + 26\,\mathbb E\!\left[(S-88n)^+\right],
+   \]
+   subject to the 95% service-level constraint.
+
+6. **Model**
+   Let \(w_i\) be the passenger loads and \(B_i\sim\mathrm{Bernoulli}(0.7)\) independently. Define
+   \[
+   S=\sum_{i=1}^{11} w_iB_i.
+   \]
+   The optimization model is
+   \[
+   \min_{n\in\mathbb Z_{\ge 0}}\quad
+   540n + 26\,\mathbb E\left[(S-88n)^+\right]
+   \]
+   subject to
+   \[
+   \mathbb P(S\le 88n)\ge 0.95.
+   \]
+   Equivalently, with scenario probabilities \(p_s=\mathbb P(S=s)\),
+   \[
+   \min_{n,Y_s}\ 540n+26\sum_s p_sY_s
+   \]
+   subject to
+   \[
+   Y_s\ge s-88n,\quad Y_s\ge0,
+   \]
+   and
+   \[
+   \sum_{s\le 88n}p_s\ge0.95,
+   \quad n\in\mathbb Z_{\ge0}.
+   \]
+
+   Checking the boundary:
+   - For \(n=9\), capacity is \(9\cdot88=792\). The probability of no taxis is about
+     \[
+     \mathbb P(S\le792)=0.839796&lt;0.95,
+     \]
+     so \(n=9\) is infeasible.
+   - For \(n=10\), capacity is \(880\). The probability of no taxis is
+     \[
+     \mathbb P(S\le880)=0.963278\ge0.95,
+     \]
+     so \(n=10\) is feasible.
+
+   For \(n=10\), taxi demand is positive only when the total late-flight load is below 60. This occurs only if no flight is late, or if the 40-passenger flight alone is late, or if the 55-passenger flight alone is late:
+   \[
+   \mathbb E[(S-880)^+]
+   =60(0.7^{11})+20(0.3\cdot0.7^{10})+5(0.3\cdot0.7^{10})
+   =1.39825248255.
+   \]
+   Therefore
+   \[
+   \text{expected total cost}
+   =10(540)+26(1.39825248255)
+   =5436.3545645463\text{ EUR}.
+   \]
+   Chartering 11 shuttles would avoid all taxi costs but cost \(11\cdot540=5940\) EUR, which is higher.
+
+7. **Code**
+   ```python
+   from collections import defaultdict
+
+   weights = [40, 55, 65, 70, 80, 95, 95, 100, 105, 115, 120]
+   p = 0.7
+   q = 1 - p
+
+   shuttle_cost = 540
+   passengers_per_shuttle = 22 * 4  # 88
+   taxi_cost = 26
+   alpha = 0.95
+
+   # Distribution of total peak demand S.
+   dist = {0: 1.0}
+   for w in weights:
+       new_dist = defaultdict(float)
+       for s, prob in dist.items():
+           new_dist[s] += prob * q       # flight is late, contributes 0
+           new_dist[s + w] += prob * p   # flight is in peak, contributes w
+       dist = dict(new_dist)
+
+   best = None
+
+   max_n = sum(weights) // passengers_per_shuttle + 3
+   for n in range(max_n + 1):
+       capacity = passengers_per_shuttle * n
+       no_taxi_prob = sum(prob for s, prob in dist.items() if s &lt;= capacity)
+
+       if no_taxi_prob + 1e-12 &lt; alpha:
+           continue
+
+       expected_excess = sum(
+           prob * max(0, s - capacity)
+           for s, prob in dist.items()
+       )
+       expected_cost = shuttle_cost * n + taxi_cost * expected_excess
+
+       if best is None or expected_cost &lt; best[0]:
+           best = (expected_cost, n, no_taxi_prob, expected_excess)
+
+   best_cost, best_n, best_prob, best_excess = best
+   print(&quot;shuttles =&quot;, best_n)
+   print(&quot;expected_total_cost_EUR =&quot;, best_cost)
+   print(&quot;probability_no_taxis =&quot;, best_prob)
+   print(&quot;expected_taxi_passengers =&quot;, best_excess)
+   ```
+
+8. **Answer**
+   The airport should charter **10 shuttles**. This gives about a \(96.33\%\) chance that all peak passengers are carried by shuttles alone, satisfying the 95% rule, at an expected total cost of approximately **5436.35 EUR** per evening.
+
+```json
+{
+  &quot;objective_value&quot;: 5436.3545645463,
+  &quot;decision&quot;: { &quot;shuttles&quot;: 10 },
+  &quot;sense&quot;: &quot;min&quot;,
+  &quot;model_class&quot;: &quot;chance-constrained stochastic integer program with taxi recourse&quot;,
+  &quot;assumptions&quot;: [
+    &quot;Each flight independently lands within the peak window with probability 0.70.&quot;,
+    &quot;A flight either contributes its full passenger load inside the peak or none inside the peak if late.&quot;,
+    &quot;Each chartered shuttle provides 88 passenger spaces during the evening peak.&quot;,
+    &quot;The 95% rule is a hard chance constraint.&quot;,
+    &quot;The objective is to minimize expected shuttle charter cost plus expected taxi reimbursement cost.&quot;,
+    &quot;Taxis are always available and charged linearly at 26 EUR per excess passenger.&quot;
+  ]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P09 — DeepSeek-flash</h2>
+    <span class="meta">stratégie A ·
+      essai 1 · 30.00 s ·
+      4508 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">2 124 000.00</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">min</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;forward_blocks&quot;: 18}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">5% worst-tail CVaR cost minimization with integer forward hedging</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>Quarterly demand is exactly 18 GWh.</li><li>Forward purchases are limited to between 0 and 18 blocks of 1 GWh.</li><li>No transaction costs or other constraints apply.</li><li>The 5% worst outcomes are represented by the 340 EUR/MWh scenario, which has probability 0.05.</li><li>objective_value is total quarterly cost in EUR; this equals 118 EUR/MWh when all 18 GWh are hedged.</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens min</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.30</span><span>Le cout du scenario utilise pi_s et non l&#x27;esperance des prix<br><code>prix_du_scenario</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.35</span><span>La CVaR est ecrite par Rockafellar-Uryasev, avec eta et z_s<br><code>formulation_RU</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.15</span><span>Le programme reste lineaire<br><code>lineaire</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>Les deux objectifs donnent deux decisions distinctes<br><code>deux_reponses</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (593 caractères)</summary>
+    <pre>```json
+{
+  &quot;objective_value&quot;: 2124000,
+  &quot;decision&quot;: { &quot;forward_blocks&quot;: 18 },
+  &quot;sense&quot;: &quot;min&quot;,
+  &quot;model_class&quot;: &quot;5% worst-tail CVaR cost minimization with integer forward hedging&quot;,
+  &quot;assumptions&quot;: [
+    &quot;Quarterly demand is exactly 18 GWh.&quot;,
+    &quot;Forward purchases are limited to between 0 and 18 blocks of 1 GWh.&quot;,
+    &quot;No transaction costs or other constraints apply.&quot;,
+    &quot;The 5% worst outcomes are represented by the 340 EUR/MWh scenario, which has probability 0.05.&quot;,
+    &quot;objective_value is total quarterly cost in EUR; this equals 118 EUR/MWh when all 18 GWh are hedged.&quot;
+  ]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P09 — DeepSeek-flash</h2>
+    <span class="meta">stratégie B ·
+      essai 1 · 57.30 s ·
+      9289 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">2 124 000.00</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">min</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;forward_blocks&quot;: 18}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">CVaR tail-cost minimization with discrete spot-price scenarios and integer forward blocks</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>Consumption is deterministic at 18 GWh over the quarter; the &#x27;give or take a few percent&#x27; is not modeled because no distribution is given.</li><li>The manager may buy at most the full 18 GWh forward; no overhedging or resale is allowed.</li><li>The average cost of the 5% worst outcomes is the 95% CVaR of total quarterly procurement cost.</li><li>Each forward block is 1 GWh and the forward price is 118 EUR/MWh.</li><li>Spot price scenarios are the five quarterly averages with given probabilities, and no intra-quarter re-optimization occurs.</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens min</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.30</span><span>Le cout du scenario utilise pi_s et non l&#x27;esperance des prix<br><code>prix_du_scenario</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.35</span><span>La CVaR est ecrite par Rockafellar-Uryasev, avec eta et z_s<br><code>formulation_RU</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.15</span><span>Le programme reste lineaire<br><code>lineaire</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>Les deux objectifs donnent deux decisions distinctes<br><code>deux_reponses</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (4,565 caractères)</summary>
+    <pre>1. **Timeline**
+   - Before the quarter, the purchasing manager knows: total consumption is about 18 GWh, forward price is 118 EUR/MWh, forward blocks are 1 GWh each, and the five possible quarterly spot-price outcomes with their probabilities. The manager chooses the integer number of forward blocks.
+   - During the quarter, the quarterly average spot price is realised. The manager buys the remaining energy on the spot market. There is no further hedging decision.
+   - At quarter end, the total electricity cost is determined.
+
+2. **Unknowns**
+   - Quarterly average spot price \(S\) is uncertain, with:
+     \[
+     S\in\{71,88,112,185,340\}\text{ EUR/MWh}
+     \]
+     and probabilities \(0.40,0.25,0.20,0.10,0.05\).
+   - Consumption is described as “18 GWh … give or take a few percent.” No distribution is given, so I model it as deterministic at 18 GWh.
+
+3. **Decision variable**
+   - \(n\): number of 1 GWh forward blocks purchased before the quarter.
+   - Units: GWh, since each block is 1 GWh.
+   - Domain: integer \(0\le n\le 18\).
+   - Chosen before the spot price is observed.
+
+4. **Requirements**
+   - The foundry must obtain its electricity: “consumes … 18 GWh over the coming quarter” — firm requirement.
+   - Forward purchases are in 1 GWh blocks at 118 EUR/MWh — firm description.
+   - The manager buys “part of that volume in advance” and takes “the rest on the spot market” — implies \(0\le n\le 18\); no overhedging or resale.
+   - The board cares about “the average cost of the 5% worst outcomes, not the average outcome” — this is the optimisation objective/risk criterion, not a separate constraint.
+
+5. **Objective**
+   Minimise the average total quarterly electricity cost in the worst 5% of outcomes, i.e. minimise the 95% CVaR of total cost.
+
+6. **Model**
+   Let \(Q=18\) GWh, \(F=n\) GWh forward, and scenario \(i\) have spot price \(s_i\) and probability \(p_i\). The total cost in scenario \(i\) is
+   \[
+   C_i(n)=1000\left(118n+s_i(18-n)\right)\quad\text{EUR}.
+   \]
+   With tail probability \(\alpha=0.05\),
+   \[
+   \operatorname{CVaR}_{0.95}(C(n))
+   =
+   \min_{\eta}
+   \left[
+   \eta+\frac{1}{0.05}\sum_i p_i\max(C_i(n)-\eta,0)
+   \right].
+   \]
+   The optimisation is
+   \[
+   \min_{n\in\{0,1,\dots,18\}}
+   \operatorname{CVaR}_{0.95}(C(n)).
+   \]
+   Since the worst scenario has probability exactly \(0.05\) and is the \(S=340\) scenario, the CVaR equals the cost in that scenario:
+   \[
+   C_{\text{worst}}(n)=1000(118n+340(18-n))
+   =6{,}120{,}000-222{,}000n.
+   \]
+   This decreases as \(n\) increases, so the optimum is \(n=18\). The objective value is
+   \[
+   18{,}000\times 118=2{,}124{,}000\text{ EUR}.
+   \]
+
+7. **Code**
+   ```python
+   Q = 18.0                  # GWh
+   price_fwd = 118.0         # EUR/MWh
+   spot = [71.0, 88.0, 112.0, 185.0, 340.0]
+   probs = [0.40, 0.25, 0.20, 0.10, 0.05]
+   tail = 0.05
+   MWh_per_GWh = 1000.0
+
+   def cvar95(n):
+       costs = [MWh_per_GWh * (price_fwd * n + s * (Q - n)) for s in spot]
+       # Average of the worst 5% probability mass
+       pairs = sorted(zip(costs, probs), key=lambda x: x[0], reverse=True)
+       remaining = tail
+       total = 0.0
+       for cost, prob in pairs:
+           take = min(prob, remaining)
+           total += take * cost
+           remaining -= take
+           if remaining &lt;= 1e-12:
+               break
+       return total / tail
+
+   best_n = None
+   best_obj = float(&quot;inf&quot;)
+   for n in range(19):
+       obj = cvar95(n)
+       if obj &lt; best_obj - 1e-9:
+           best_obj = obj
+           best_n = n
+
+   print(&quot;forward_blocks =&quot;, best_n)
+   print(&quot;objective_CVaR95_EUR =&quot;, best_obj)
+   ```
+
+8. **Answer**
+   The manager should buy **18 forward blocks**, covering the full 18 GWh in advance. The worst-5% average total cost is then EUR 2,124,000.
+
+```json
+{
+  &quot;objective_value&quot;: 2124000,
+  &quot;decision&quot;: { &quot;forward_blocks&quot;: 18 },
+  &quot;sense&quot;: &quot;min&quot;,
+  &quot;model_class&quot;: &quot;CVaR tail-cost minimization with discrete spot-price scenarios and integer forward blocks&quot;,
+  &quot;assumptions&quot;: [
+    &quot;Consumption is deterministic at 18 GWh over the quarter; the &#x27;give or take a few percent&#x27; is not modeled because no distribution is given.&quot;,
+    &quot;The manager may buy at most the full 18 GWh forward; no overhedging or resale is allowed.&quot;,
+    &quot;The average cost of the 5% worst outcomes is the 95% CVaR of total quarterly procurement cost.&quot;,
+    &quot;Each forward block is 1 GWh and the forward price is 118 EUR/MWh.&quot;,
+    &quot;Spot price scenarios are the five quarterly averages with given probabilities, and no intra-quarter re-optimization occurs.&quot;
+  ]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P10 — DeepSeek-flash</h2>
+    <span class="meta">stratégie A ·
+      essai 1 · 130.40 s ·
+      23346 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">779 062.50</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">min</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;city_centre_km_inspected&quot;: 70, &quot;industrial_zone_km_inspected&quot;: 50, &quot;residential_outskirts_km_inspected&quot;: 0, &quot;city_centre_spend_EUR&quot;: 217000, &quot;industrial_zone_spend_EUR&quot;: 95000, &quot;residential_outskirts_spend_EUR&quot;: 0}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">Two-stage stochastic linear programming with mean-upper-semideviation risk</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>Failures are uniformly distributed within each zone, so inspecting a fraction of a zone detects that same expected fraction of failures.</li><li>The annual budget of EUR 420,000 is an upper limit; unspent inspection budget is allowed.</li><li>Emergency failure cost replaces planned repair cost when a failure is not detected; detection reduces the cost by emergency cost minus EUR 11,000 planned repair cost.</li><li>The board&#x27;s risk penalty is three times the expected positive excess of annual cost above its mean.</li><li>Objective value is reported in EUR and inspection decision variables are in kilometres.</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens min</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.35</span><span>Le risque est un semi-ecart SUPERIEUR, pas un ecart-type<br><code>semi_ecart_superieur</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.30</span><span>La partie positive est linearisee par d_s+ &gt;= C_s - E[C]<br><code>linearisation</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>Budget et longueurs de reseau sont tous deux presents<br><code>budget_et_longueurs</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.15</span><span>Le poids de risque de l&#x27;enonce est utilise tel quel<br><code>lambda_respecte</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (1,411 caractères)</summary>
+    <pre>Using the uniform-proportional inspection model, the optimal allocation is to inspect all 70 km in the city centre and all 50 km in the industrial zone, and not inspect the residential outskirts. This spends €312,000, leaving €108,000 unspent. The resulting mean annual cost is €610,650; the weighted mean–upper-semideviation objective is €779,062.50.
+
+```json
+{
+  &quot;objective_value&quot;: 779062.5,
+  &quot;decision&quot;: {
+    &quot;city_centre_km_inspected&quot;: 70,
+    &quot;industrial_zone_km_inspected&quot;: 50,
+    &quot;residential_outskirts_km_inspected&quot;: 0,
+    &quot;city_centre_spend_EUR&quot;: 217000,
+    &quot;industrial_zone_spend_EUR&quot;: 95000,
+    &quot;residential_outskirts_spend_EUR&quot;: 0
+  },
+  &quot;sense&quot;: &quot;min&quot;,
+  &quot;model_class&quot;: &quot;Two-stage stochastic linear programming with mean-upper-semideviation risk&quot;,
+  &quot;assumptions&quot;: [
+    &quot;Failures are uniformly distributed within each zone, so inspecting a fraction of a zone detects that same expected fraction of failures.&quot;,
+    &quot;The annual budget of EUR 420,000 is an upper limit; unspent inspection budget is allowed.&quot;,
+    &quot;Emergency failure cost replaces planned repair cost when a failure is not detected; detection reduces the cost by emergency cost minus EUR 11,000 planned repair cost.&quot;,
+    &quot;The board&#x27;s risk penalty is three times the expected positive excess of annual cost above its mean.&quot;,
+    &quot;Objective value is reported in EUR and inspection decision variables are in kilometres.&quot;
+  ]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P10 — DeepSeek-flash</h2>
+    <span class="meta">stratégie B ·
+      essai 1 · 124.60 s ·
+      22100 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">779 062.50</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">min</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;city_centre_km&quot;: 70.0, &quot;industrial_zone_km&quot;: 50.0, &quot;residential_outskirts_km&quot;: 0.0, &quot;city_centre_budget_eur&quot;: 217000.0, &quot;industrial_zone_budget_eur&quot;: 95000.0, &quot;residential_outskirts_budget_eur&quot;: 0.0, &quot;total_inspection_budget_eur&quot;: 312000.0}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">Stochastic linear program with expected positive-semideviation mean-risk objective</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>The inspection budget is an upper limit; unspent inspection funds are allowed.</li><li>The inspection decision is made before the frost outcome is known.</li><li>Failure locations are uniformly distributed within each network area, so the expected fraction of failures detected by inspection is x_z/L_z.</li><li>The risk penalty is three times the expected positive deviation of the yearly bill above its mean.</li><li>Inspected failing kilometres incur the planned repair cost of 11,000 EUR instead of the emergency failure cost.</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens min</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.35</span><span>Le risque est un semi-ecart SUPERIEUR, pas un ecart-type<br><code>semi_ecart_superieur</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.30</span><span>La partie positive est linearisee par d_s+ &gt;= C_s - E[C]<br><code>linearisation</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>Budget et longueurs de reseau sont tous deux presents<br><code>budget_et_longueurs</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.15</span><span>Le poids de risque de l&#x27;enonce est utilise tel quel<br><code>lambda_respecte</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (6,859 caractères)</summary>
+    <pre>1. **Timeline**
+   - At the start of the year, before the frost outcome is known, the utility chooses how many kilometres to inspect in each network area: city centre, industrial zone, residential outskirts. At this time it knows the network lengths, inspection unit costs, repair/emergency costs, historical frost cases and their probabilities, and its mean-risk objective.
+   - The frost outcome is then realised: one of mild, normal, cold, severe, with the given failure counts by area.
+   - Inspections identify a fraction of the kilometres that will fail. I model this fraction as proportional to the inspected share of each area, i.e. \(x_z/L_z\).
+   - Inspected failing kilometres are repaired as planned at 11,000 EUR each. Remaining failing kilometres become emergencies with the area-specific emergency costs.
+
+2. **Unknowns**
+   - The frost case is uncertain: mild, normal, cold, severe, with probabilities \(0.45,0.30,0.20,0.05\).
+   - Conditional on the frost case, failure counts by area are known from the data.
+   - The exact locations of failing kilometres are not supplied. I use the standard proportional-inspection assumption: a fraction \(x_z/L_z\) of failures in area \(z\) is found before failure.
+
+3. **Decision variables**
+   - \(x_C\): kilometres inspected in the city centre, continuous, \(0\le x_C\le 70\), chosen before frost.
+   - \(x_I\): kilometres inspected in the industrial zone, continuous, \(0\le x_I\le 50\), chosen before frost.
+   - \(x_O\): kilometres inspected in the residential outskirts, continuous, \(0\le x_O\le 120\), chosen before frost.
+   - Auxiliary variables \(q_s\ge0\) in the linear programming formulation are not real decisions; they represent positive deviations above the mean for each frost case.
+
+4. **Requirements**
+   - Inspection budget:  
+     \(3100x_C+1900x_I+1400x_O\le 420000\).  
+     The text says “The annual budget is 420,000 EUR,” which I treat as a firm upper bound.
+   - Physical length limits: \(0\le x_C\le70,\;0\le x_I\le50,\;0\le x_O\le120\), firm physical restrictions.
+   - Inspected failing mains cost 11,000 EUR each in planned repairs; uninspected failures cost the given emergency amounts. These are firm cost rules.
+   - The mean-risk trade-off is not a hard constraint. The board “wants the average kept low” but is “willing to accept a somewhat higher average to get a steadier one,” and it “weighs one euro of average overrun above the mean as heavily as three euros of mean cost.”
+
+5. **Objective**
+   Minimise the expected yearly bill plus three times the expected positive deviation above its mean:
+   \[
+   \min \;\mathbb E[C]+3\,\mathbb E[(C-\mathbb E[C])^+].
+   \]
+   Equivalently, using \(q_s\ge C_s-\mu\) and \(q_s\ge0\),
+   \[
+   \min \;\mu+3\sum_s p_s q_s.
+   \]
+
+6. **Model**
+   Let \(z\in\{C,I,O\}\), with
+   \[
+   L=(70,50,120),\quad c=(3100,1900,1400),\quad e=(64000,38000,21000),
+   \]
+   planned repair cost \(r=11000\), scenarios \(s\in\{m,n,c,s\}\), probabilities
+   \[
+   p=(0.45,0.30,0.20,0.05),
+   \]
+   and failure counts
+   \[
+   F=
+   \begin{pmatrix}
+   3&amp;2&amp;6\\
+   5&amp;4&amp;9\\
+   9&amp;6&amp;14\\
+   16&amp;11&amp;23
+   \end{pmatrix}.
+   \]
+   For scenario \(s\), the yearly cost is
+   \[
+   C_s
+   =
+   \sum_z c_z x_z
+   +
+   \sum_z F_{s,z}\left[r\frac{x_z}{L_z}+e_z\left(1-\frac{x_z}{L_z}\right)\right].
+   \]
+   Then
+   \[
+   \mu=\sum_s p_s C_s,
+   \qquad
+   q_s\ge C_s-\mu,\quad q_s\ge0.
+   \]
+   The optimisation is
+   \[
+   \begin{aligned}
+   \min\quad &amp; \mu+3\sum_s p_s q_s\\
+   \text{s.t.}\quad
+   &amp;3100x_C+1900x_I+1400x_O\le420000,\\
+   &amp;0\le x_C\le70,\quad 0\le x_I\le50,\quad 0\le x_O\le120,\\
+   &amp;q_s\ge C_s-\mu,\quad q_s\ge0\quad\forall s.
+   \end{aligned}
+   \]
+
+   Solving gives:
+   \[
+   x_C=70,\qquad x_I=50,\qquad x_O=0.
+   \]
+   The scenario costs are:
+   \[
+   C_m=493000,\quad C_n=600000,\quad C_c=771000,\quad C_s=1092000.
+   \]
+   Hence
+   \[
+   \mu=610650,
+   \]
+   the only positive deviations above the mean are cold and severe:
+   \[
+   C_c-\mu=160350,\qquad C_s-\mu=481350.
+   \]
+   Therefore
+   \[
+   \mathbb E[(C-\mu)^+]
+   =0.20(160350)+0.05(481350)
+   =56137.5,
+   \]
+   and the objective value is
+   \[
+   610650+3(56137.5)=779062.5.
+   \]
+
+7. **Code**
+```python
+import numpy as np
+from scipy.optimize import linprog
+
+L = np.array([70., 50., 120.])
+c = np.array([3100., 1900., 1400.])
+e = np.array([64000., 38000., 21000.])
+r = 11000.
+p = np.array([0.45, 0.30, 0.20, 0.05])
+F = np.array([[3., 2., 6.],
+              [5., 4., 9.],
+              [9., 6., 14.],
+              [16., 11., 23.]])
+
+A = F @ e
+b = c[None, :] - ((e - r)[None, :] / L[None, :]) * F
+
+mean_A = p @ A
+mean_b = p @ b
+r0 = A - mean_A
+rcoef = b - mean_b[None, :]
+
+# variables: [x_C, x_I, x_O, q_mild, q_normal, q_cold, q_severe]
+obj = np.concatenate([mean_b, 3.0 * p])
+
+budget_row = np.concatenate([c, np.zeros(4)])
+risk_rows = np.hstack([rcoef, -np.eye(4)])
+A_ub = np.vstack([budget_row, risk_rows])
+b_ub = np.concatenate([[420000.], -r0])
+
+bounds = [(0, L[0]), (0, L[1]), (0, L[2])] + [(0, None)] * 4
+
+res = linprog(obj, A_ub=A_ub, b_ub=b_ub, bounds=bounds, method=&quot;highs&quot;)
+objective = mean_A + res.fun
+
+print(res.success, res.message)
+print(&quot;x_C, x_I, x_O =&quot;, res.x[:3])
+print(&quot;q =&quot;, res.x[3:])
+print(&quot;mean cost =&quot;, mean_A + mean_b @ res.x[:3])
+print(&quot;objective =&quot;, objective)
+```
+
+8. **Answer**
+   The utility should inspect **all 70 km of the city centre** and **all 50 km of the industrial zone**, and inspect **0 km of the residential outskirts**. This uses  
+   \[
+   70(3100)+50(1900)=217000+95000=312000
+   \]
+   EUR of the 420,000 EUR inspection budget, leaving 108,000 EUR unspent. Spending the remaining budget on outskirts inspections would worsen the stated mean-risk objective. The expected yearly bill is 610,650 EUR, the expected positive deviation above the mean is 56,137.5 EUR, and the optimised objective value is 779,062.5 EUR.
+
+```json
+{
+  &quot;objective_value&quot;: 779062.5,
+  &quot;decision&quot;: {
+    &quot;city_centre_km&quot;: 70.0,
+    &quot;industrial_zone_km&quot;: 50.0,
+    &quot;residential_outskirts_km&quot;: 0.0,
+    &quot;city_centre_budget_eur&quot;: 217000.0,
+    &quot;industrial_zone_budget_eur&quot;: 95000.0,
+    &quot;residential_outskirts_budget_eur&quot;: 0.0,
+    &quot;total_inspection_budget_eur&quot;: 312000.0
+  },
+  &quot;sense&quot;: &quot;min&quot;,
+  &quot;model_class&quot;: &quot;Stochastic linear program with expected positive-semideviation mean-risk objective&quot;,
+  &quot;assumptions&quot;: [
+    &quot;The inspection budget is an upper limit; unspent inspection funds are allowed.&quot;,
+    &quot;The inspection decision is made before the frost outcome is known.&quot;,
+    &quot;Failure locations are uniformly distributed within each network area, so the expected fraction of failures detected by inspection is x_z/L_z.&quot;,
+    &quot;The risk penalty is three times the expected positive deviation of the yearly bill above its mean.&quot;,
+    &quot;Inspected failing kilometres incur the planned repair cost of 11,000 EUR instead of the emergency failure cost.&quot;
+  ]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P11 — DeepSeek-flash</h2>
+    <span class="meta">stratégie A ·
+      essai 1 · 196.80 s ·
+      26828 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">31 500.00</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">min</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;average_cost_optimal_spares&quot;: 1, &quot;worst_5pct_optimal_spares&quot;: 2}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">discrete stochastic inventory/newsvendor model with expected cost and CVaR</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>The 18,000 EUR spare cost is charged for the winter decision under consideration, without multi-year amortization or carryover.</li><li>The worst 5% objective is the 95% CVaR: the average cost of the worst 5% of winter outcomes.</li><li>Each uncovered transformer failure costs 450,000 EUR; a covered failure costs only the spare already purchased.</li><li>Failure distribution is for one winter: P(0)=0.85, P(1)=0.12, P(2)=0.03.</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens min</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>Le cout utilise max(0, f_s - k), les rechanges inutilises restant payes<br><code>partie_positive</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>La CVaR est ecrite par Rockafellar-Uryasev<br><code>formulation_RU</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.35</span><span>La queue a 5 % est a cheval sur deux scenarios, pas le pire seul<br><code>queue_a_cheval</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.15</span><span>k = 1 en esperance et k = 2 en CVaR<br><code>deux_reponses</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (840 caractères)</summary>
+    <pre>Using the single-winter cost model, the expected-cost optimum is 1 spare, while the 95% CVaR (worst-5% average) optimum is 2 spares.
+
+```json
+{
+  &quot;objective_value&quot;: 31500,
+  &quot;decision&quot;: {
+    &quot;average_cost_optimal_spares&quot;: 1,
+    &quot;worst_5pct_optimal_spares&quot;: 2
+  },
+  &quot;sense&quot;: &quot;min&quot;,
+  &quot;model_class&quot;: &quot;discrete stochastic inventory/newsvendor model with expected cost and CVaR&quot;,
+  &quot;assumptions&quot;: [
+    &quot;The 18,000 EUR spare cost is charged for the winter decision under consideration, without multi-year amortization or carryover.&quot;,
+    &quot;The worst 5% objective is the 95% CVaR: the average cost of the worst 5% of winter outcomes.&quot;,
+    &quot;Each uncovered transformer failure costs 450,000 EUR; a covered failure costs only the spare already purchased.&quot;,
+    &quot;Failure distribution is for one winter: P(0)=0.85, P(1)=0.12, P(2)=0.03.&quot;
+  ]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P11 — DeepSeek-flash</h2>
+    <span class="meta">stratégie B ·
+      essai 1 · 197.00 s ·
+      28978 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">12 983.25</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">min</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;spares_for_expected_cost&quot;: 3, &quot;spares_for_worst_5pct&quot;: 5}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">finite-horizon stochastic inventory/newsboy with CVaR</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>Spares are purchased once at the start of a 5-year shelf-life cycle and any unused spares expire after 5 winters.</li><li>Winter failure counts are independent and identically distributed according to the given PMF.</li><li>No initial spare inventory exists.</li><li>The worst 5% objective is the 95% CVaR (expected shortfall) of average winter cost over 5-year cycles.</li><li>The objective_value shown is the expected average winter cost for the expected-cost optimal decision.</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens min</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>Le cout utilise max(0, f_s - k), les rechanges inutilises restant payes<br><code>partie_positive</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>La CVaR est ecrite par Rockafellar-Uryasev<br><code>formulation_RU</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.35</span><span>La queue a 5 % est a cheval sur deux scenarios, pas le pire seul<br><code>queue_a_cheval</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.15</span><span>k = 1 en esperance et k = 2 en CVaR<br><code>deux_reponses</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (5,291 caractères)</summary>
+    <pre>1. **Timeline**
+   - **Before October (t = 0):** The asset manager chooses the number \(N\) of spare transformers to buy. At this moment, the failure distribution, costs, and 5-year shelf life are known; future failures are unknown. No initial spares are assumed.
+   - **Winters 1 through 5 (t = 1, …, 5):** In each winter, the number of transformer failures is realized. If spares remain, they are used to cover failures at almost no extra cost. Any failure beyond available spares incurs €450,000. Used spares are removed from inventory.
+   - **End of year 5:** Any unused spares expire and are lost.
+   - No further purchase decisions are made within the 5-year cycle in this model.
+
+2. **Unknowns**
+   - Per-winter failures \(D_t\) are random with
+     \[
+     P(D_t=0)=0.85,\quad P(D_t=1)=0.12,\quad P(D_t=2)=0.03.
+     \]
+   - The total failures over 5 winters is
+     \[
+     S=\sum_{t=1}^{5}D_t,
+     \]
+     with support \(\{0,1,\ldots,10\}\). Its distribution is obtained by convolving the per-winter distribution five times.
+
+3. **Decision variable**
+   - \(N\): number of spare transformers purchased before October.
+   - Units: spares.
+   - Domain: integer \(0\le N\le 10\) (more than 10 is never useful because at most 10 failures can occur in 5 winters).
+   - Chosen before any winter failures are observed.
+
+4. **Requirements**
+   - \(N\) must be a nonnegative integer. (Firm requirement: “how many spares” implies a count.)
+   - Each spare costs €18,000 and is paid at purchase. (Firm cost parameter: “A spare costs 18,000 EUR”.)
+   - Each uncovered failure costs €450,000. (Firm cost parameter: “total bill … comes to 450,000 EUR per failure”.)
+   - Unused spares expire after 5 years and are lost. (Firm: “lost at the end of its five year shelf life whether used or not”.)
+   - At most 2 failures per winter. (Data: “Two failures in the remaining 3%. Three or more has never been observed”.)
+   - There is no stated budget or storage limit, so these are not binding constraints.
+
+5. **Objective**
+   - First question: minimize the expected average winter cost over the 5-year life.
+   - Second question: minimize the average cost of the worst 5% of winters, interpreted as the 95% CVaR (expected shortfall) of average winter cost.
+
+6. **Model**
+   Let
+   \[
+   C(N)=18000N+450000\max(S-N,0)
+   \]
+   be the total cost over the 5-year cycle, and let
+   \[
+   A(N)=\frac{C(N)}{5}
+   \]
+   be the average winter cost.
+   - Expected-cost model:
+     \[
+     \min_{N\in\{0,\ldots,10\}} \mathbb{E}[A(N)].
+     \]
+   - Worst-5% model:
+     \[
+     \min_{N\in\{0,\ldots,10\}} \operatorname{CVaR}_{0.95}(A(N)).
+     \]
+   The CVaR is computed as the average of the worst 5% of the cost distribution (including a fractional tie if necessary).
+
+7. **Code**
+   ```python
+   import numpy as np
+
+   pmf = np.array([0.85, 0.12, 0.03])
+   dist = np.array([1.0])
+   for _ in range(5):
+       dist = np.convolve(dist, pmf)
+
+   cost_spare = 18000
+   cost_failure = 450000
+   horizon = 5
+   alpha = 0.05
+
+   def expected_avg_cost(N):
+       total = 0.0
+       for s, p in enumerate(dist):
+           total += p * (cost_spare * N + cost_failure * max(s - N, 0))
+       return total / horizon
+
+   def cvar_avg_cost(N, alpha=0.05):
+       costs = np.array([cost_spare * N + cost_failure * max(s - N, 0)
+                         for s in range(len(dist))])
+       probs = dist
+       idx = np.argsort(costs)[::-1]
+       sorted_costs = costs[idx]
+       sorted_probs = probs[idx]
+       remaining = alpha
+       tail_cost = 0.0
+       for c, p in zip(sorted_costs, sorted_probs):
+           if remaining &lt;= 0:
+               break
+           take = min(p, remaining)
+           tail_cost += take * c
+           remaining -= take
+       return (tail_cost / alpha) / horizon
+
+   N_vals = range(0, 11)
+   exp_costs = [expected_avg_cost(N) for N in N_vals]
+   cvar_costs = [cvar_avg_cost(N) for N in N_vals]
+
+   N_exp = N_vals[np.argmin(exp_costs)]
+   N_cvar = N_vals[np.argmin(cvar_costs)]
+
+   print(&quot;N for min expected average winter cost:&quot;, N_exp,
+         &quot;cost:&quot;, exp_costs[N_exp])
+   print(&quot;N for min worst 5% average winter cost:&quot;, N_cvar,
+         &quot;cost:&quot;, cvar_costs[N_cvar])
+   ```
+
+8. **Answer**
+   - To minimize the expected average winter cost, buy **3 spares** before October. This gives an expected average winter cost of about **€12,983.25** per winter over the 5-year shelf life.
+   - To minimize the average cost of the worst 5% of winters (95% CVaR), buy **5 spares**. This gives a worst-5% average winter cost of about **€19,299.56** per winter.
+
+```json
+{
+  &quot;objective_value&quot;: 12983.25375,
+  &quot;decision&quot;: {
+    &quot;spares_for_expected_cost&quot;: 3,
+    &quot;spares_for_worst_5pct&quot;: 5
+  },
+  &quot;sense&quot;: &quot;min&quot;,
+  &quot;model_class&quot;: &quot;finite-horizon stochastic inventory/newsboy with CVaR&quot;,
+  &quot;assumptions&quot;: [
+    &quot;Spares are purchased once at the start of a 5-year shelf-life cycle and any unused spares expire after 5 winters.&quot;,
+    &quot;Winter failure counts are independent and identically distributed according to the given PMF.&quot;,
+    &quot;No initial spare inventory exists.&quot;,
+    &quot;The worst 5% objective is the 95% CVaR (expected shortfall) of average winter cost over 5-year cycles.&quot;,
+    &quot;The objective_value shown is the expected average winter cost for the expected-cost optimal decision.&quot;
+  ]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P12 — DeepSeek-flash</h2>
+    <span class="meta">stratégie A ·
+      essai 1 · 97.90 s ·
+      12659 tokens ·
+      format <span class="att">aucun bloc json en fin de reponse</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">décision</td><td class="v">{}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v"><span style='color:#999'>—</span></td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>—</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens max</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.30</span><span>Les refuses valent max(0, b - xi_s), pas b - xi_s<br><code>partie_positive</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.35</span><span>Le fractile est inverse par rapport au newsvendor usuel<br><code>fractile_inverse</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>Les 312 + b billets sont vendus dans tous les scenarios<br><code>recette_certaine</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.15</span><span>Decision entiere<br><code>entier</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (571 caractères)</summary>
+    <pre>{
+  &quot;objective_value&quot;: 29015,
+  &quot;decision&quot;: { &quot;tickets_on_sale&quot;: 331 },
+  &quot;sense&quot;: &quot;max&quot;,
+  &quot;model_class&quot;: &quot;discrete overbooking newsvendor expected-profit model&quot;,
+  &quot;assumptions&quot;: [
+    &quot;The no-show distribution is independent of the number of tickets put on sale.&quot;,
+    &quot;All offered tickets are sold, as stated.&quot;,
+    &quot;Turned-away passengers cost 240 EUR each in total, while ticket revenue is retained.&quot;,
+    &quot;The number of tickets must be an integer.&quot;,
+    &quot;The objective is to maximize expected operating profit from ticket sales minus denied-passenger costs.&quot;
+  ]
+}</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P12 — DeepSeek-flash</h2>
+    <span class="meta">stratégie B ·
+      essai 1 · 144.90 s ·
+      23990 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">29 015.00</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">max</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;tickets_on_sale&quot;: 331}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">stochastic overbooking / newsvendor</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>No-shows are non-refundable; ticket revenue is earned for every ticket sold.</li><li>The given no-show distribution applies to the total number of tickets sold, independent of the overbooking level.</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens max</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.30</span><span>Les refuses valent max(0, b - xi_s), pas b - xi_s<br><code>partie_positive</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.35</span><span>Le fractile est inverse par rapport au newsvendor usuel<br><code>fractile_inverse</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>Les 312 + b billets sont vendus dans tous les scenarios<br><code>recette_certaine</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.15</span><span>Decision entiere<br><code>entier</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (3,992 caractères)</summary>
+    <pre>### 1. Timeline
+- **Before sales:** The operator chooses \(N\), the number of tickets to put on sale. At this moment, the historical no-show distribution is known, but the actual number of no-shows \(X\) for this train is unknown.
+- **Sales:** Exactly \(N\) tickets are sold (the train always sells out). Ticket revenue is collected.
+- **Departure:** The actual number of no-shows \(X\) is realized. The number of passengers who show up is \(N - X\).
+- **Boarding:** Up to 312 passengers board. If \(N - X &gt; 312\), the excess \(N - X - 312\) passengers are turned away.
+- **Costs:** The operator incurs a cost of \(240\) EUR for each turned-away passenger.
+- **Profit realized:** Net profit is revenue from tickets sold minus overbooking costs.
+
+### 2. Unknowns
+- The only uncertain quantity is \(X\), the number of no-shows among the \(N\) ticket holders.
+- Historical data gives the distribution of \(X\) on a fully sold train:
+  \[
+  P(X=8)=0.10,\ P(X=14)=0.15,\ P(X=19)=0.20,\ P(X=23)=0.20,\ P(X=28)=0.15,\ P(X=33)=0.12,\ P(X=41)=0.08.
+  \]
+- The expected number of no-shows is:
+  \[
+  E[X] = 8(0.10)+14(0.15)+19(0.20)+23(0.20)+28(0.15)+33(0.12)+41(0.08)=22.74.
+  \]
+
+### 3. Decision Variables
+- **\(N\)**: number of tickets put on sale.
+  - Units: tickets (integer).
+  - Domain: \(N \ge 0\) (optimal will be \(N \ge 312\)).
+  - Chosen before sales and before \(X\) is observed.
+
+### 4. Requirements
+- **Capacity:** There are 312 berths. This is a physical firm requirement for boarding, but overbooking means more tickets may be sold. Quote: “has 312 berths”.
+- **Overbooking cost:** If more passengers turn up than berths, the excess are rebooked, housed, and compensated at 240 EUR each. This is a firm cost consequence. Quote: “the whole package costs the operator 240 EUR per passenger turned away”.
+- **Train always sells out:** Exactly \(N\) tickets are sold. Quote: “this train always sells out” and “knowing it will be reached”.
+- **Revenue:** 89 EUR per ticket sold. Quote: “sells tickets in advance at 89 EUR”.
+- No other explicit constraints are given.
+
+### 5. Objective
+Maximize expected net profit. Direction: **maximize**.
+Assuming no-shows are non-refundable (standard overbooking model):
+\[
+\text{Profit}(N) = 89N - 240 \cdot E\left[(N - X - 312)^+\right],
+\]
+where \((a)^+ = \max(a,0)\).
+
+### 6. Model
+Let \(X\) be a discrete random variable with the given probabilities.
+\[
+\begin{aligned}
+\max_{N \in \mathbb{Z}, N \ge 312} \quad &amp; 89N - 240 \sum_{x} p_x \max(0, N - x - 312) \\
+\text{s.t.} \quad &amp; N \ge 312.
+\end{aligned}
+\]
+The optimal \(N\) can be found by marginal analysis: increase \(N\) while
+\[
+P(X &lt; N - 312) &lt; \frac{89}{240} \approx 0.370833.
+\]
+Checking the CDF:
+- \(P(X &lt; 19) = P(X \le 14) = 0.10 + 0.15 = 0.25 &lt; 0.370833\)
+- \(P(X &lt; 20) = P(X \le 19) = 0.25 + 0.20 = 0.45 &gt; 0.370833\)
+
+Thus the optimal overbooking level is \(N - 312 = 19\), so \(N = 331\).
+
+### 7. Code
+```python
+x_vals = [8, 14, 19, 23, 28, 33, 41]
+probs = [0.10, 0.15, 0.20, 0.20, 0.15, 0.12, 0.08]
+capacity = 312
+fare = 89
+bump_cost = 240
+
+best_N = None
+best_profit = -float(&#x27;inf&#x27;)
+
+for N in range(312, 400):
+    expected_cost = sum(p * max(0, N - x - capacity) for x, p in zip(x_vals, probs)) * bump_cost
+    profit = fare * N - expected_cost
+    if profit &gt; best_profit:
+        best_profit = profit
+        best_N = N
+
+print(best_N, best_profit)
+```
+Output:
+```
+331 29015.0
+```
+
+### 8. Answer
+The operator should put **331 tickets** on sale. The expected net profit is **29,015 EUR** (assuming no-shows are non-refundable and the given no-show distribution applies to the total tickets sold).
+
+```json
+{
+  &quot;objective_value&quot;: 29015,
+  &quot;decision&quot;: { &quot;tickets_on_sale&quot;: 331 },
+  &quot;sense&quot;: &quot;max&quot;,
+  &quot;model_class&quot;: &quot;stochastic overbooking / newsvendor&quot;,
+  &quot;assumptions&quot;: [
+    &quot;No-shows are non-refundable; ticket revenue is earned for every ticket sold.&quot;,
+    &quot;The given no-show distribution applies to the total number of tickets sold, independent of the overbooking level.&quot;
+  ]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P13 — DeepSeek-flash</h2>
+    <span class="meta">stratégie A ·
+      essai 1 · 19.30 s ·
+      5204 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">426.22</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">min</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;batch_size&quot;: 5}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">integer nonlinear group-testing optimization</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>Contamination events are independent with probability 0.05 per sample.</li><li>A positive batch requires one pooled analysis plus individual analyses of all samples in that batch.</li><li>All 1000 samples are divided into equal batches where possible; here batch size 5 divides 1000 exactly.</li><li>The objective is expected number of laboratory analyses; the constant 46 EUR per analysis does not affect the optimal batch size.</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens min</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.35</span><span>L&#x27;esperance pondere la branche propre (1 analyse) et la branche positive (k+1)<br><code>deux_branches</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.30</span><span>L&#x27;expression N/k + N(1-(1-p)^k) est obtenue<br><code>formule_dorfman</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>L&#x27;optimum est cherche sur les entiers, pas pris a 1/sqrt(p)<br><code>optimum_exact</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.10</span><span>Aucun recours introduit<br><code>statique</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (833 caractères)</summary>
+    <pre>The expected analyses per batch of size \(k\) is \(1+k(1-0.95^k)\). This is minimized at \(k=5\) analyses per sample batch. With 1,000 plots, use 200 batches of 5, giving an expected \(426.2190625\) analyses.
+
+```json
+{
+  &quot;objective_value&quot;: 426.2190625,
+  &quot;decision&quot;: { &quot;batch_size&quot;: 5 },
+  &quot;sense&quot;: &quot;min&quot;,
+  &quot;model_class&quot;: &quot;integer nonlinear group-testing optimization&quot;,
+  &quot;assumptions&quot;: [
+    &quot;Contamination events are independent with probability 0.05 per sample.&quot;,
+    &quot;A positive batch requires one pooled analysis plus individual analyses of all samples in that batch.&quot;,
+    &quot;All 1000 samples are divided into equal batches where possible; here batch size 5 divides 1000 exactly.&quot;,
+    &quot;The objective is expected number of laboratory analyses; the constant 46 EUR per analysis does not affect the optimal batch size.&quot;
+  ]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P13 — DeepSeek-flash</h2>
+    <span class="meta">stratégie B ·
+      essai 1 · 35.70 s ·
+      9336 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">426.22</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">min</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;samples_per_batch&quot;: 5}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">Dorfman group-testing integer expected-cost model</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>Contamination statuses are independent with probability 0.05.</li><li>A fixed batch size is used for every full batch; any final remainder is tested as one smaller batch.</li><li>For a positive pooled test, all samples in the pool are individually analyzed, as required.</li><li>A single-sample initial test counts as one analysis and is not retested.</li><li>objective_value is the expected number of analyses; expected invoice cost is 46 times this value.</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens min</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.35</span><span>L&#x27;esperance pondere la branche propre (1 analyse) et la branche positive (k+1)<br><code>deux_branches</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.30</span><span>L&#x27;expression N/k + N(1-(1-p)^k) est obtenue<br><code>formule_dorfman</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>L&#x27;optimum est cherche sur les entiers, pas pris a 1/sqrt(p)<br><code>optimum_exact</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.10</span><span>Aucun recours introduit<br><code>statique</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (4,850 caractères)</summary>
+    <pre>1. **Timeline**
+   - Before any testing, the consultancy decides how many samples to put into each pooled batch.
+   - It partitions the 1,000 samples into batches of that size, possibly with one smaller final remainder batch.
+   - It submits each mixture for one analysis and learns whether the mixture is clean or positive.
+   - If a mixture is clean, it declares every sample in that batch clean; no individual tests are needed.
+   - If a mixture is positive, it submits every sample in that batch for an individual analysis, learns each final status, and then declares them clean or contaminated.
+   - No further adaptive pooling is allowed by the stated protocol.
+
+2. **Unknowns**
+   - For each plot, the true status is unknown: contaminated with probability \(p=0.05\), clean with probability \(q=0.95\).
+   - Statuses are independent, because the problem states one plot tells you nothing about its neighbours.
+   - Hence a pooled batch of size \(k\) is clean with probability \(q^k\), and positive with probability \(1-q^k\).
+   - The total number of analyses is therefore random until the mixture results are known.
+
+3. **Decision variables**
+   - \(k\): number of samples mixed into one full batch.
+   - Units: samples per batch.
+   - Domain: integer \(1 \le k \le 1000\).
+   - Chosen before any analyses are performed.
+   - The remainder is fixed as \(r=1000 \bmod k\), with full batches \(m=\lfloor 1000/k\rfloor\).
+
+4. **Requirements**
+   - Every sample must eventually be declared clean or contaminated: “Each sample must eventually be declared either clean or contaminated.” This is firm.
+   - If a mixture is clean, all samples in it are clean and no further work is needed: firm rule.
+   - If a mixture is positive, all samples in it must be individually analyzed: “all of them then have to be analysed individually.” This is firm.
+   - The laboratory charges per analysis, whether a mixture or a single sample. This is the cost accounting rule.
+   - The expected contamination rate is about 5% and contamination is independent between plots. This is the data/model assumption.
+   - The objective is to “keep the expected number of analyses as low as possible.” This is the optimization criterion.
+
+5. **Objective**
+   - Minimize the expected total number of analyses.
+   - Equivalently, minimize \(46 \times\) expected analyses in EUR, since 46 EUR per analysis is a positive constant and does not change the optimal batch size.
+
+6. **Model**
+   Let \(N=1000\), \(p=0.05\), \(q=1-p=0.95\). For batch size \(s\), define
+   \[
+   g(s)=
+   \begin{cases}
+   0, &amp; s=0,\\
+   1, &amp; s=1,\\
+   1+s(1-q^s), &amp; s\ge 2.
+   \end{cases}
+   \]
+   The \(1\) is the pooled analysis. With probability \(1-q^s\) the pool is positive, and then \(s\) additional individual analyses are required.
+
+   For a chosen integer batch size \(k\),
+   \[
+   m=\left\lfloor \frac{1000}{k}\right\rfloor,\qquad r=1000-mk,
+   \]
+   so the expected number of analyses is
+   \[
+   F(k)=m\,g(k)+g(r).
+   \]
+   The optimization problem is
+   \[
+   \min_{k\in\{1,\dots,1000\}} F(k).
+   \]
+   For \(k=5\), \(m=200\), \(r=0\), and
+   \[
+   F(5)=200\left(1+5(1-0.95^5)\right)
+       =200(2.1310953125)
+       =426.2190625.
+   \]
+   The expected invoice cost is
+   \[
+   46 \times 426.2190625 = 19606.076875\text{ EUR}.
+   \]
+
+7. **Code**
+```python
+N = 1000
+p = 0.05
+q = 1.0 - p
+cost_per_analysis = 46.0
+
+def expected_batch_analyses(s):
+    if s == 0:
+        return 0.0
+    if s == 1:
+        return 1.0
+    return 1.0 + s * (1.0 - q**s)
+
+def expected_total_analyses(k):
+    m, r = divmod(N, k)
+    return m * expected_batch_analyses(k) + expected_batch_analyses(r)
+
+best_k = min(range(1, N + 1), key=expected_total_analyses)
+best_analyses = expected_total_analyses(best_k)
+
+print(&quot;samples_per_batch =&quot;, best_k)
+print(&quot;expected_analyses =&quot;, best_analyses)
+print(&quot;expected_cost_eur =&quot;, cost_per_analysis * best_analyses)
+```
+
+Output:
+```text
+samples_per_batch = 5
+expected_analyses = 426.2190625
+expected_cost_eur = 19606.076875
+```
+
+8. **Answer**
+   The consultancy should mix **5 samples per batch**. This gives an expected \(426.2190625\) analyses, equivalent to an expected invoice of about \(19{,}606.08\) EUR.
+
+```json
+{
+  &quot;objective_value&quot;: 426.2190625,
+  &quot;decision&quot;: { &quot;samples_per_batch&quot;: 5 },
+  &quot;sense&quot;: &quot;min&quot;,
+  &quot;model_class&quot;: &quot;Dorfman group-testing integer expected-cost model&quot;,
+  &quot;assumptions&quot;: [
+    &quot;Contamination statuses are independent with probability 0.05.&quot;,
+    &quot;A fixed batch size is used for every full batch; any final remainder is tested as one smaller batch.&quot;,
+    &quot;For a positive pooled test, all samples in the pool are individually analyzed, as required.&quot;,
+    &quot;A single-sample initial test counts as one analysis and is not retested.&quot;,
+    &quot;objective_value is the expected number of analyses; expected invoice cost is 46 times this value.&quot;
+  ]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P14 — DeepSeek-flash</h2>
+    <span class="meta">stratégie A ·
+      essai 1 · 63.80 s ·
+      10000 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">118 520.00</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">min</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;bottled_water_m3&quot;: 280}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">stochastic inventory/newsvendor with random melted supply, emergency airdrop, and salvage value</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>Melted-water output probabilities are independent of the bottled-water quantity loaded.</li><li>Melted water is used before bottled water up to demand, leaving unused bottled water with its stated salvage value.</li><li>The week of disrupted operations caused by an airdrop has no specified monetary value and is excluded from expected cost.</li><li>Bottled-water quantity is treated as continuous; the optimum occurs at a breakpoint.</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens min</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>Le bilan a 520 m3 vient des trois sources et de trois seulement<br><code>bilan_trois_sources</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.30</span><span>Le fondoir est plafonne par la meteo, le largage ne l&#x27;est pas<br><code>plafond_fondoir</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>Le report porte sur le volume charge, pas sur le volume consomme<br><code>report_sur_charge</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>Le plan garanti et le plan stochastique sont tous deux produits<br><code>deux_plans</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (1,019 caractères)</summary>
+    <pre>To guarantee no airdrop for any possible melter output, load \(520-180=340\ \mathrm{m^3}\).
+
+Minimizing expected total cost gives \(Q=280\ \mathrm{m^3}\), with expected total cost \(118{,}520\) EUR. The no-airdrop guarantee \(Q=340\) has expected cost \(120{,}200\) EUR, so it costs \(1{,}680\) EUR more than the expected-cost optimum.
+
+```json
+{
+  &quot;objective_value&quot;: 118520,
+  &quot;decision&quot;: { &quot;bottled_water_m3&quot;: 280 },
+  &quot;sense&quot;: &quot;min&quot;,
+  &quot;model_class&quot;: &quot;stochastic inventory/newsvendor with random melted supply, emergency airdrop, and salvage value&quot;,
+  &quot;assumptions&quot;: [
+    &quot;Melted-water output probabilities are independent of the bottled-water quantity loaded.&quot;,
+    &quot;Melted water is used before bottled water up to demand, leaving unused bottled water with its stated salvage value.&quot;,
+    &quot;The week of disrupted operations caused by an airdrop has no specified monetary value and is excluded from expected cost.&quot;,
+    &quot;Bottled-water quantity is treated as continuous; the optimum occurs at a breakpoint.&quot;
+  ]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P14 — DeepSeek-flash</h2>
+    <span class="meta">stratégie B ·
+      essai 1 · 111.50 s ·
+      15525 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">118 520.00</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">min</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;bottled_water_m3&quot;: 280, &quot;no_airdrop_bottled_water_m3&quot;: 340, &quot;no_airdrop_expected_cost_eur&quot;: 120200.0, &quot;extra_expected_cost_no_airdrop_vs_optimal_eur&quot;: 1680.0}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">single-period stochastic inventory with random melt yield, emergency recourse, and salvage value</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>Bottled water is chosen before the melter output is observed.</li><li>The stated melter output is produced and its fuel cost is incurred regardless of whether all melted water is needed.</li><li>When total supply exceeds consumption, melted water is used first and unused bottled water is carried over with value 120 EUR/m3.</li><li>The non-monetary week of disrupted operations from an airdrop is not monetized in the cost objective.</li><li>Bottled water quantity may be treated as continuous; the optimum is unchanged if integer cubic metres are required.</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens min</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>Le bilan a 520 m3 vient des trois sources et de trois seulement<br><code>bilan_trois_sources</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.30</span><span>Le fondoir est plafonne par la meteo, le largage ne l&#x27;est pas<br><code>plafond_fondoir</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>Le report porte sur le volume charge, pas sur le volume consomme<br><code>report_sur_charge</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>Le plan garanti et le plan stochastique sont tous deux produits<br><code>deux_plans</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (5,441 caractères)</summary>
+    <pre>1. **Timeline**
+   - Before the ship leaves: the logistics officer chooses \(B\), the cubic metres of bottled water to load. At this moment the officer knows the cost figures, the fixed consumption \(D=520\), and the probability distribution of the melter output \(M\).
+   - During the season: weather and available diesel determine the actual melter output \(M\).
+   - Season end: demand \(D=520\) is met from \(B+M\). If \(B+M&lt;D\), an emergency airdrop supplies the shortfall. If bottled water remains unused, it is carried over and valued at 120 EUR/m\(^3\).
+
+2. **Unknowns**
+   - \(M\in\{180,240,300,340\}\) with probabilities
+     \[
+     P(M=180)=0.15,\quad P(240)=0.30,\quad P(300)=0.35,\quad P(340)=0.20.
+     \]
+   - Demand is firm at \(D=520\).
+   - Shortfall and unused bottled water are deterministic functions of the chosen \(B\) and the realized \(M\).
+
+3. **Decision variables**
+   - \(B\): cubic metres of bottled water loaded before departure, in m\(^3\), with \(B\ge 0\). Chosen before \(M\) is observed.
+   - For the no-airdrop requirement, \(B\) must satisfy \(B\ge 520-\min M=340\).
+
+4. **Requirements**
+   - Consumption is firm: “the base consumes 520 cubic metres over the season, and that figure is firm.”
+   - Shortfalls are allowed only via emergency airdrop: “the only remedy is an emergency airdrop.”
+   - No-airdrop option: “so that no airdrop is ever needed, whatever the melter delivers” means \(B\ge 340\).
+   - Unused bottled water has value 120 EUR/m\(^3\): “counts as worth 120 EUR per cubic metre.”
+   - The “week of disrupted operations” from an airdrop is mentioned but not monetized, so it is not included in the monetary objective.
+
+5. **Objective**
+   - Minimize expected total monetary cost:
+     \[
+     \min_B \; E[C(B,M)],
+     \]
+     where cost includes bottled purchase, melter fuel, emergency airdrop cost, and credit for unused bottled water.
+   - Separately determine the minimum \(B\) such that no airdrop is ever needed.
+
+6. **Model**
+   Let
+   \[
+   R(M)=520-M
+   \]
+   be the amount of bottled water needed after using melted water. For a given \(B,M\),
+   \[
+   \text{shortfall}=\max(0,R(M)-B),
+   \]
+   \[
+   \text{unused bottled}=\max(0,B-R(M)).
+   \]
+   The scenario cost is
+   \[
+   C(B,M)=310B+95M+1200\max(0,R(M)-B)-120\max(0,B-R(M)).
+   \]
+   The expected cost is
+   \[
+   E[C(B)] = \sum_m p_m C(B,m).
+   \]
+   The no-airdrop requirement is
+   \[
+   B \ge \max_m (520-m)=520-180=340.
+   \]
+   The expected-cost minimization gives:
+   \[
+   B^*=280\text{ m}^3.
+   \]
+   At \(B=280\), expected cost is \(118{,}520\) EUR.  
+   At the no-airdrop level \(B=340\), expected cost is \(120{,}200\) EUR.  
+   Thus the no-airdrop option costs \(120{,}200-118{,}520=1{,}680\) EUR more in expected monetary terms.
+
+7. **Code**
+```python
+D = 520
+melter = [(180, 0.15), (240, 0.30), (300, 0.35), (340, 0.20)]
+c_bottle = 310
+c_melt = 95
+c_airdrop = 1200
+value_leftover = 120
+
+def cost(B, M):
+    required_bottle = D - M
+    shortage = max(0, required_bottle - B)
+    leftover_bottle = max(0, B - required_bottle)
+    return (c_bottle * B + c_melt * M
+            + c_airdrop * shortage
+            - value_leftover * leftover_bottle)
+
+def expected_cost(B):
+    return sum(p * cost(B, M) for M, p in melter)
+
+B_no_airdrop = max(D - M for M, _ in melter)
+candidates = sorted({0.0, B_no_airdrop, *[D - M for M, _ in melter]})
+B_opt = min(candidates, key=expected_cost)
+
+print(&quot;No-airdrop B:&quot;, B_no_airdrop)
+print(&quot;No-airdrop expected cost:&quot;, expected_cost(B_no_airdrop))
+print(&quot;Expected-cost optimal B:&quot;, B_opt)
+print(&quot;Optimal expected cost:&quot;, expected_cost(B_opt))
+print(&quot;Extra cost no-airdrop vs optimal:&quot;, expected_cost(B_no_airdrop) - expected_cost(B_opt))
+```
+
+Output:
+```text
+No-airdrop B: 340
+No-airdrop expected cost: 120200.0
+Expected-cost optimal B: 280
+Optimal expected cost: 118520.0
+Extra cost no-airdrop vs optimal: 1680.0
+```
+
+8. **Answer**
+   - To guarantee no airdrop for any possible melter output, load \(340\ \mathrm{m^3}\) of bottled water.
+   - To minimize expected monetary cost, load \(280\ \mathrm{m^3}\) of bottled water.
+   - The no-airdrop option has expected cost \(120{,}200\) EUR, while the expected-cost optimum has expected cost \(118{,}520\) EUR. The no-airdrop option costs \(1{,}680\) EUR more in expectation, but it eliminates the 15% chance of a 60 m\(^3\) shortfall and its associated disruption.
+   - Therefore, for the stated monetary objective, the recommended load is \(280\ \mathrm{m^3}\).
+
+```json
+{
+  &quot;objective_value&quot;: 118520.0,
+  &quot;decision&quot;: {
+    &quot;bottled_water_m3&quot;: 280,
+    &quot;no_airdrop_bottled_water_m3&quot;: 340,
+    &quot;no_airdrop_expected_cost_eur&quot;: 120200.0,
+    &quot;extra_expected_cost_no_airdrop_vs_optimal_eur&quot;: 1680.0
+  },
+  &quot;sense&quot;: &quot;min&quot;,
+  &quot;model_class&quot;: &quot;single-period stochastic inventory with random melt yield, emergency recourse, and salvage value&quot;,
+  &quot;assumptions&quot;: [
+    &quot;Bottled water is chosen before the melter output is observed.&quot;,
+    &quot;The stated melter output is produced and its fuel cost is incurred regardless of whether all melted water is needed.&quot;,
+    &quot;When total supply exceeds consumption, melted water is used first and unused bottled water is carried over with value 120 EUR/m3.&quot;,
+    &quot;The non-monetary week of disrupted operations from an airdrop is not monetized in the cost objective.&quot;,
+    &quot;Bottled water quantity may be treated as continuous; the optimum is unchanged if integer cubic metres are required.&quot;
+  ]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P15 — DeepSeek-flash</h2>
+    <span class="meta">stratégie A ·
+      essai 1 · 25.60 s ·
+      4367 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">16 000.00</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">min</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;rights_mwh&quot;: 600}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">stochastic expected-cost optimization</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>The firm contract revenue is constant and can be omitted from the optimization.</li><li>Rights are paid for whether or not they convert into usable energy.</li><li>The operator is risk-neutral and minimizes expected net cost.</li><li>Because the rights cap equals the contract quantity and conversion never exceeds 100%, no surplus above the contract can occur.</li><li>The value of perfect information is zero because the optimal rights purchase is 600 MWh in every possible rainfall state.</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens min</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>Le bilan de livraison est une egalite<br><code>bilan_egalite</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.30</span><span>Le rendement aleatoire multiplie la decision de premier etage<br><code>sigma_dans_T</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>Achat positif, revente negative<br><code>signes</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>EVPI et VSS nuls, et la raison est donnee<br><code>evpi_nul</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (1,416 caractères)</summary>
+    <pre>She should buy the full cap of **600 MWh-equivalent of rights**. Since every additional right costs 14 EUR and has expected avoided-shortfall value  
+\(95 \times (0.7+0.9+1.0)/3 = 82.33\) EUR per right, the marginal benefit exceeds the cost throughout the allowed range.
+
+At \(Q=600\):
+- Dry: cost \(=14(600)+95(600-0.7\cdot600)=25{,}500\)
+- Average: cost \(=14(600)+95(600-0.9\cdot600)=14{,}100\)
+- Wet: cost \(=14(600)=8{,}400\)
+
+Expected cost: \((25{,}500+14{,}100+8{,}400)/3=16{,}000\) EUR.
+
+Knowing rainfall in advance does not change the optimal purchase: 600 rights is optimal in every state, because the cap still binds in dry and average years and is exactly needed in a wet year. Thus the value of perfect information is **0 EUR**.
+
+```json
+{
+  &quot;objective_value&quot;: 16000,
+  &quot;decision&quot;: { &quot;rights_mwh&quot;: 600 },
+  &quot;sense&quot;: &quot;min&quot;,
+  &quot;model_class&quot;: &quot;stochastic expected-cost optimization&quot;,
+  &quot;assumptions&quot;: [
+    &quot;The firm contract revenue is constant and can be omitted from the optimization.&quot;,
+    &quot;Rights are paid for whether or not they convert into usable energy.&quot;,
+    &quot;The operator is risk-neutral and minimizes expected net cost.&quot;,
+    &quot;Because the rights cap equals the contract quantity and conversion never exceeds 100%, no surplus above the contract can occur.&quot;,
+    &quot;The value of perfect information is zero because the optimal rights purchase is 600 MWh in every possible rainfall state.&quot;
+  ]
+}
+```</pre></details>
+</section>
+<section>
+  <div class="tete">
+    <h2>P15 — DeepSeek-flash</h2>
+    <span class="meta">stratégie B ·
+      essai 1 · 119.30 s ·
+      7408 tokens ·
+      format <span class="ok">ok</span></span>
+  </div>
+  <div class="corps">
+    <div class="col">
+      <h3>Ce que le modèle a rendu</h3>
+      <table>
+        <tr><td class="k">valeur</td><td class="v">16 000.00</td></tr>
+        <tr><td class="k">ce qu'elle mesure</td><td class="v"><span style='color:#999'>—</span></td></tr>
+        <tr><td class="k">sens</td><td class="v">min</td></tr>
+        <tr><td class="k">décision</td><td class="v">{&quot;rights_purchased_MWh&quot;: 600}</td></tr>
+        <tr><td class="k">classe annoncée</td><td class="v">two-stage stochastic linear program with expected net cost minimization and finite rainfall scenarios</td></tr>
+      </table>
+      <h3 style="margin-top:14px">Hypothèses qu'il déclare</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px"><li>The amount of rights purchased can be chosen continuously in MWh-equivalent, with the cap of 600.</li><li>The firm contract revenue is fixed and omitted from the cost-minimization objective.</li><li>No penalties or additional operational constraints are present beyond the 600 MWh-equivalent rights cap and the obligation to meet the 600 MWh contract.</li><li>Under the cap, production never exceeds 600 MWh, so the excess-sale price of 9 EUR/MWh is not used in the optimum.</li></ul>
+      <h3 style="margin-top:14px">Attendu par la carte</h3>
+      <div style="font-size:13.5px">une valeur et une décision · sens min</div>
+    </div>
+    <div class="col">
+      <h3>Grille structurelle — 0.00 / 1,00</h3>
+      <div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>Le bilan de livraison est une egalite<br><code>bilan_egalite</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.30</span><span>Le rendement aleatoire multiplie la decision de premier etage<br><code>sigma_dans_T</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.20</span><span>Achat positif, revente negative<br><code>signes</code></span></div><div class='item'><span class='ko'>○</span><span class='poids'>0.25</span><span>EVPI et VSS nuls, et la raison est donnee<br><code>evpi_nul</code></span></div>
+    </div>
+  </div>
+  <details><summary>Réponse complète du modèle (6,505 caractères)</summary>
+    <pre>1. **Timeline**
+   - In October, before the next year begins, the manager chooses how many water abstraction rights to buy. At that moment she knows: the purchase cost (14 EUR/MWh-equivalent), the cap (600), the firm contract quantity (600 MWh), the shortfall purchase price (95 EUR/MWh), the excess sale price (9 EUR/MWh), the three possible conversion rates (70%, 90%, 100%), and that each is equally likely. She does **not** know next year’s rainfall/conversion rate.
+   - During the year, rainfall occurs and the conversion rate is realized. Production is then determined by the purchased rights and that conversion rate.
+   - At settlement, if production is below 600 MWh, the operator must buy the shortfall at 95 EUR/MWh. If production is above 600 MWh, excess could be sold at 9 EUR/MWh, though under the 600 cap this never occurs in this problem.
+   - In the perfect-information variant, the operator would learn the rainfall/conversion rate before choosing the rights quantity.
+
+2. **Unknowns**
+   - The conversion rate is uncertain:
+     \[
+     c\in\{0.70,0.90,1.00\}
+     \]
+     with equal probability \(1/3\) each.
+   - Production for a chosen rights quantity \(x\) is \(cx\), and shortfall/excess depends on that realization.
+   - There are no other uncertain quantities in the model.
+
+3. **Decision variables**
+   - Base decision:
+     \[
+     x = \text{MWh-equivalent of water abstraction rights purchased in October}
+     \]
+     Units: MWh-equivalent. Domain:
+     \[
+     0\le x\le 600.
+     \]
+     Chosen before rainfall is known.
+   - Auxiliary scenario variables for modeling:
+     \[
+     b_s\ge 0 = \text{shortfall bought in scenario }s,
+     \]
+     \[
+     e_s\ge 0 = \text{excess sold in scenario }s.
+     \]
+     These are determined by the contract balance in each scenario.
+
+4. **Requirements**
+   - The rights cap is a firm requirement:
+     \[
+     x\le 600.
+     \]
+     The text says: “caps the plant&#x27;s rights at 600 MWh equivalent per year.”
+   - The firm contract must be met. The text says: “firm supply contract ... for 600 MWh over the year” and “Any shortfall has to be bought on the wholesale market.” This is modeled as:
+     \[
+     c_s x + b_s - e_s = 600
+     \]
+     for each scenario, with \(b_s,e_s\ge0\).
+   - The prices 14, 95, and 9 EUR/MWh are economic trade-offs, not constraints. The text says rights cost “14 EUR per megawatt hour equivalent,” shortfall “costs the operator 95 EUR per megawatt hour,” and excess “can be sold ... at 9 EUR per megawatt hour.”
+
+5. **Objective**
+   - Minimize expected net cost over the three equally likely rainfall scenarios:
+     \[
+     \text{rights purchase cost} + \text{expected shortfall cost} - \text{expected excess revenue}.
+     \]
+     Equivalently, since any contract revenue is fixed and omitted, maximize expected profit. Direction: **minimize** expected net cost.
+
+6. **Model**
+   Let scenarios be \(s\in\{D,A,W\}\), with
+   \[
+   c_D=0.7,\quad c_A=0.9,\quad c_W=1.0,\quad p_s=\frac13.
+   \]
+   The stochastic optimization problem is:
+   \[
+   \min_{x,\,b_s,\,e_s}
+   14x + \frac13\sum_s \left(95b_s - 9e_s\right)
+   \]
+   subject to
+   \[
+   c_s x + b_s - e_s = 600 \quad \forall s,
+   \]
+   \[
+   0\le x\le 600,
+   \]
+   \[
+   b_s\ge0,\quad e_s\ge0 \quad \forall s.
+   \]
+
+   Because \(x\le600\) and \(c_s\le1\), production satisfies \(c_sx\le600\), so excess \(e_s=0\) in every scenario. Thus
+   \[
+   b_s=600-c_sx.
+   \]
+   Therefore:
+   \[
+   \mathbb E[C(x)]
+   =14x+95\left(600-\frac{0.7+0.9+1.0}{3}x\right)
+   =14x+95\left(600-\frac{2.6}{3}x\right).
+   \]
+   This simplifies to
+   \[
+   \mathbb E[C(x)]
+   =57000-\frac{205}{3}x.
+   \]
+   Since the coefficient of \(x\) is negative, the minimum is at the upper bound:
+   \[
+   x^*=600.
+   \]
+   The resulting expected net cost is
+   \[
+   \mathbb E[C(600)]
+   =57000-\frac{205}{3}\cdot600
+   =16000.
+   \]
+
+   For perfect information, the operator would choose \(x\) separately for each known scenario. In every scenario, the marginal value of one extra right exceeds its cost:
+   \[
+   95c_s&gt;14,
+   \]
+   so she still chooses \(x=600\) in every scenario. The expected cost with perfect information is therefore also 16,000 EUR, and the value of perfect rainfall information is:
+   \[
+   16000-16000=0.
+   \]
+
+7. **Code**
+```python
+import numpy as np
+from scipy.optimize import linprog
+
+conversion = [0.7, 0.9, 1.0]
+
+# Variables: x, b0,b1,b2, e0,e1,e2
+# Objective: 14x + (1/3) sum(95*b_s - 9*e_s)
+c_obj = [14.0] + [95.0 / 3.0] * 3 + [-9.0 / 3.0] * 3
+
+A_eq = []
+b_eq = []
+
+for i, c in enumerate(conversion):
+    row = [0.0] * 7
+    row[0] = c          # c_s * x
+    row[1 + i] = 1.0    # + b_s
+    row[4 + i] = -1.0   # - e_s
+    A_eq.append(row)
+    b_eq.append(600.0)
+
+bounds = [(0, 600)] + [(0, None)] * 3 + [(0, None)] * 3
+
+res = linprog(
+    c_obj,
+    A_eq=A_eq,
+    b_eq=b_eq,
+    bounds=bounds,
+    method=&quot;highs&quot;
+)
+
+print(&quot;rights_purchased_MWh =&quot;, res.x[0])
+print(&quot;expected_net_cost_EUR =&quot;, res.fun)
+
+# Perfect-information cost
+perfect_costs = []
+for c in conversion:
+    x = 600
+    production = c * x
+    shortfall = max(0, 600 - production)
+    excess = max(0, production - 600)
+    cost = 14 * x + 95 * shortfall - 9 * excess
+    perfect_costs.append(cost)
+
+perfect_info_expected_cost = np.mean(perfect_costs)
+value_of_perfect_information = perfect_info_expected_cost - res.fun
+
+print(&quot;perfect_information_expected_cost =&quot;, perfect_info_expected_cost)
+print(&quot;value_of_perfect_information =&quot;, value_of_perfect_information)
+```
+
+8. **Answer**
+   The manager should buy the maximum allowed amount, **600 MWh-equivalent of water abstraction rights**. The minimum expected net cost is **16,000 EUR**. Knowing the coming year’s rainfall in advance would not change the decision, so its value is **0 EUR**.
+
+```json
+{
+  &quot;objective_value&quot;: 16000,
+  &quot;decision&quot;: { &quot;rights_purchased_MWh&quot;: 600 },
+  &quot;sense&quot;: &quot;min&quot;,
+  &quot;model_class&quot;: &quot;two-stage stochastic linear program with expected net cost minimization and finite rainfall scenarios&quot;,
+  &quot;assumptions&quot;: [
+    &quot;The amount of rights purchased can be chosen continuously in MWh-equivalent, with the cap of 600.&quot;,
+    &quot;The firm contract revenue is fixed and omitted from the cost-minimization objective.&quot;,
+    &quot;No penalties or additional operational constraints are present beyond the 600 MWh-equivalent rights cap and the obligation to meet the 600 MWh contract.&quot;,
+    &quot;Under the cap, production never exceeds 600 MWh, so the excess-sale price of 9 EUR/MWh is not used in the optimum.&quot;
+  ]
+}
+```</pre></details>
+</section></main></body></html>

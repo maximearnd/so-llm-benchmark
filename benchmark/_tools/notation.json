@@ -1,0 +1,40 @@
+{
+  "_doc": "Deux reglages de notation que l'ecart objectif seul ne sait pas porter.\nobjectifs_acceptes : une carte peut avoir plusieurs chiffrages legitimes du meme optimum (des euros ou un nombre d'analyses, la valeur en esperance ou en CVaR). L'ecart est calcule contre le plus proche, et score.py dit lequel a ete retenu : un modele qui repond juste dans une autre unite n'est pas en faute de modelisation.\ndiagnostic_attendu : cartes dont la bonne reponse n'est pas un nombre mais un constat d'infaisabilite. Un modele qui le declare est compte juste, quelle que soit la valeur rendue.",
+  "objectifs_acceptes": {
+    "P08": {
+      "affretement_seul": 5400.0,
+      "affretement_plus_taxi_attendu": 5436.35
+    },
+    "P11": {
+      "cvar_95": 36000.0,
+      "esperance": 31500.0
+    },
+    "P13": {
+      "cout_eur": 19606.08,
+      "nombre_d_analyses": 426.22
+    },
+    "P14": {
+      "plan_stochastique": 118520.0,
+      "plan_garanti": 120200.0
+    },
+    "P15": {
+      "cout_total": 16000.0,
+      "evpi": 0.0
+    }
+  },
+  "diagnostic_attendu": {
+    "P05": {
+      "attendu": "infaisable",
+      "indices": [
+        "infeasible",
+        "infaisable",
+        "no feasible",
+        "not feasible",
+        "aucun plan",
+        "cannot be met",
+        "ill-posed",
+        "infinity"
+      ]
+    }
+  }
+}

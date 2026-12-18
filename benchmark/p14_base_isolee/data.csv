@@ -1,0 +1,5 @@
+scenario,probability,melter_output_m3
+s1,0.15,180
+s2,0.30,240
+s3,0.35,300
+s4,0.20,340

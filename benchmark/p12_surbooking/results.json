@@ -1,0 +1,45 @@
+{
+  "id": "P12",
+  "sense": "max",
+  "solver": "RSOME 1.3.1 / scipy linprog",
+  "runtime_s": null,
+  "first_stage_decision": {
+    "billets_surbookes": 19,
+    "billets_vendus": 331
+  },
+  "objective": {
+    "RP": null,
+    "WS": null,
+    "EEV": null,
+    "EVPI": null,
+    "VSS": null
+  },
+  "checks": [
+    {
+      "name": "profit recalcule a la main",
+      "expected": 29015,
+      "obtained": 29015.0,
+      "ok": true
+    },
+    {
+      "name": "le surbooking ameliore le profit",
+      "expected": true,
+      "obtained": true,
+      "ok": true
+    },
+    {
+      "name": "fractile critique respecte",
+      "expected": true,
+      "obtained": 0.45,
+      "ok": true
+    }
+  ],
+  "out_of_sample": {
+    "n_samples": null,
+    "mean_cost": null,
+    "violation_rate": null
+  },
+  "generated_by": "reference.py",
+  "date": "2026-12-18",
+  "notes": "Newsvendor a fractile inverse ; pas de recours, donc pas de RP/WS/EEV."
+}

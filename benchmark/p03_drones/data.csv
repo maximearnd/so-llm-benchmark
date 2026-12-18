@@ -1,0 +1,4 @@
+scenario,probability,broken_arms
+s1,0.25,2
+s2,0.50,4
+s3,0.25,6

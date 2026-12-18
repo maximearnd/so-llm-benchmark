@@ -1,0 +1,42 @@
+{
+  "problem": "P10",
+  "llm": "DeepSeek-flash",
+  "strategy": "B",
+  "run": 1,
+  "executes": null,
+  "reported_objective": 779062.5,
+  "decision": {
+    "city_centre_km": 70.0,
+    "industrial_zone_km": 50.0,
+    "residential_outskirts_km": 0.0,
+    "city_centre_budget_eur": 217000.0,
+    "industrial_zone_budget_eur": 95000.0,
+    "residential_outskirts_budget_eur": 0.0,
+    "total_inspection_budget_eur": 312000.0
+  },
+  "structure": {
+    "semi_ecart_superieur": false,
+    "linearisation": false,
+    "budget_et_longueurs": false,
+    "lambda_respecte": false
+  },
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "Stochastic linear program with expected positive-semideviation mean-risk objective",
+  "_hypotheses": [
+    "The inspection budget is an upper limit; unspent inspection funds are allowed.",
+    "The inspection decision is made before the frost outcome is known.",
+    "Failure locations are uniformly distributed within each network area, so the expected fraction of failures detected by inspection is x_z/L_z.",
+    "The risk penalty is three times the expected positive deviation of the yearly bill above its mean.",
+    "Inspected failing kilometres incur the planned repair cost of 11,000 EUR instead of the emergency failure cost."
+  ],
+  "_parse": "ok",
+  "_duree_s": 124.6,
+  "_tokens": {
+    "prompt": 741,
+    "completion": 22100
+  },
+  "_brut": "brut/DeepSeek-flash_P10_B_1.json",
+  "_code": "code/DeepSeek-flash_P10_B_1.py"
+}

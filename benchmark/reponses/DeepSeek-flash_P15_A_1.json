@@ -1,0 +1,36 @@
+{
+  "problem": "P15",
+  "llm": "DeepSeek-flash",
+  "strategy": "A",
+  "run": 1,
+  "executes": null,
+  "reported_objective": 16000,
+  "decision": {
+    "rights_mwh": 600
+  },
+  "structure": {
+    "bilan_egalite": false,
+    "sigma_dans_T": false,
+    "signes": false,
+    "evpi_nul": false
+  },
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "stochastic expected-cost optimization",
+  "_hypotheses": [
+    "The firm contract revenue is constant and can be omitted from the optimization.",
+    "Rights are paid for whether or not they convert into usable energy.",
+    "The operator is risk-neutral and minimizes expected net cost.",
+    "Because the rights cap equals the contract quantity and conversion never exceeds 100%, no surplus above the contract can occur.",
+    "The value of perfect information is zero because the optimal rights purchase is 600 MWh in every possible rainfall state."
+  ],
+  "_parse": "ok",
+  "_duree_s": 25.6,
+  "_tokens": {
+    "prompt": 399,
+    "completion": 4367
+  },
+  "_brut": "brut/DeepSeek-flash_P15_A_1.json",
+  "_code": null
+}

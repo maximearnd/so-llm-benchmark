@@ -1,0 +1,4 @@
+scenario,probability,yield_multiplier
+good,0.3333333,1.15
+ordinary,0.3333333,1.00
+poor,0.3333333,0.80

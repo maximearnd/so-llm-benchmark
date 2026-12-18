@@ -1,0 +1,38 @@
+{
+  "problem": "P05",
+  "llm": "DeepSeek-flash",
+  "strategy": "B",
+  "run": 1,
+  "executes": null,
+  "reported_objective": 28497.825,
+  "decision": {
+    "northern_run": 41.25,
+    "hill_run": 22.5,
+    "valley_run": 11.25,
+    "trunk_run": 33.75
+  },
+  "structure": {
+    "capacites_par_route": false,
+    "egalite_production": false,
+    "conservation_transfert": false,
+    "diagnostic_infaisable": false,
+    "reparation_penalisee": false
+  },
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "two-stage stochastic linear program with fixed weekly capacities",
+  "_hypotheses": [
+    "Capacities are in thousand litres per week and objective is in EUR per week; multiply by the number of weeks if a whole-season cost is required.",
+    "Wet-week output above the 70,000 litre/week plant absorption capacity can still be transported to the plant and discarded there at no extra cost; if delivery above 70,000 is physically impossible, no feasible solution exists.",
+    "Fontbelle is routed on the cheaper hill run whenever capacity permits, and all milk must be transported each week."
+  ],
+  "_parse": "ok",
+  "_duree_s": 132.2,
+  "_tokens": {
+    "prompt": 768,
+    "completion": 31756
+  },
+  "_brut": "brut/DeepSeek-flash_P05_B_1.json",
+  "_code": "code/DeepSeek-flash_P05_B_1.py"
+}

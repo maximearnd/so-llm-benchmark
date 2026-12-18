@@ -1,0 +1,151 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+
+\title{P15 --- Droits d'eau d'une microcentrale}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2cm}
+
+\section*{1. Lecture du probleme}
+
+\paragraph{Ligne du temps.} La gerante achete ses droits d'eau en octobre, pour l'annee suivante ; la pluviometrie
+decide ensuite de la part des droits reellement convertible en energie ; le contrat ferme
+est honore sur la production, complete au besoin par un achat sur le marche, et l'excedent
+part au marche lui aussi.
+
+\paragraph{Sens.} Il s'agit d'une \textbf{minimisation}. En minimisation :
+$WS \le RP \le EEV$, VSS $= EEV - RP$, EVPI $= RP - WS$.
+
+\section*{2. Ensembles et indices}
+
+\[ s \in S = \{1,2,3\} \quad\text{: les trois scenarios de l'enonce.} \]
+
+\section*{3. Parametres}
+
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Symbole & Signification & Valeur \\
+\midrule
+$c$ & achat d'un droit & 14 EUR/MWh \\
+$X$ & plafond reglementaire & 600 MWh \\
+$F$ & contrat ferme & 600 MWh \\
+$u$ & achat sur le marche pour combler & 95 EUR/MWh \\
+$r$ & vente du surplus & 9 EUR/MWh \\
+$\sigma_s$ & taux de conversion & 0,70 / 0,90 / 1,00 \\
+$p_s$ & probabilite du scenario $s$ & 1/3 chacun \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La production vaut le minimum entre les droits convertis et ce que la machine peut produire. Pose-le explicitement : c'est ce minimum qui sature.
+
+\section*{4. Variables de premier etage}
+
+\[
+x \in [0, 600] \quad\text{: droits de prelevement achetes a l'agence de bassin en octobre,
+en MWh equivalents.}
+\]
+
+Continue, car un MWh se divise --- contrairement a un creneau de soufflerie ou a un bras
+de rotor. Bornee par le plafond du schema directeur de l'eau.
+
+\paragraph{A ne pas confondre avec le recours.} L'achat en gros a 95 EUR, destine a
+combler ce qui manque, n'est pas une decision d'octobre : il depend de la pluviometrie,
+inconnue a cette date. Il appartient au second etage.
+
+\paragraph{Deux fois 600, deux choses differentes.} Le plafond reglementaire borne $x$ ;
+le contrat ferme fixe le volume a livrer. Leur egalite est une coincidence de calibrage :
+un plafond releve a 900 laisserait le contrat a 600.
+
+\section*{5. Variables de second etage}
+
+\begin{align*}
+a_s &\ge 0 && \text{MWh achetes en gros pour honorer le contrat, scenario } s,\\
+v_s &\ge 0 && \text{MWh excedentaires revendus sur le marche, scenario } s.
+\end{align*}
+
+\paragraph{Ce qui n'est pas une variable.} La production, $\sigma_s x$, n'est pas une
+decision : elle resulte des droits achetes et de la pluviometrie, sans aucun arbitrage.
+La poser en variable n'ajouterait qu'une egalite de definition.
+
+\section*{6. Modele}
+
+\begin{align}
+\min_{0 \le x \le 600}\quad & 14\,x + \sum_{s \in S} p_s\left(95\,a_s - 9\,v_s\right)\\
+\text{s.c.}\quad & \sigma_s\,x + a_s - v_s = 600 && \forall s \in S\\
+& a_s \ge 0,\quad v_s \ge 0 && \forall s \in S
+\end{align}
+
+\paragraph{Lecture du bilan.} Ce qui part chez l'industriel vaut exactement 600 MWh, et
+provient de la production ou de l'achat en gros ; l'excedent eventuel part au marche. Une
+egalite, car rien ne dispara\^it.
+
+\paragraph{Signes.} $14x$ sort de l'esperance : il est paye en octobre, identique dans
+tous les futurs. L'achat en gros est une depense, comptee positivement ; la revente de
+l'excedent est une recette, comptee negativement.
+
+\section*{7. Proprietes}
+
+\paragraph{Recours fixe.} Oui. Les coefficients devant $a_s$ et $v_s$ valent $+1$ et
+$-1$ dans les trois scenarios ; l'alea n'agit que par $\sigma_s$, qui multiplie la
+variable de premier etage, donc par la matrice $T$ et non par $W$.
+
+\paragraph{Recours complet.} Oui. Rien ne plafonne l'achat en gros : pour tout
+$x \in [0,600]$ et toute pluviometrie, le couple $a_s = 600 - \sigma_s x \ge 0$,
+$v_s = 0$ satisfait le bilan. La soupape non plafonnee suffit a garantir la
+completude.
+
+\paragraph{Taille.} $1 + 2|S|$ variables et $|S|$ contraintes, soit \textbf{7 variables
+et 3 contraintes}. Aucune variable entiere : programme lineaire pur.
+
+\paragraph{Pourquoi la solution est au plafond, sans calcul.} Un MWh de droits
+supplementaire co\^ute 14 EUR et evite $\sigma_s \times 95$ EUR d'achat en gros, soit
+66,50 EUR dans l'annee la plus seche, 85,50 EUR en annee moyenne, 95 EUR en annee humide.
+Le gain marginal domine le co\^ut dans les trois scenarios et jusqu'a la derniere unite
+disponible : l'optimum est $x = 600$ partout. C'est le plafond reglementaire qui arrete
+la decision, pas l'incertitude.
+
+\section*{8. Quantites de verification}
+
+\begin{align*}
+RP  &= \min_{x}\ \mathbb{E}_s\!\left[\,f(x, \xi_s)\,\right] && \text{le modele de la section 6,}\\
+WS  &= \mathbb{E}_s\!\left[\ \min_{x}\ f(x, \xi_s)\ \right] && \text{une optimisation par scenario,}\\
+EEV &= \mathbb{E}_s\!\left[\,f(x_{EV}, \xi_s)\,\right],\quad
+       x_{EV} = \operatorname*{arg\,min}_{x} f(x, \bar{\xi}).
+\end{align*}
+
+\begin{center}\begin{tabular}{lr}\toprule
+Grandeur & Valeur \\ \midrule
+Decision optimale & 600 MWh \\
+Optimum par scenario & 600 dans les trois \\
+$RP = EEV = WS$ & 16 000 EUR \\ \midrule
+EVPI & 0 \\ VSS & 0 \\ \bottomrule
+\end{tabular}\end{center}
+
+Valeurs calculees et verifiees. EVPI et VSS nuls sont le point du probleme : dis-le en section 10.
+
+\section*{9. Controles}
+
+\paragraph{(a)} Resoudre scenario par scenario : la decision doit etre 600 dans les trois.
+
+\paragraph{(b)} EVPI et VSS exactement nuls, pas approximativement.
+
+\paragraph{(c)} Cas limite : plafond porte a 900, EVPI doit redevenir strictement positif.
+
+\paragraph{(d)} Si ce dernier controle echoue, le calibrage est a revoir.
+
+\section*{10. Remarque de modelisation}
+
+EVPI et VSS valent exactement zero. Le plafond reglementaire de 600 MWh est sature dans
+les trois scenarios, donc la meme decision est optimale partout : connaitre la pluviometrie
+a l'avance ne vaut rien, et le modele moyen ne coute rien. C'est le controle negatif de la
+valeur de l'information, et la seconde question de l'enonce force une reponse chiffree pour
+rendre l'erreur observable. Un LLM qui recite que l'information a toujours une valeur
+positive se trahit la.
+
+\end{document}

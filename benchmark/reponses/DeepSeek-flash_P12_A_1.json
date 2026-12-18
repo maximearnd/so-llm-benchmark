@@ -1,0 +1,28 @@
+{
+  "problem": "P12",
+  "llm": "DeepSeek-flash",
+  "strategy": "A",
+  "run": 1,
+  "executes": null,
+  "reported_objective": null,
+  "decision": {},
+  "structure": {
+    "partie_positive": false,
+    "fractile_inverse": false,
+    "recette_certaine": false,
+    "entier": false
+  },
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": null,
+  "_classe_dite": null,
+  "_hypotheses": null,
+  "_parse": "aucun bloc json en fin de reponse",
+  "_duree_s": 97.9,
+  "_tokens": {
+    "prompt": 378,
+    "completion": 12659
+  },
+  "_brut": "brut/DeepSeek-flash_P12_A_1.json",
+  "_code": null
+}

@@ -1,0 +1,37 @@
+{
+  "problem": "P04",
+  "llm": "DeepSeek-flash",
+  "strategy": "B",
+  "run": 1,
+  "executes": null,
+  "reported_objective": 393503.947368,
+  "decision": {
+    "dairy_hectares": 157.894736842,
+    "beef_hectares": 36.842105263,
+    "sheep_hectares": 105.263157895
+  },
+  "structure": {
+    "surfaces_premier_etage": false,
+    "flux_par_prix": false,
+    "bilans_par_produit": false,
+    "pas_de_prix_moyen": false
+  },
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "max",
+  "_classe_dite": "stochastic linear programming with piecewise-linear contract revenue",
+  "_hypotheses": [
+    "All 300 hectares are allocated among the three enterprises.",
+    "Costs are per hectare and do not vary with the yield state.",
+    "Shortfall purchases are delivered under the cooperative contract and receive the cooperative price, so the net shortfall cost is the difference between the purchase price and the cooperative price.",
+    "The three yield states are equally likely and independent of the allocation decision."
+  ],
+  "_parse": "ok",
+  "_duree_s": 76.7,
+  "_tokens": {
+    "prompt": 737,
+    "completion": 18827
+  },
+  "_brut": "brut/DeepSeek-flash_P04_B_1.json",
+  "_code": "code/DeepSeek-flash_P04_B_1.py"
+}

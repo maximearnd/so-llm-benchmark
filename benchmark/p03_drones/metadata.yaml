@@ -1,0 +1,22 @@
+id: P03
+title: "Spare rotor arms for a survey drone fleet"
+model_class: "two-stage"
+subtype: "LP a variables naturellement entieres"
+origin: "original"
+source: ""
+author: ""
+date: ""
+language: "en"
+status: "draft"
+
+difficulty: "low"
+pitfalls: >
+  VSS vaut exactement zero : commander la moyenne donne ici la decision optimale.
+  Un LLM qui affirme que le modele moyen est forcement inferieur se trompe, et un
+  groupe qui n'a pas ce cas dans sa banque ne le verra jamais.
+target_error_codes: [E1, E9]
+memorisation_risk: "medium"
+notes: >
+  Verifie : x_SP = x_EV = 4, RP = EEV = 525 EUR, WS = 380 EUR, donc VSS = 0 et
+  EVPI = 145 EUR. Structure de newsvendor discret, mais la question qui discrimine
+  porte sur la valeur de l'information, pas sur le fractile.

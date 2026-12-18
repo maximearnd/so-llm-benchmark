@@ -1,0 +1,16 @@
+# Second tour, a envoyer dans la MEME conversation que P08_B_structure.txt
+# Ne pas renvoyer l'enonce.
+
+Now check your own work. For each of the following questions, answer yes or no and
+justify in one sentence.
+
+- Did you replace any uncertain quantity by its average anywhere in your model?
+- Does any decision taken before the uncertainty is revealed carry a scenario index?
+- Is every requirement in the text represented, and nothing that is not in the text?
+- If the text sets a requirement as firm, did you model it as a constraint rather than
+  as a cost?
+- Does your code solve the model you wrote, line for line?
+- Are your units consistent throughout?
+
+If any answer reveals a problem, give a corrected model and a corrected final answer,
+in the same response format as before.

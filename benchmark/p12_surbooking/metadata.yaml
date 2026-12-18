@@ -1,0 +1,25 @@
+id: P12
+title: "Overbooking a night train"
+model_class: "free"
+subtype: "statique, fractile critique inverse"
+origin: "adapted"
+source: >
+  Structure du newsvendor, retournee : c'est le surplus de billets qui est risque et le
+  manque qui est gratuit. Contexte, chiffres et sens du compromis entierement changes.
+author: ""
+date: ""
+language: "en"
+status: "draft"
+
+difficulty: "medium"
+pitfalls: >
+  Le compromis est inverse par rapport au newsvendor habituel : vendre un billet de
+  trop coute 240 EUR, en vendre un de moins coute 89 EUR de recette perdue. Le fractile
+  critique devient 89/(89+240), soit environ 0,27 : on vise le bas de la distribution
+  des no shows, pas le haut.
+target_error_codes: [E9, E1]
+memorisation_risk: "high"
+notes: >
+  Deuxieme des trois problemes d'origine manuel. Tres utile justement parce qu'un LLM
+  qui a memorise le newsvendor appliquera le fractile dans le mauvais sens : l'erreur
+  est alors parfaitement attribuable.

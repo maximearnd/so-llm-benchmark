@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+
+\title{P12 --- Surbooking d'un train de nuit}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2cm}
+
+\section*{1. Lecture du probleme}
+
+\paragraph{Ligne du temps.} Le responsable commercial fixe le nombre de billets mis en vente, et le train se remplit
+toujours ; les absences se revelent le soir du depart, sur le quai ; les passagers en trop
+sont reachemines le lendemain et indemnises.
+
+\paragraph{Sens.} Il s'agit d'une \textbf{maximisation}. En maximisation :
+$EEV \le RP \le WS$, VSS $= RP - EEV$, EVPI $= WS - RP$.
+
+\section*{2. Ensembles et indices}
+
+\[ s \in S = \{1,\dots,7\} \quad\text{: les sept niveaux de no-show.} \]
+
+\section*{3. Parametres}
+
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Symbole & Signification & Valeur \\
+\midrule
+$K$ & places & 312 \\
+$r$ & prix d'un billet & 89 EUR \\
+$g$ & indemnisation d'un refuse & 240 EUR \\
+$\xi_s$ & no-shows du scenario $s$ & 8 / 14 / 19 / 23 / 28 / 33 / 41 \\
+$p_s$ & probabilite du scenario $s$ & 0,10 / 0,15 / 0,20 / 0,20 / 0,15 / 0,12 / 0,08 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Fractile critique attendu : $r/(r+g) = 89/329 \approx 0{,}27$. On vise le BAS de la distribution des no-shows.
+
+\section*{4. Variables de premier etage}
+
+\[
+b \in \mathbb{Z},\ b \ge 0 \quad\text{: nombre de billets vendus au-dela des 312 couchettes
+(surbooking).}
+\]
+
+Le nombre total mis en vente vaut $312 + b$. Les deux ecritures sont equivalentes ; $b$ est
+retenu parce qu'il se compare directement au nombre d'absents, ce qui rend la condition
+d'optimalite lisible.
+
+\section*{5. Variables de second etage}
+
+\textbf{Aucune.} Le probleme est \emph{statique}.
+
+Le nombre de voyageurs refuses est entierement determine par $b$ et par le nombre
+d'absents : personne ne l'arbitre sur le quai. C'est une quantite derivee, non une
+decision.
+
+\paragraph{Distinction a ne pas manquer.} Dependre du scenario ne suffit pas a faire une
+variable de second etage --- une quantite derivee en depend aussi. Ce qui fait une
+variable, c'est qu'elle soit \emph{choisie} apres l'observation.
+
+\section*{6. Modele}
+
+Le train se remplit toujours, donc $312 + b$ billets sont vendus quoi qu'il arrive. Il
+se presente $312 + b - \xi_s$ voyageurs pour 312 couchettes, d'ou
+\[
+\text{refuses}_s = \max\left(0,\ b - \xi_s\right),
+\]
+la partie positive traduisant qu'un exces d'absents ne cree aucun refus : le train part
+avec des couchettes vides.
+
+\begin{align}
+\max_{b \in \mathbb{Z},\ b \ge 0}\quad
+  & 89\,(312 + b) - 240 \sum_{s \in S} p_s \max\left(0,\ b - \xi_s\right)
+\end{align}
+
+\paragraph{Condition marginale.} Passer de $b$ a $b+1$ vend un billet de plus, soit
+$+89$ EUR certains, et cree un refuse supplementaire dans tout scenario ou
+$\xi_s \le b$. Le gain marginal vaut donc
+\[
+89 - 240 \cdot \mathbb{P}(\xi_s \le b),
+\]
+et l'on vend tant qu'il est positif :
+\[
+\mathbb{P}(\xi_s \le b) \ <\ \frac{89}{89 + 240} = \frac{89}{329} \approx 0{,}27 .
+\]
+
+\paragraph{Le fractile est inverse.} Dans le newsvendor usuel, le manque co\^ute et le
+surplus est brade : on vise le haut de la distribution. Ici le surplus de billets co\^ute
+240 EUR et le manque ne co\^ute qu'une recette non faite : on vise le \emph{bas} de la
+distribution des absents. Appliquer $1 - 0{,}27 = 0{,}73$ est l'erreur attendue.
+
+\section*{7. Proprietes}
+
+\paragraph{Pas de recours.} Questions sans objet : modele statique, sans second
+etage.
+
+\paragraph{Nature du programme.} Objectif concave et lineaire par morceaux en $b$,
+avec une variable entiere unique. Il se resout par la condition marginale ci-dessus, par
+lecture de la fonction de repartition, ou par un simple balayage. Une linearisation par
+variables d'ecart $w_s \ge b - \xi_s$, $w_s \ge 0$ est possible et rend le probleme
+lineaire ; elle est inutile a cette taille mais utile a montrer.
+
+\paragraph{Taille.} Une variable entiere, aucune contrainte hors du domaine --- ou
+$1 + |S|$ variables et $|S|$ contraintes dans la version linearisee.
+
+\paragraph{Resultat.} La fonction de repartition des absents vaut 0,10 jusqu'a 13, 0,25
+de 14 a 18, puis 0,45 de 19 a 22. Le seuil de 0,27 est franchi entre 18 et 19 : on monte
+jusqu'a $b^\star = 19$, soit \textbf{331 billets mis en vente}. Le billet de rang 19
+rapporte encore $89 - 240 \times 0{,}25 = +29$ EUR en moyenne, le suivant co\^uterait
+$89 - 240 \times 0{,}45 = -19$ EUR.
+
+Profit espere : \textbf{29 015 EUR}, contre 27 768 EUR sans surbooking, soit 1 247 EUR
+de plus par train.
+
+\paragraph{Remarque sur la forme de la loi.} Le saut de 0,25 a 0,45 vient de l'atome a 19
+absents, qui pese 0,20. Une loi continue donnerait un optimum moins franc ; ici la
+reponse est un entier net, ce qui facilite le scoring.
+
+\section*{8. Quantites de verification}
+
+\begin{align*}
+RP  &= \max_{x}\ \mathbb{E}_s\!\left[\,f(x, \xi_s)\,\right] && \text{le modele de la section 6,}\\
+WS  &= \mathbb{E}_s\!\left[\ \max_{x}\ f(x, \xi_s)\ \right] && \text{une optimisation par scenario,}\\
+EEV &= \mathbb{E}_s\!\left[\,f(x_{EV}, \xi_s)\,\right],\quad
+       x_{EV} = \operatorname*{arg\,max}_{x} f(x, \bar{\xi}).
+\end{align*}
+
+A calculer : le surbooking optimal, le profit correspondant, et le profit sans surbooking. L'ecart est l'argument commercial.
+
+\section*{9. Controles}
+
+\paragraph{(a)} Condition marginale verifiee des deux cotes de l'optimum.
+
+\paragraph{(b)} Cas limite : indemnisation a 10 000 EUR, le surbooking tombe a zero.
+
+\paragraph{(c)} Cas limite : indemnisation nulle, le surbooking va au maximum des no-shows.
+
+\paragraph{(d)} Verifier le SENS du fractile : 0,27 et non 0,73.
+
+\section*{10. Remarque de modelisation}
+
+Le compromis est retourne par rapport au newsvendor classique : vendre un billet de trop
+coute 240 EUR d'indemnisation, en vendre un de moins coute 89 EUR de recette perdue. Le
+fractile critique vaut donc $89/(89+240) \approx 0{,}27$, et l'on vise le bas de la
+distribution des absences, pas le haut. Un LLM qui a memorise le newsvendor appliquera
+$1 - 0{,}27 = 0{,}73$ : l'erreur est alors parfaitement attribuable, et c'est precisement
+ce que l'origine adaptee sert a mettre en evidence.
+
+\end{document}

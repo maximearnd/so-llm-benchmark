@@ -1,0 +1,148 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+
+\title{P13 --- Analyse groupee d'echantillons de sol}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2cm}
+
+\section*{1. Lecture du probleme}
+
+\paragraph{Ligne du temps.} Le cabinet fixe la taille des lots avant d'envoyer quoi que ce soit au laboratoire ; les
+resultats des melanges arrivent ensuite ; chaque lot positif est repris, echantillon par
+echantillon.
+
+\paragraph{Sens.} Il s'agit d'une \textbf{minimisation}. En minimisation :
+$WS \le RP \le EEV$, VSS $= EEV - RP$, EVPI $= RP - WS$.
+
+\section*{2. Ensembles et indices}
+
+% Pas de scenarios : une esperance a minimiser sur un entier.
+
+\section*{3. Parametres}
+
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Symbole & Signification & Valeur \\
+\midrule
+$N$ & parcelles & 1 000 \\
+$p$ & probabilite de contamination & 0,05 \\
+$c$ & prix d'une analyse & 46 EUR \\
+$k$ & taille d'un lot & la decision \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Pas de solveur ici. Derive l'esperance toi-meme plutot que de la recopier.
+
+\section*{4. Variables de premier etage}
+
+\[
+k \in \mathbb{Z},\ k \ge 1 \quad\text{: nombre d'echantillons melanges dans un lot.}
+\]
+
+La valeur $k = 1$ est admise et signifie l'absence de groupage : le modele doit pouvoir
+conclure que melanger ne sert a rien si les parametres s'y pretent.
+
+\section*{5. Variables de second etage}
+
+\textbf{Aucune.} Le probleme est \emph{statique}.
+
+La reanalyse individuelle d'un lot positif a bien lieu apres l'observation, mais ce n'est
+pas une decision : l'enonce impose le protocole, tous les echantillons du lot positif sont
+repris, personne n'arbitre. Un flux impose par la regle n'est pas une variable.
+
+\paragraph{Variante qui changerait la nature du probleme.} Scinder un lot positif en deux
+sous-lots, les tester, et ne descendre a l'individuel que sur la moitie positive --- le
+\emph{binary splitting} --- introduirait une decision a chaque niveau de l'arbre et ferait
+du probleme un modele multi-etapes. Ce n'est pas l'enonce traite ici.
+
+\section*{6. Modele}
+
+\paragraph{Derivation, sur un lot.} Les parcelles sont independantes et contaminees
+avec probabilite $p$, donc propres avec probabilite $1-p$. Le lot de $k$ echantillons
+ressort propre si les $k$ le sont :
+\[
+\mathbb{P}(\text{lot propre}) = (1-p)^k .
+\]
+Dans ce cas une seule analyse a ete payee, celle du melange. Sinon, le melange plus les
+$k$ analyses individuelles, soit $k+1$. En ponderant les deux branches :
+\[
+\mathbb{E}[\text{analyses par lot}]
+= 1 \cdot (1-p)^k + (k+1)\left(1-(1-p)^k\right)
+= 1 + k\left(1-(1-p)^k\right).
+\]
+Avec $N/k$ lots :
+
+\begin{align}
+\min_{k \in \mathbb{Z},\ k \ge 1}\quad
+  & c \left[\ \frac{N}{k} + N\left(1-(1-p)^{k}\right)\right]
+\end{align}
+
+soit, numeriquement, $46\left[\,1000/k + 1000\,(1-0{,}95^{\,k})\,\right]$.
+
+\paragraph{Lecture des deux termes.} $N/k$ est le nombre de melanges : il decro\^it quand
+les lots grossissent. $N\left(1-(1-p)^k\right)$ est le nombre d'analyses individuelles
+engendrees par les lots positifs : il cro\^it avec $k$. L'optimum est au croisement des
+deux effets.
+
+\paragraph{Le co\^ut unitaire ne change rien.} Les 46 EUR multiplient toute l'expression :
+le $k$ optimal est le meme qu'on minimise le nombre d'analyses ou la facture. On le garde
+pour chiffrer l'ecart en euros.
+
+\section*{7. Proprietes}
+
+\paragraph{Pas de recours.} Les trois questions habituelles sont sans objet : le
+modele est statique, il n'a pas de second etage.
+
+\paragraph{Nature du programme.} L'objectif est \textbf{non lineaire} en $k$, a cause
+du terme $(1-p)^k$, et $k$ appara\^it aussi au denominateur. Aucun solveur lineaire n'est
+utilisable : on enumere $k$ sur une plage raisonnable, la fonction etant unimodale.
+
+\paragraph{Taille.} Une variable, aucune contrainte hors du domaine. Le co\^ut de
+resolution est celui d'un balayage de $k$.
+
+\paragraph{Resultats.} $\mathbb{E}[M(4)] = 435{,}5$ analyses et
+$\mathbb{E}[M(5)] = 426{,}2$ : l'optimum exact est $k = 5$. L'approximation classique
+$k \approx 1/\sqrt{p} = 4{,}47$ arrondit a 4 et manque l'optimum de 2,2 pour cent, soit
+environ 430 EUR sur la facture.
+
+\section*{8. Quantites de verification}
+
+\begin{align*}
+RP  &= \min_{x}\ \mathbb{E}_s\!\left[\,f(x, \xi_s)\,\right] && \text{le modele de la section 6,}\\
+WS  &= \mathbb{E}_s\!\left[\ \min_{x}\ f(x, \xi_s)\ \right] && \text{une optimisation par scenario,}\\
+EEV &= \mathbb{E}_s\!\left[\,f(x_{EV}, \xi_s)\,\right],\quad
+       x_{EV} = \operatorname*{arg\,min}_{x} f(x, \bar{\xi}).
+\end{align*}
+
+$\mathbb{E}[M(k)] = N/k + N\left(1 - (1-p)^k\right)$, valant 435,5 en $k=4$ et 426,2 en $k=5$.
+
+Optimum exact : $k = 5$. Approximation $1/\sqrt{p} = 4{,}47$, donc $k = 4$ apres arrondi.
+Ecart 2,2 pour cent. Les deux chiffres dans results.json : c'est la comparaison qui est le resultat.
+
+\section*{9. Controles}
+
+\paragraph{(a)} Balayage de $k$ de 2 a 30 : courbe en U, minimum unique.
+
+\paragraph{(b)} Cas limite : $p = 0{,}5$, le groupage ne rapporte plus rien.
+
+\paragraph{(c)} Verifier que $\mathbb{E}[M(1)] = N$ exactement.
+
+\paragraph{(d)} Donner le cout en euros de l'ecart entre $k=4$ et $k=5$.
+
+\section*{10. Remarque de modelisation}
+
+L'optimum exact vaut 5 echantillons par lot, l'approximation classique $1/\sqrt{p}$
+donne 4,47 donc 4 apres arrondi, et l'ecart de cout est de 2,2 pour cent, soit environ
+430 EUR sur la facture. Les deux reponses sont proches, et c'est tout l'interet : un
+regret faible ne vaut pas un modele correct. C'est l'argument meme que le brief developpe
+sur GreenCrate, et cette carte en donne une seconde illustration, sur un probleme ou
+aucun solveur n'intervient.
+
+\end{document}

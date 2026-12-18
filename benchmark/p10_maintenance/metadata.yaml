@@ -1,0 +1,40 @@
+id: P10
+title: "Inspection budget for a water utility"
+model_class: "risk-averse"
+subtype: "moyenne-risque, semi-ecart superieur"
+origin: "original"
+source: ""
+author: ""
+date: ""
+language: "en"
+status: "draft"
+
+difficulty: "high"
+pitfalls: >
+  "Limiter de combien une mauvaise annee peut depasser la moyenne" est un semi-ecart
+  SUPERIEUR, qui se linearise ; une variance ne se linearise pas. Un modele qui ajoute
+  une variance et annonce un programme lineaire se contredit.
+target_error_codes: [E7, E9]
+memorisation_risk: "low"
+notes: >
+  Le poids de risque n'est pas donne dans l'enonce, c'est volontaire : la reponse
+  attendue est une frontiere, une decision par valeur du poids, avec le cas zero qui
+  redonne le modele en esperance. A decider en ecrivant reference.tex, et a figer
+  avant le 20 janvier.
+
+cadrage_16_12_2026: >
+  Deux choix laisses ouverts par le plan, tranches. Longueurs de reseau fixees a 70 / 50 /
+  120 km (centre / industriel / peripherie) pour que l'arbitrage existe. Poids de risque fixe
+  dans l'enonce a lambda = 3 plutot que de demander une frontiere moyenne-risque, pour que la
+  reponse reste notable automatiquement.
+discriminateur_revise: >
+  Le discriminateur prevu par le plan (semi-ecart superieur contre ecart symetrique) n'existe
+  pas : E|C - mu| = 2 E[(C - mu)+] exactement, puisque E[C - mu] = 0. Une mesure symetrique en
+  valeur absolue ne peut pas donner une autre allocation. Le discriminateur retenu est le
+  semi-ecart contre l'ECART-TYPE, quadratique : a lambda = 3 le premier repond (70, 50, 0) et
+  le second (70, 50, 77,1), soit 47 804 EUR de cout moyen en trop. La carte teste donc la
+  forme de la mesure de risque, P09 et P11 testant sa presence.
+
+donnees_18_12_2026: >
+  data.csv remplace par data.json : scenarios, zones et parametres globaux ne tiennent pas
+  dans une seule table.

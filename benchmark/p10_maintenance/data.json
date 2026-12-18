@@ -1,0 +1,63 @@
+{
+  "scenarios": [
+    {
+      "name": "mild",
+      "probability": 0.45,
+      "failures": {
+        "centre": 3,
+        "industrial": 2,
+        "outskirts": 6
+      }
+    },
+    {
+      "name": "normal",
+      "probability": 0.3,
+      "failures": {
+        "centre": 5,
+        "industrial": 4,
+        "outskirts": 9
+      }
+    },
+    {
+      "name": "cold",
+      "probability": 0.2,
+      "failures": {
+        "centre": 9,
+        "industrial": 6,
+        "outskirts": 14
+      }
+    },
+    {
+      "name": "severe",
+      "probability": 0.05,
+      "failures": {
+        "centre": 16,
+        "industrial": 11,
+        "outskirts": 23
+      }
+    }
+  ],
+  "zones": [
+    {
+      "name": "centre",
+      "length_km": 70,
+      "inspection_cost_eur_per_km": 3100,
+      "emergency_cost_eur": 64000
+    },
+    {
+      "name": "industrial",
+      "length_km": 50,
+      "inspection_cost_eur_per_km": 1900,
+      "emergency_cost_eur": 38000
+    },
+    {
+      "name": "outskirts",
+      "length_km": 120,
+      "inspection_cost_eur_per_km": 1400,
+      "emergency_cost_eur": 21000
+    }
+  ],
+  "planned_repair_eur": 11000,
+  "annual_budget_eur": 420000,
+  "risk_weight_lambda": 3
+}

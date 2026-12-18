@@ -1,0 +1,36 @@
+{
+  "problem": "P03",
+  "llm": "DeepSeek-flash",
+  "strategy": "B",
+  "run": 1,
+  "executes": null,
+  "reported_objective": 525.0,
+  "decision": {
+    "spare_arms_ordered": 4
+  },
+  "structure": {
+    "stock_entier": false,
+    "express_et_reprise": false,
+    "bilan_egalite": false,
+    "signes": false
+  },
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "single-period discrete-demand newsvendor with salvage",
+  "_hypotheses": [
+    "Spare arms must be ordered in integer units.",
+    "An arm supplied by express during a stockout costs 310 EUR instead of the normal 95 EUR purchase cost, not 95 EUR plus 310 EUR.",
+    "Unused spare arms are returned for 20 EUR each, with no other holding or disposal cost.",
+    "There is no initial stock, and every broken arm must be replaced during the season.",
+    "The historical frequencies 0.25, 0.50, 0.25 are used as the probabilities of 2, 4, and 6 breakages."
+  ],
+  "_parse": "ok",
+  "_duree_s": 29.0,
+  "_tokens": {
+    "prompt": 565,
+    "completion": 5495
+  },
+  "_brut": "brut/DeepSeek-flash_P03_B_1.json",
+  "_code": "code/DeepSeek-flash_P03_B_1.py"
+}

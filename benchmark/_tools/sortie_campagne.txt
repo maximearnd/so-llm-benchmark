@@ -1,0 +1,95 @@
+Identification des modeles chez OpenRouter :
+  DeepSeek-flash    -> deepseek/deepseek-v4.1-flash-1017
+
+30 appel(s) au programme : 1 modele(s) x 15 carte(s) x 2 strategie(s) x 1 essai(s)
+0 deja fait(s), 30 a faire.
+
+Demarrage dans 6 secondes. Ctrl-C pour arreter.
+
+--- DeepSeek-flash  (deepseek/deepseek-v4.1-flash-1017) ---
+  DeepSeek-flash_P01_A_1 — 83.9s, 15838 tokens de sortie, OK
+  DeepSeek-flash_P01_B_1 — 77.0s, 20735 tokens de sortie, OK
+  DeepSeek-flash_P02_A_1 — 17.6s, 4084 tokens de sortie, OK
+  DeepSeek-flash_P02_B_1 — 67.0s, 9253 tokens de sortie, OK
+  DeepSeek-flash_P03_A_1 — 14.3s, 1852 tokens de sortie, OK
+  DeepSeek-flash_P03_B_1 — 29.0s, 5495 tokens de sortie, OK
+  DeepSeek-flash_P04_A_1 — 46.9s, 9572 tokens de sortie, OK
+  DeepSeek-flash_P04_B_1 — 76.7s, 18827 tokens de sortie, OK
+  DeepSeek-flash_P05_A_1 — 168.1s, 30915 tokens de sortie, OK
+Traceback (most recent call last):
+  File "/Users/thibaultcharnavel/Documents/CentraleSupelec/3A/ORRA/stochastic optimisation/projet/_tools/run_llm.py", line 320, in <module>
+    main()
+  File "/Users/thibaultcharnavel/Documents/CentraleSupelec/3A/ORRA/stochastic optimisation/projet/_tools/run_llm.py", line 303, in main
+    if un_appel(nom, slug, OPTIONS.get(nom, {}), pid, strat, essai,
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/thibaultcharnavel/Documents/CentraleSupelec/3A/ORRA/stochastic optimisation/projet/_tools/run_llm.py", line 215, in un_appel
+    rep = appel_api("/chat/completions", charge, "POST")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/thibaultcharnavel/Documents/CentraleSupelec/3A/ORRA/stochastic optimisation/projet/_tools/run_llm.py", line 126, in appel_api
+    return json.loads(r.read().decode())
+                      ^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/http/client.py", line 473, in read
+    return self._read_chunked(amt)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/http/client.py", line 595, in _read_chunked
+    while (chunk_left := self._get_chunk_left()) is not None:
+                         ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/http/client.py", line 579, in _get_chunk_left
+    chunk_left = self._read_next_chunk_size()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/http/client.py", line 539, in _read_next_chunk_size
+    line = self.fp.readline(_MAXLINE + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/socket.py", line 708, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/ssl.py", line 1252, in recv_into
+    return self.read(nbytes, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/ssl.py", line 1104, in read
+    return self._sslobj.read(len, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+Identification des modeles chez OpenRouter :
+  DeepSeek-flash    -> deepseek/deepseek-v4.1-flash-1017
+
+30 appel(s) au programme : 1 modele(s) x 15 carte(s) x 2 strategie(s) x 1 essai(s)
+9 deja fait(s), 21 a faire.
+
+Demarrage dans 6 secondes. Ctrl-C pour arreter.
+
+--- DeepSeek-flash  (deepseek/deepseek-v4.1-flash-1017) ---
+  DeepSeek-flash_P01_A_1 — deja fait
+  DeepSeek-flash_P01_B_1 — deja fait
+  DeepSeek-flash_P02_A_1 — deja fait
+  DeepSeek-flash_P02_B_1 — deja fait
+  DeepSeek-flash_P03_A_1 — deja fait
+  DeepSeek-flash_P03_B_1 — deja fait
+  DeepSeek-flash_P04_A_1 — deja fait
+  DeepSeek-flash_P04_B_1 — deja fait
+  DeepSeek-flash_P05_A_1 — deja fait
+  DeepSeek-flash_P05_B_1 — 132.2s, 31756 tokens de sortie, OK
+  DeepSeek-flash_P06_A_1 — 67.8s, 13272 tokens de sortie, OK
+  DeepSeek-flash_P06_B_1 — 135.4s, 17385 tokens de sortie, OK
+  DeepSeek-flash_P07_A_1 — 118.6s, 15003 tokens de sortie, OK
+  DeepSeek-flash_P07_B_1 — 82.8s, 21645 tokens de sortie, OK
+  DeepSeek-flash_P08_A_1 — 64.2s, 10302 tokens de sortie, OK
+  DeepSeek-flash_P08_B_1 — 185.1s, 12356 tokens de sortie, OK
+  DeepSeek-flash_P09_A_1 — 30.0s, 4508 tokens de sortie, OK
+  DeepSeek-flash_P09_B_1 — 57.3s, 9289 tokens de sortie, OK
+  DeepSeek-flash_P10_A_1 — 130.4s, 23346 tokens de sortie, OK
+  DeepSeek-flash_P10_B_1 — 124.6s, 22100 tokens de sortie, OK
+  DeepSeek-flash_P11_A_1 — 196.8s, 26828 tokens de sortie, OK
+  DeepSeek-flash_P11_B_1 — 197.0s, 28978 tokens de sortie, OK
+  DeepSeek-flash_P12_A_1 — 97.9s, 12659 tokens de sortie, ATTENTION : aucun bloc json en fin de reponse
+  DeepSeek-flash_P12_B_1 — 144.9s, 23990 tokens de sortie, OK
+  DeepSeek-flash_P13_A_1 — 19.3s, 5204 tokens de sortie, OK
+  DeepSeek-flash_P13_B_1 — 35.7s, 9336 tokens de sortie, OK
+  DeepSeek-flash_P14_A_1 — 63.8s, 10000 tokens de sortie, OK
+  DeepSeek-flash_P14_B_1 — 111.5s, 15525 tokens de sortie, OK
+  DeepSeek-flash_P15_A_1 — 25.6s, 4367 tokens de sortie, OK
+  DeepSeek-flash_P15_B_1 — 119.3s, 7408 tokens de sortie, OK
+
+21 appel(s) effectue(s). Fiches dans reponses/.
+Remplis `executes`, `structure` et `error_codes` a la main (grille : _tools/grille_notation.md), puis :
+  python3 _tools/score.py --tout reponses/

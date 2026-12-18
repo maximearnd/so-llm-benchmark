@@ -1,0 +1,35 @@
+{
+  "problem": "P13",
+  "llm": "DeepSeek-flash",
+  "strategy": "A",
+  "run": 1,
+  "executes": null,
+  "reported_objective": 426.2190625,
+  "decision": {
+    "batch_size": 5
+  },
+  "structure": {
+    "deux_branches": false,
+    "formule_dorfman": false,
+    "optimum_exact": false,
+    "statique": false
+  },
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "integer nonlinear group-testing optimization",
+  "_hypotheses": [
+    "Contamination events are independent with probability 0.05 per sample.",
+    "A positive batch requires one pooled analysis plus individual analyses of all samples in that batch.",
+    "All 1000 samples are divided into equal batches where possible; here batch size 5 divides 1000 exactly.",
+    "The objective is expected number of laboratory analyses; the constant 46 EUR per analysis does not affect the optimal batch size."
+  ],
+  "_parse": "ok",
+  "_duree_s": 19.3,
+  "_tokens": {
+    "prompt": 356,
+    "completion": 5204
+  },
+  "_brut": "brut/DeepSeek-flash_P13_A_1.json",
+  "_code": null
+}

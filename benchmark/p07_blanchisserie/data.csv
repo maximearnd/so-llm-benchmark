@@ -1,0 +1,5 @@
+hospital,demand_min,demand_max,distribution
+A,60,110,uniform_integer
+B,40,85,uniform_integer
+C,95,160,uniform_integer
+D,30,70,uniform_integer

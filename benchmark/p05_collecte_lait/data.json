@@ -1,0 +1,74 @@
+{
+  "scenarios": [
+    {
+      "name": "dry",
+      "probability": 0.25,
+      "total_farm_output_kL": 48
+    },
+    {
+      "name": "ordinary",
+      "probability": 0.5,
+      "total_farm_output_kL": 62
+    },
+    {
+      "name": "wet",
+      "probability": 0.25,
+      "total_farm_output_kL": 75
+    }
+  ],
+  "farm_shares": {
+    "Bruyeres": 0.2,
+    "Combelle": 0.15,
+    "Darnac": 0.2,
+    "Eyzac": 0.15,
+    "Fontbelle": 0.15,
+    "Gazeau": 0.15
+  },
+  "routes": [
+    {
+      "id": "R1",
+      "serves": [
+        "Bruyeres",
+        "Combelle",
+        "Darnac"
+      ],
+      "to": "plant",
+      "capacity_cost_eur_per_kL": 180,
+      "transport_cost_eur_per_kL": 12,
+      "name": "northern run"
+    },
+    {
+      "id": "R2",
+      "serves": [
+        "Eyzac",
+        "Fontbelle"
+      ],
+      "to": "transfer",
+      "capacity_cost_eur_per_kL": 220,
+      "transport_cost_eur_per_kL": 18,
+      "name": "hill run"
+    },
+    {
+      "id": "R3",
+      "serves": [
+        "Fontbelle",
+        "Gazeau"
+      ],
+      "to": "transfer",
+      "capacity_cost_eur_per_kL": 260,
+      "transport_cost_eur_per_kL": 22,
+      "name": "valley run"
+    },
+    {
+      "id": "R4",
+      "serves": [
+        "transfer"
+      ],
+      "to": "plant",
+      "capacity_cost_eur_per_kL": 340,
+      "transport_cost_eur_per_kL": 28,
+      "name": "trunk run"
+    }
+  ],
+  "plant_capacity_kL_per_week": 70
+}

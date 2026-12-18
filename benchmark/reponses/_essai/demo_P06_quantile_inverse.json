@@ -1,0 +1,5 @@
+{"problem":"P06","llm":"DEMO-quantile-inverse","strategy":"naif","run":1,
+ "executes":true,"reported_objective":16.20,
+ "decision":{"velos":18},
+ "structure":{"contrainte_probabilite":true,"bon_sens_du_quantile":false,"pas_de_second_etage":true,"entier_borne":true},
+ "error_codes":["E6"]}

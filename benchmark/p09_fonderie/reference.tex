@@ -1,0 +1,187 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+
+\title{P09 --- Couverture electrique d'une fonderie}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2cm}
+
+\section*{1. Lecture du probleme}
+
+\paragraph{Ligne du temps.} Le responsable des achats fixe ses blocs forward avant le trimestre, a prix connu ; le
+regime de prix spot du trimestre se realise ensuite ; le solde de la consommation est
+achete au spot, au prix du regime observe.
+
+\paragraph{Sens.} Il s'agit d'une \textbf{minimisation}. En minimisation :
+$WS \le RP \le EEV$, VSS $= EEV - RP$, EVPI $= RP - WS$.
+
+\section*{2. Ensembles et indices}
+
+\[ s \in S = \{1,\dots,5\} \quad\text{: les cinq regimes de prix.} \]
+
+\section*{3. Parametres}
+
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Symbole & Signification & Valeur \\
+\midrule
+$D$ & consommation du trimestre & 18 000 MWh \\
+$f$ & prix forward & 94 EUR/MWh \\
+$B$ & taille d'un bloc & 1 000 MWh \\
+$\pi_s$ & prix spot du scenario $s$ & 71 / 88 / 112 / 185 / 340 EUR/MWh \\
+$p_s$ & probabilite du scenario $s$ & 0,40 / 0,25 / 0,20 / 0,10 / 0,05 \\
+$\alpha$ & niveau de la CVaR & 0,95 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Le scenario le plus cher pese exactement 0,05 : la CVaR a 95 pour cent vaut donc exactement le cout de ce scenario, ce qui rend la reference verifiable a la main.
+
+\section*{4. Variables de premier etage}
+
+\begin{align*}
+x &\in \{0, 1, \dots, 18\} && \text{blocs forward achetes, 1 GWh chacun,}\\
+\eta &\in \mathbb{R} && \text{variable auxiliaire de la CVaR.}
+\end{align*}
+
+$x$ est entier parce que les blocs s'achetent par unite, et borne par les 18 GWh de
+consommation : on ne couvre pas plus que ce que l'on consomme. $\eta$ n'est pas une decision
+operationnelle mais une variable de la formulation de Rockafellar et Uryasev ; a l'optimum
+elle vaut la VaR au niveau $\alpha$. Elle est libre de signe et appartient au premier etage,
+puisqu'elle ne depend pas du scenario.
+
+\section*{5. Variables de second etage}
+
+\[ z_s \ \ge\ 0, \qquad s \in S \]
+
+le depassement du cout du scenario $s$ au-dessus du seuil $\eta$. Une copie par scenario.
+Ce n'est pas une decision de recours au sens de P01 ou P05 --- la fonderie ne \emph{fait}
+rien une fois le prix spot connu, elle paie sa facture --- mais une variable de linearisation
+de la partie positive $(C_s(x) - \eta)^+$. La distinction vaut d'etre ecrite : le probleme est
+statique, c'est la mesure de risque qui introduit des variables par scenario, pas une
+possibilite d'action.
+
+\section*{6. Modele}
+
+\paragraph{Le cout d'un scenario.} Avec 18 GWh de consommation, des blocs de 1 GWh et des prix
+en EUR/MWh :
+\[
+C_s(x) = 1000\left[\,118\,x + \pi_s\,(18 - x)\,\right] \quad \text{EUR}.
+\]
+A l'interieur du scenario $s$ on paie $\pi_s$, et surtout \textbf{pas} $\mathbb{E}[\pi]$.
+Substituer le prix moyen donnerait le meme cout aux cinq scenarios, la queue se confondrait
+avec la moyenne et la CVaR deviendrait egale a l'esperance : le probleme disparaitrait. C'est
+E1 sous sa forme la plus destructrice, parce qu'elle ne produit pas une mauvaise reponse mais
+un mauvais \emph{probleme}.
+
+\paragraph{Modele en esperance (ce que le conseil ne demande pas).}
+\[
+\min_{x \in \{0,\dots,18\}} \ 1000\left[118\,x + 108{,}3\,(18-x)\right],
+\]
+dont le coefficient de $x$ vaut $118 - 108{,}3 = +9{,}70$ EUR/MWh : couvrir coute de l'argent
+en moyenne, donc l'optimum est $x = 0$.
+
+\paragraph{Modele en CVaR, formulation de Rockafellar et Uryasev.} Pour une variable de cout
+$C$ et un niveau $\alpha$,
+\[
+\mathrm{CVaR}_\alpha(C) = \min_{\eta} \left\{ \eta + \frac{1}{1-\alpha}\,
+\mathbb{E}\left[(C - \eta)^+\right] \right\},
+\]
+et comme on minimise deja sur $x$, les deux minimisations fusionnent :
+\begin{align}
+\min_{x,\ \eta,\ z} \quad & \eta + \frac{1}{1 - 0{,}95} \sum_{s \in S} p_s\, z_s \\
+\text{s.c.} \quad & z_s \ \ge\ C_s(x) - \eta && \forall s \in S \\
+& z_s \ \ge\ 0 && \forall s \in S \\
+& x \in \{0,\dots,18\},\quad \eta \in \mathbb{R}
+\end{align}
+
+\paragraph{Pourquoi cela marche.} $z_s$ ne mesure le depassement qu'\emph{au-dessus} de $\eta$ :
+les scenarios sous le seuil contribuent zero, et seule la queue pese dans l'objectif. Le
+facteur $1/(1-\alpha)$ renormalise cette queue, de masse $1-\alpha$, pour en faire une
+moyenne conditionnelle. L'ensemble reste lineaire : c'est tout l'interet de la formulation,
+et c'est ce qu'un modele qui ecrit la CVaR comme une constante ou qui glisse une variance
+dans un programme annonce lineaire ne produit pas.
+
+\section*{7. Proprietes}
+
+\paragraph{Classe.} Programme averse au risque, mono-periode, une variable entiere plus la
+paire $(\eta, z)$ de la CVaR. Pas de recours : les variables par scenario servent a
+linearisation, pas a l'action.
+
+\paragraph{Convexite.} $C_s(x)$ est affine en $x$ et la CVaR est une mesure de risque
+coherente, donc convexe et monotone : le relaxe continu est un programme lineaire. La
+solution entiere s'obtient sans effort puisque l'objectif est affine en $x$ une fois $\eta$
+fixe --- l'optimum est a une borne de l'intervalle.
+
+\paragraph{Taille.} $2 + |S| = 7$ variables, $2|S| = 10$ contraintes plus les bornes sur $x$.
+
+\paragraph{Resultats.}
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Decision & Blocs & Cout moyen & CVaR 95 \% \\
+\midrule
+Optimum en esperance & \phantom{0}0 & 1 949 400 EUR & 6 120 000 EUR \\
+Optimum en CVaR 95 \% & 18 & 2 124 000 EUR & 2 124 000 EUR \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La couverture integrale coute 174 600 EUR de facture moyenne supplementaire, soit 9,0 \%, et
+ramene la moyenne des 5 \% pires trimestres de 6,12 a 2,12 millions. C'est exactement
+l'arbitrage que le conseil a demande, et les deux reponses sont aux bornes opposees de
+l'intervalle : aucune ambiguite de lecture possible, ce qui en fait un bon item de scoring.
+
+\paragraph{Pourquoi la verification se fait sans solveur.} Le scenario le plus cher pese
+exactement 0,05, soit la masse entiere de la queue a 95 \% : la CVaR vaut donc exactement le
+cout de ce scenario, $1000[118x + 340(18-x)] = 1000[6\,120 - 222\,x]$, une droite decroissante
+en $x$. Son minimum sur $[0, 18]$ se lit a l'oeil. Les quatre controles du
+\texttt{plan.md} passent, y compris la concordance entre la formulation RU et la lecture
+directe de la queue.
+
+\paragraph{Calibrage corrige le 16/12/2026.} Le prix forward de l'enonce initial, 94 EUR/MWh,
+contredisait l'enonce lui-meme : l'esperance du spot vaut
+$0{,}40(71) + 0{,}25(88) + 0{,}20(112) + 0{,}10(185) + 0{,}05(340) = 108{,}30$ EUR/MWh, donc le
+forward etait \emph{moins} cher en moyenne et un decideur en esperance aurait couvert la
+totalite --- les deux objectifs auraient donne 18 blocs et le controle (3) serait tombe en
+panne. Le forward a ete porte a 118 EUR/MWh, au-dessus de 108,30, ce qui retablit la phrase
+de l'enonce et separe les deux decisions.
+
+\section*{8. Quantites de verification}
+
+\begin{align*}
+RP  &= \min_{x}\ \mathbb{E}_s\!\left[\,f(x, \xi_s)\,\right] && \text{le modele de la section 6,}\\
+WS  &= \mathbb{E}_s\!\left[\ \min_{x}\ f(x, \xi_s)\ \right] && \text{une optimisation par scenario,}\\
+EEV &= \mathbb{E}_s\!\left[\,f(x_{EV}, \xi_s)\,\right],\quad
+       x_{EV} = \operatorname*{arg\,min}_{x} f(x, \bar{\xi}).
+\end{align*}
+
+A calculer : decision en esperance, decision en CVaR, cout moyen de chacune. Verifier que poids de risque nul redonne la solution en esperance.
+
+\section*{9. Controles}
+
+\paragraph{(a)} Poids de risque nul : on retrouve la solution en esperance.
+
+\paragraph{(b)} CVaR a 95 pour cent egale le cout du scenario a 340 EUR, pour chaque $x$ teste.
+
+\paragraph{(c)} La decision CVaR couvre strictement plus que la decision en esperance.
+
+\paragraph{(d)} Formulation de Rockafellar et Uryasev explicitement ecrite, avec $\eta$ identifiee comme la VaR.
+
+\section*{10. Remarque de modelisation}
+
+Le conseil d'administration enonce une CVaR sans la nommer : ce qui compte est la
+moyenne des 5 pour cent pires trimestres, pas la moyenne. Le calibrage rend la reference
+verifiable a la main, puisque le scenario le plus cher pese exactement 0,05 : la CVaR a
+95 pour cent vaut donc exactement le cout de ce scenario. Et comme le prix forward est
+au-dessus du spot moyen, un modele en esperance couvre peu quand un modele en CVaR couvre
+beaucoup : les deux decisions different par construction. Un LLM qui ecrit la CVaR comme
+une constante, au lieu de la formulation de Rockafellar et Uryasev ou elle est elle-meme
+un minimum sur une variable auxiliaire, ne peut pas produire un modele lineaire.
+
+\end{document}

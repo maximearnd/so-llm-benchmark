@@ -1,0 +1,5 @@
+{"problem":"P11","llm":"DEMO-correct","strategy":"structure","run":1,
+ "executes":true,"reported_objective":36000,
+ "decision":{"rechanges":2},
+ "structure":{"partie_positive":true,"formulation_RU":true,"queue_a_cheval":true,"deux_reponses":true},
+ "error_codes":[]}

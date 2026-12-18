@@ -1,0 +1,35 @@
+{
+  "problem": "P14",
+  "llm": "DeepSeek-flash",
+  "strategy": "A",
+  "run": 1,
+  "executes": null,
+  "reported_objective": 118520,
+  "decision": {
+    "bottled_water_m3": 280
+  },
+  "structure": {
+    "bilan_trois_sources": false,
+    "plafond_fondoir": false,
+    "report_sur_charge": false,
+    "deux_plans": false
+  },
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "stochastic inventory/newsvendor with random melted supply, emergency airdrop, and salvage value",
+  "_hypotheses": [
+    "Melted-water output probabilities are independent of the bottled-water quantity loaded.",
+    "Melted water is used before bottled water up to demand, leaving unused bottled water with its stated salvage value.",
+    "The week of disrupted operations caused by an airdrop has no specified monetary value and is excluded from expected cost.",
+    "Bottled-water quantity is treated as continuous; the optimum occurs at a breakpoint."
+  ],
+  "_parse": "ok",
+  "_duree_s": 63.8,
+  "_tokens": {
+    "prompt": 441,
+    "completion": 10000
+  },
+  "_brut": "brut/DeepSeek-flash_P14_A_1.json",
+  "_code": null
+}

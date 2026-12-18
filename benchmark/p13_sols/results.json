@@ -1,0 +1,44 @@
+{
+  "id": "P13",
+  "sense": "min",
+  "solver": "RSOME 1.3.1 / scipy linprog",
+  "runtime_s": null,
+  "first_stage_decision": {
+    "taille_de_lot": 5
+  },
+  "objective": {
+    "RP": null,
+    "WS": null,
+    "EEV": null,
+    "EVPI": null,
+    "VSS": null
+  },
+  "checks": [
+    {
+      "name": "E[M(4)] recalcule",
+      "expected": 435.49,
+      "obtained": 435.4937500000001,
+      "ok": true
+    },
+    {
+      "name": "E[M(5)] recalcule",
+      "expected": 426.22,
+      "obtained": 426.21906250000023,
+      "ok": true
+    },
+    {
+      "name": "l'optimum differe de l'approximation 1/sqrt(p)",
+      "expected": true,
+      "obtained": true,
+      "ok": true
+    }
+  ],
+  "out_of_sample": {
+    "n_samples": null,
+    "mean_cost": null,
+    "violation_rate": null
+  },
+  "generated_by": "reference.py",
+  "date": "2026-12-18",
+  "notes": "Cout optimal 19606.08 EUR contre 48300.00 sans groupage. Modele statique non lineaire."
+}

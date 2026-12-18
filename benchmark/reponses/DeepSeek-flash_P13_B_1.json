@@ -1,0 +1,36 @@
+{
+  "problem": "P13",
+  "llm": "DeepSeek-flash",
+  "strategy": "B",
+  "run": 1,
+  "executes": null,
+  "reported_objective": 426.2190625,
+  "decision": {
+    "samples_per_batch": 5
+  },
+  "structure": {
+    "deux_branches": false,
+    "formule_dorfman": false,
+    "optimum_exact": false,
+    "statique": false
+  },
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "Dorfman group-testing integer expected-cost model",
+  "_hypotheses": [
+    "Contamination statuses are independent with probability 0.05.",
+    "A fixed batch size is used for every full batch; any final remainder is tested as one smaller batch.",
+    "For a positive pooled test, all samples in the pool are individually analyzed, as required.",
+    "A single-sample initial test counts as one analysis and is not retested.",
+    "objective_value is the expected number of analyses; expected invoice cost is 46 times this value."
+  ],
+  "_parse": "ok",
+  "_duree_s": 35.7,
+  "_tokens": {
+    "prompt": 575,
+    "completion": 9336
+  },
+  "_brut": "brut/DeepSeek-flash_P13_B_1.json",
+  "_code": "code/DeepSeek-flash_P13_B_1.py"
+}

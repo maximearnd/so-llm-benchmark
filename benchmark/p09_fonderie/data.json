@@ -1,0 +1,32 @@
+{
+  "scenarios": [
+    {
+      "name": "calm",
+      "probability": 0.4,
+      "spot_price_eur_per_mwh": 71
+    },
+    {
+      "name": "mildly_tight",
+      "probability": 0.25,
+      "spot_price_eur_per_mwh": 88
+    },
+    {
+      "name": "tight",
+      "probability": 0.2,
+      "spot_price_eur_per_mwh": 112
+    },
+    {
+      "name": "cold_snap",
+      "probability": 0.1,
+      "spot_price_eur_per_mwh": 185
+    },
+    {
+      "name": "outage_cold",
+      "probability": 0.05,
+      "spot_price_eur_per_mwh": 340
+    }
+  ],
+  "forward_price_eur_per_mwh": 118,
+  "total_consumption_gwh": 18,
+  "block_size_gwh": 1
+}

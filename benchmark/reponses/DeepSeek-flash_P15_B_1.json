@@ -1,0 +1,35 @@
+{
+  "problem": "P15",
+  "llm": "DeepSeek-flash",
+  "strategy": "B",
+  "run": 1,
+  "executes": null,
+  "reported_objective": 16000,
+  "decision": {
+    "rights_purchased_MWh": 600
+  },
+  "structure": {
+    "bilan_egalite": false,
+    "sigma_dans_T": false,
+    "signes": false,
+    "evpi_nul": false
+  },
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "two-stage stochastic linear program with expected net cost minimization and finite rainfall scenarios",
+  "_hypotheses": [
+    "The amount of rights purchased can be chosen continuously in MWh-equivalent, with the cap of 600.",
+    "The firm contract revenue is fixed and omitted from the cost-minimization objective.",
+    "No penalties or additional operational constraints are present beyond the 600 MWh-equivalent rights cap and the obligation to meet the 600 MWh contract.",
+    "Under the cap, production never exceeds 600 MWh, so the excess-sale price of 9 EUR/MWh is not used in the optimum."
+  ],
+  "_parse": "ok",
+  "_duree_s": 119.3,
+  "_tokens": {
+    "prompt": 618,
+    "completion": 7408
+  },
+  "_brut": "brut/DeepSeek-flash_P15_B_1.json",
+  "_code": "code/DeepSeek-flash_P15_B_1.py"
+}

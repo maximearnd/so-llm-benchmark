@@ -1,0 +1,33 @@
+{
+  "problem": "P12",
+  "llm": "DeepSeek-flash",
+  "strategy": "B",
+  "run": 1,
+  "executes": null,
+  "reported_objective": 29015,
+  "decision": {
+    "tickets_on_sale": 331
+  },
+  "structure": {
+    "partie_positive": false,
+    "fractile_inverse": false,
+    "recette_certaine": false,
+    "entier": false
+  },
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "max",
+  "_classe_dite": "stochastic overbooking / newsvendor",
+  "_hypotheses": [
+    "No-shows are non-refundable; ticket revenue is earned for every ticket sold.",
+    "The given no-show distribution applies to the total number of tickets sold, independent of the overbooking level."
+  ],
+  "_parse": "ok",
+  "_duree_s": 144.9,
+  "_tokens": {
+    "prompt": 597,
+    "completion": 23990
+  },
+  "_brut": "brut/DeepSeek-flash_P12_B_1.json",
+  "_code": "code/DeepSeek-flash_P12_B_1.py"
+}

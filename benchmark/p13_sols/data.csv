@@ -1,0 +1,4 @@
+parameter,value
+plots,1000
+contamination_probability,0.05
+cost_per_analysis_eur,46

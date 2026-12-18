@@ -1,0 +1,26 @@
+id: P14
+title: "Water supply for a remote research base"
+model_class: "free"
+subtype: "robuste compare au stochastique"
+origin: "original"
+source: ""
+author: ""
+date: ""
+language: "en"
+status: "draft"
+
+difficulty: "low"
+pitfalls: >
+  L'enonce demande explicitement les deux plans et l'ecart entre eux. Un LLM qui rend
+  un seul chiffre, ou qui rend deux fois le meme, est pris sans ambiguite
+  d'interpretation : c'est la vertu de poser la question en trois parties.
+target_error_codes: [E1, E2, E9]
+memorisation_risk: "low"
+notes: >
+  CALIBRAGE CORRIGE le 15/12/2026 : le largage etait a 2 400 EUR/m3, ce qui rendait le
+  plan stochastique egal au plan garanti (340 m3) et annulait le discriminateur. Ramene
+  a 1 200 EUR/m3 : le plan stochastique passe a 280 m3, ecart de 1 680 EUR.
+  Le plan garanti se lit directement : 520 - 180 = 340 m3, le pire scenario du melteur.
+  Le plan stochastique est strictement inferieur, puisque le largage, meme a 2 400 EUR,
+  n'est subi qu'avec probabilite 0,15. Le prix de la garantie est la difference des
+  couts moyens, a calculer.

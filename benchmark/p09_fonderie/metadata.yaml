@@ -1,0 +1,37 @@
+id: P09
+title: "Electricity hedging for an aluminium foundry"
+model_class: "risk-averse"
+subtype: "CVaR a 95 %"
+origin: "original"
+source: ""
+author: ""
+date: ""
+language: "en"
+status: "draft"
+
+difficulty: "medium"
+pitfalls: >
+  L'enonce dit en langage de conseil d'administration que c'est la moyenne des 5 % pires
+  issues qui compte : c'est une CVaR a 95 %, jamais nommee. Et il precise que le prix
+  forward est au-dessus du spot moyen, pour qu'un modele en esperance couvre peu et
+  qu'un modele en CVaR couvre beaucoup : les deux decisions different par construction.
+target_error_codes: [E7, E9]
+memorisation_risk: "low"
+notes: >
+  Le scenario a 340 EUR pese exactement 5 %, donc la CVaR a 95 % se lit sur ce seul
+  scenario : la reference se verifie a la main, ligne par ligne. Verifier aussi que
+  le poids de risque nul redonne bien la solution en esperance.
+
+correction_16_12_2026: >
+  Prix forward porte de 94 a 118 EUR/MWh. A 94 EUR il etait inferieur a l'esperance du spot
+  (108,30 EUR/MWh), donc couvrir rapportait en moyenne : l'optimum en esperance et l'optimum
+  en CVaR donnaient tous deux 18 blocs et le controle (3) du plan tombait. A 118 EUR :
+  esperance 0 bloc, CVaR 95 % 18 blocs.
+ai_use: >
+  Declaration pour le rapport. Cout par scenario et structure du modele etablis par
+  l'etudiant ; la formule de Rockafellar et Uryasev lui a ete rappelee par l'assistant comme
+  contenu de cours (ce n'est pas une decision de modelisation propre au probleme).
+
+donnees_18_12_2026: >
+  data.csv remplace par data.json : les trois parametres hors scenarios (prix forward,
+  consommation, taille de bloc) rendaient le CSV non tabulaire.

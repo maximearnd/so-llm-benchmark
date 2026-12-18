@@ -1,0 +1,32 @@
+# Secrets : la cle OpenRouter va dans .env ou dans le shell, jamais dans le repo
+.env
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+__MACOSX/
+Thumbs.db
+desktop.ini
+
+# LaTeX (on garde les .tex et les .pdf finaux)
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Paquet de rendu genere par benchmark/_tools/faire_paquet.sh
+benchmark_so_*.zip
+
+# Reglages Claude perso (le CLAUDE.md partage, lui, est versionne)
+.claude/settings.local.json
+CLAUDE.local.md

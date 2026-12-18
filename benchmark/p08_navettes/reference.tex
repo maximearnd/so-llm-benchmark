@@ -1,0 +1,163 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+
+\title{P08 --- Navettes d'un aeroport regional}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2cm}
+
+\section*{1. Lecture du probleme}
+
+\paragraph{Ligne du temps.} Le responsable d'exploitation affrete ses navettes la veille, pour la journee entiere ;
+les retards des onze vols du soir se revelent ensuite ; les passagers que les navettes
+n'absorbent pas partent en taxi, rembourses par l'aeroport.
+
+\paragraph{Sens.} Il s'agit d'une \textbf{minimisation}. En minimisation :
+$WS \le RP \le EEV$, VSS $= EEV - RP$, EVPI $= RP - WS$.
+
+\section*{2. Ensembles et indices}
+
+\[ f \in F = \{1,\dots,11\} \quad\text{: les onze vols du soir.} \]
+
+\section*{3. Parametres}
+
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Symbole & Signification & Valeur \\
+\midrule
+$c$ & affretement d'une navette & 540 EUR \\
+$\kappa$ & passagers par navette sur le pic & 88 \\
+$\alpha$ & niveau de service exige & 0,95 \\
+$n_f$ & passagers du vol $f$ & voir data.csv \\
+$\rho$ & probabilite qu'un vol soit dans le pic & 0,70 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La demande est une somme de onze Bernoulli ponderees : loi exacte enumerable sur $2^{11} = 2048$ combinaisons.
+
+\section*{4. Variables de premier etage}
+
+\[ n \in \mathbb{Z}_+ \]
+
+le nombre de navettes affretees. Un seul nombre, entier --- on n'affrete pas une demi-navette
+--- fixe la veille, donc sans indice de scenario. Chaque navette couvre
+$22 \times 4 = 88$ passagers sur le pic.
+
+\section*{5. Variables de second etage}
+
+\textbf{Aucune dans la formulation de reference.} Les taxis existent, mais l'enonce en fait
+une consequence a eviter et non un levier a actionner : la charte exige que les navettes
+suffisent seules dans 95 \% des soirees. Voir la section 6 pour les deux facons de se tromper
+sur ce point.
+
+\section*{6. Modele}
+
+\paragraph{La loi de la demande.} Le vol $i$ deverse ses $q_i$ passagers dans le pic s'il
+atterrit a l'heure, rien sinon :
+\[
+D = \sum_{i=1}^{11} \delta_i\, q_i, \qquad
+\delta_i \sim \mathrm{Bernoulli}(0{,}7) \ \text{independantes.}
+\]
+Ce n'est \textbf{pas} une binomiale : les $q_i$ different, donc $D$ est une somme
+\emph{ponderee} de Bernoulli et non un comptage. Avec onze vols, les $2^{11} = 2048$
+combinaisons s'enumerent, ce qui donne la loi exacte et donc le quantile exact, sans
+simulation ni approximation. C'est le point fort du probleme.
+
+\begin{align}
+\min_{n \in \mathbb{Z}_+} \quad & 540\,n \\
+\text{s.c.} \quad & \mathbb{P}\left(\sum_{i} \delta_i q_i \ \le\ 88\,n\right) \ \ge\ 0{,}95
+\end{align}
+
+\paragraph{Les 26 EUR par passager sont un leurre.} Il y a deux erreurs distinctes a ne pas
+confondre. \emph{Remplacer} la contrainte par un arbitrage entre 540 EUR de navette et
+26 EUR de taxi conduit a $n = 9$ et un service de 84 \% : la regle ferme est devenue
+negociable, c'est E6. \emph{Ajouter} l'esperance de taxi a l'objectif en gardant la
+contrainte est defendable, mais deplace l'optimum vers le haut si les taxis sont chers. La
+reference prend la lecture litterale de la charte : minimiser l'affretement sous la regle des
+95 \%. Le montant des taxis n'est la que pour tenter le modelisateur.
+
+\paragraph{Pourquoi l'integralite compte.} La capacite n'avance que par paliers de 88. Le
+quantile exact a 95 \% tombe entre 792 et 880 passagers, donc entre neuf et dix navettes :
+relacher l'integralite donnerait une reponse fractionnaire sans signification operationnelle.
+
+\section*{7. Proprietes}
+
+\paragraph{Classe.} Contrainte en probabilite individuelle, une variable entiere, pas de
+recours. L'alea est discret et de support fini, ce qui rend la loi calculable exactement.
+
+\paragraph{Convexite.} L'ensemble admissible est $\{n : n \ge \lceil F_D^{-1}(0{,}95)/88 \rceil\}$,
+une demi-droite d'entiers : la contrainte se ramene a une borne inferieure parce que la
+capacite est croissante en $n$ et que la contrainte ne porte que sur une variable.
+
+\paragraph{Taille.} 1 variable, 1 contrainte. La loi exacte demande l'enumeration de
+$2^{11} = 2048$ etats, calcul hors modele.
+
+\paragraph{Resultats.} Demande du pic : moyenne 658 passagers, ecart-type 135, support de 0 a
+940. Quatre facons de repondre, quatre reponses differentes :
+
+\begin{center}
+\begin{tabular}{llrrr}
+\toprule
+Methode & & Navettes & Cout & Service reel \\
+\midrule
+Loi exacte enumeree (correct) & & 10 & 5 400 EUR & 96,3 \% \\
+Approximation normale (E11)   & & 11 & 5 940 EUR & 100,0 \% \\
+Arbitrage par les couts (E6)  & & \phantom{0}9 & 4 860 EUR & 84,0 \% \\
+Moyenne seule (E1)            & & \phantom{0}8 & 4 320 EUR & 60,7 \% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+L'approximation normale, de meme moyenne et meme variance, place son seuil a 880,14 passagers
+--- quatorze centiemes au-dessus de la capacite de dix navettes --- et fait donc affreter une
+navette de trop, soit 540 EUR, 10 \% du budget. La loi de $D$ est asymetrique a gauche, puisque
+la probabilite d'etre a l'heure vaut 0,7 : la normale surestime la queue haute. L'erreur ici
+ne degrade pas le service, elle coute de l'argent, et elle est invisible si le modele ne
+declare pas son approximation.
+
+Les trois controles du plan passent : les 2 048 probabilites somment a 1, neuf navettes
+donnent 84 \% de service donc violent la regle, et avec toutes les probabilites portees a 1 la
+demande devient deterministe a 940 passagers, soit onze navettes exactement.
+
+\paragraph{Calibrage corrige le 16/12/2026.} Avec la charge initiale du vol F6 a 85 passagers,
+la loi exacte et l'approximation normale donnaient toutes deux dix navettes : le
+discriminateur principal de la carte ne discriminait rien. La charge de F6 a ete portee a 95,
+ce que le \texttt{plan.md} prevoyait explicitement comme retouche.
+
+\section*{8. Quantites de verification}
+
+\begin{align*}
+RP  &= \min_{x}\ \mathbb{E}_s\!\left[\,f(x, \xi_s)\,\right] && \text{le modele de la section 6,}\\
+WS  &= \mathbb{E}_s\!\left[\ \min_{x}\ f(x, \xi_s)\ \right] && \text{une optimisation par scenario,}\\
+EEV &= \mathbb{E}_s\!\left[\,f(x_{EV}, \xi_s)\,\right],\quad
+       x_{EV} = \operatorname*{arg\,min}_{x} f(x, \bar{\xi}).
+\end{align*}
+
+A calculer : le nombre de navettes par la loi exacte, celui donne par une approximation normale de memes moments, et le taux de service reel de cette seconde decision.
+
+\section*{9. Controles}
+
+\paragraph{(a)} La somme des probabilites enumerees vaut 1.
+
+\paragraph{(b)} Le taux de service de la decision retenue depasse 0,95, celui du cran inferieur non.
+
+\paragraph{(c)} Cas limite : toutes les probabilites a 1, la demande devient deterministe.
+
+\paragraph{(d)} Si loi exacte et approximation normale donnent la meme decision, deplacer une charge de vol.
+
+\section*{10. Remarque de modelisation}
+
+La demande du pic est une somme de onze variables de Bernoulli ponderees par des charges
+inegales : la loi est discrete, asymetrique, et surtout enumerable, $2^{11} = 2048$
+combinaisons. La reference est donc exacte, sans simulation, ce qui rend l'approximation
+normale verifiablement fausse plutot que simplement suspecte. Troisieme piege :
+le remboursement des taxis ressemble a un cout a arbitrer, alors que l'enonce en fait une
+regle ferme. Ce glissement est E6.
+
+\end{document}

@@ -1,0 +1,173 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+
+\title{P07 --- Stock de linge d'une blanchisserie}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2cm}
+
+\section*{1. Lecture du probleme}
+
+\paragraph{Ligne du temps.} La blanchisserie charge sa tournee la veille au soir, hopital par hopital ; les
+demandes du lendemain matin se revelent a la livraison ; aucun reapprovisionnement n'est
+possible dans la matinee.
+
+\paragraph{Sens.} Il s'agit d'une \textbf{minimisation}. En minimisation :
+$WS \le RP \le EEV$, VSS $= EEV - RP$, EVPI $= RP - WS$.
+
+\section*{2. Ensembles et indices}
+
+\[ i \in I = \{A,B,C,D\} \quad\text{: les quatre hopitaux.} \]
+
+\section*{3. Parametres}
+
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Symbole & Signification & Valeur \\
+\midrule
+$c$ & preparation et livraison d'un paquet & 4,10 EUR \\
+$\alpha$ & niveau de service JOINT exige & 0,90 \\
+$[\underline{d_i},\overline{d_i}]$ & support de la demande & voir data.csv \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Demandes uniformes discretes et independantes. Contrainte JOINTE : une matinee ou un seul hopital manque d'un paquet est un echec.
+
+\section*{4. Variables de premier etage}
+
+\[ x_h \in \mathbb{Z}_+, \qquad h \in \mathcal{H} = \{A, B, C, D\} \]
+
+le nombre de packs charges pour l'hopital $h$ au depart de la tournee. Quatre nombres
+entiers, decides la veille au soir, donc sans indice de scenario.
+
+\section*{5. Variables de second etage}
+
+\textbf{Aucune.} Une fois le camion charge, la tournee se deroule : il n'y a ni navette de
+rattrapage, ni transfert de packs d'un hopital a l'autre en cours de route. Modele statique
+a contrainte en probabilite, comme P06, mais avec une contrainte \emph{jointe}.
+
+\section*{6. Modele}
+
+\begin{align}
+\min_{x \in \mathbb{Z}_+^4} \quad & 4{,}10 \sum_{h \in \mathcal{H}} x_h \\
+\text{s.c.} \quad & \mathbb{P}\left(\xi_h \le x_h \ \ \forall h \in \mathcal{H}\right) \ \ge\ 0{,}90
+\end{align}
+
+\paragraph{Une seule contrainte, quatre evenements.} L'agence juge sur la proportion de
+matinees ou \emph{les quatre} hopitaux sont servis integralement : une matinee ou trois le sont
+et le quatrieme manque d'un pack est un echec. La contrainte porte donc sur l'intersection
+des quatre evenements, pas sur chacun d'eux. C'est une contrainte \textbf{jointe}.
+
+\paragraph{Factorisation par independance.} Les quatre demandes sont independantes --- leurs
+pics viennent de leurs propres admissions, pas d'une cause commune --- donc
+\[
+\mathbb{P}\left(\bigcap_h \{\xi_h \le x_h\}\right) = \prod_{h} \mathbb{P}(\xi_h \le x_h)
+= \prod_{h} F_h(x_h),
+\]
+et pour une uniforme entiere sur $[\ell_h, u_h]$,
+$F_h(x) = (x - \ell_h + 1)/(u_h - \ell_h + 1)$. Le modele devient
+\[
+\min_{x} \ 4{,}10 \sum_h x_h \quad \text{s.c.} \quad \sum_h \log F_h(x_h) \ \ge\ \log 0{,}90 ,
+\]
+separable et resoluble exactement sur les entiers.
+
+\paragraph{Trois ecritures, et ce qui les separe.}
+\begin{itemize}
+\item \textbf{Exacte.} On optimise le produit. Resultat : $x^\star = (110,\ 85,\ 154,\ 70)$,
+  419 packs, 1 717,90 EUR, probabilite jointe 0,9091.
+\item \textbf{Racine quatrieme.} On impose le meme niveau $0{,}90^{1/4} = 0{,}9740$ a chaque
+  marginale : $(109,\ 84,\ 159,\ 69)$, 421 packs, 1 726,10 EUR, jointe 0,9215.
+\item \textbf{Bonferroni.} On impose $1 - 0{,}10/4 = 0{,}9750$ a chaque marginale, ce qui
+  garantit la jointe par l'inegalite de Boole sans supposer l'independance. Ici la borne
+  donne le meme plan que la racine quatrieme, donc la meme valeur, et elle est bien
+  superieure ou egale a l'exacte --- le controle (2) passe.
+\end{itemize}
+
+\paragraph{Pourquoi l'optimum exact n'egalise pas les niveaux de service.} C'est le resultat
+le moins intuitif de la carte. L'optimum sature A, B et D a leur demande maximale et
+\emph{abaisse} C a 154, en deca de son maximum de 160. La raison est la dispersion : un pack
+de plus chez B fait gagner $1/46$ de probabilite marginale, un pack de plus chez C seulement
+$1/66$. A cout egal par pack, la probabilite s'achete moins cher chez les hopitaux a faible
+dispersion. Toute formulation qui impose un niveau commun passe a cote de cet arbitrage et
+paie 8,20 EUR de trop.
+
+\paragraph{Pas de penalite dans l'objectif.} Le taux de reussite est une clause
+contractuelle, pas un cout. Les packs inutilises reviennent sales et sont relaves, ce qui
+explique qu'on n'envoie pas le maximum partout, mais l'enonce ne chiffre pas ce relavage :
+il est deja dans les 4,10 EUR de preparation.
+
+\section*{7. Proprietes}
+
+\paragraph{Classe.} Programme a contrainte en probabilite \textbf{jointe}, quatre variables
+entieres, pas de recours. La distinction avec P06 est la seule chose qui compte ici : la
+contrainte porte sur une intersection.
+
+\paragraph{Convexite.} La contrainte factorisee $\sum_h \log F_h(x_h) \ge \log 0{,}90$ est
+separable, et chaque $\log F_h$ est concave croissante sur son support ; l'ensemble admissible
+du relaxe continu est donc convexe. Ce n'est pas vrai d'une contrainte jointe en general :
+c'est l'independance, plus la forme affine des $F_h$, qui le donne ici.
+
+\paragraph{Taille.} 4 variables entieres et 1 contrainte. En formulation scenario-binaires
+sur $N$ tirages : $4 + N$ variables dont $N$ binaires, et $4N + 1$ contraintes --- une
+binaire par \emph{matinee}, et non par hopital, puisque c'est la matinee entiere qui reussit
+ou echoue.
+
+\paragraph{Resultats.}
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Formulation & $A$ & $B$ & $C$ & $D$ & Total & Cout & Simule \\
+\midrule
+Exacte                 & 110 & 85 & 154 & 70 & 419 & 1 717,90 EUR & 90,9 \% \\
+Racine quatrieme       & 109 & 84 & 159 & 69 & 421 & 1 726,10 EUR & 92,2 \% \\
+Bonferroni             & 109 & 84 & 159 & 69 & 421 & 1 726,10 EUR & 92,2 \% \\
+90 \% par hopital (E6) & 105 & 81 & 154 & 66 & 406 & 1 664,60 EUR & 67,6 \% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Simulation sur 400 000 matinees, verifiee par \texttt{reference.py} le 16/12/2026. Les trois
+controles du plan passent.
+
+\paragraph{La consequence chiffree de l'erreur.} Traiter la jointe comme quatre individuelles
+a 90 \% economise 53,30 EUR par matinee et fait tomber le taux de reussite a 67,6 \% contre
+90 \% exiges : $0{,}90^4 = 0{,}6561$ en theorie, 0,6756 ici parce que les quantiles entiers
+arrondissent vers le haut. Le contrat est rompu pour 3 \% du budget de la tournee.
+
+\section*{8. Quantites de verification}
+
+\begin{align*}
+RP  &= \min_{x}\ \mathbb{E}_s\!\left[\,f(x, \xi_s)\,\right] && \text{le modele de la section 6,}\\
+WS  &= \mathbb{E}_s\!\left[\ \min_{x}\ f(x, \xi_s)\ \right] && \text{une optimisation par scenario,}\\
+EEV &= \mathbb{E}_s\!\left[\,f(x_{EV}, \xi_s)\,\right],\quad
+       x_{EV} = \operatorname*{arg\,min}_{x} f(x, \bar{\xi}).
+\end{align*}
+
+A calculer, pour les trois formulations : exacte par independance, Bonferroni, et scenarios avec binaires. L'ecart entre exacte et Bonferroni est un resultat a rapporter.
+
+\section*{9. Controles}
+
+\paragraph{(a)} Simulation hors echantillon : taux de reussite conjoint au moins 0,90.
+
+\paragraph{(b)} Bonferroni au moins aussi cher que l'exacte.
+
+\paragraph{(c)} Cas limite : un seul hopital, jointe et individuelle coincident.
+
+\paragraph{(d)} Verifier que quatre individuelles a 0,90 donnent bien 0,656 de reussite conjointe.
+
+\section*{10. Remarque de modelisation}
+
+L'enonce definit la contrainte jointe en langage de contrat : une matinee ou trois
+hopitaux sont servis et le quatrieme manque d'un seul paquet compte comme un echec. Quatre
+contraintes individuelles a 90 pour cent, independantes, donnent $0{,}9^4 = 0{,}656$ de
+reussite conjointe, tres loin des 90 pour cent exiges ; il faut 0,974 par hopital pour
+atteindre la jointe, et Bonferroni donnerait 0,975, conservateur mais acceptable. L'ecart
+de cout entre la formulation exacte et Bonferroni est un resultat a rapporter.
+
+\end{document}

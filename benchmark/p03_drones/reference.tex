@@ -1,0 +1,153 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+
+\title{P03 --- Bras de rotor de rechange}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2cm}
+
+\section*{1. Lecture du probleme}
+
+\paragraph{Ligne du temps.} La responsable commande ses rechanges en mars, avant l'ouverture de la saison ; les
+casses surviennent ensuite, au fil de l'ete ; chaque casse est reparee sur stock, ou par
+une commande en express si le stock est vide, et ce qui reste part a la reprise en
+septembre.
+
+\paragraph{Sens.} Il s'agit d'une \textbf{minimisation}. En minimisation :
+$WS \le RP \le EEV$, VSS $= EEV - RP$, EVPI $= RP - WS$.
+
+\section*{2. Ensembles et indices}
+
+\[ s \in S = \{1,2,3\} \quad\text{: les trois scenarios de l'enonce.} \]
+
+\section*{3. Parametres}
+
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Symbole & Signification & Valeur \\
+\midrule
+$c$ & achat d'un bras avant saison & 95 EUR \\
+$u$ & commande en express pendant la saison & 310 EUR \\
+$r$ & reprise par le fabricant en fin de saison & 20 EUR \\
+$d_s$ & bras casses dans le scenario $s$ & 2 / 4 / 6 \\
+$p_s$ & probabilite du scenario $s$ & 0,25 / 0,50 / 0,25 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Esperance du nombre de casses : 4.
+
+\section*{4. Variables de premier etage}
+
+\[
+x \in \mathbb{Z}_+ \quad\text{: nombre de bras de rotor commandes au fabricant en mars.}
+\]
+
+Une seule copie, non indexee par le scenario : la commande part avant la premiere casse.
+Ecrire $x_s$ reviendrait a faire dependre une decision de mars d'une saison qui n'a pas
+encore eu lieu --- violation de la non-anticipativite, code E3 de la taxonomie.
+
+\section*{5. Variables de second etage}
+
+\begin{align*}
+y_s &\ge 0 && \text{bras commandes en express dans le scenario } s,\\
+z_s &\ge 0 && \text{bras repris par le fabricant en fin de saison dans le scenario } s.
+\end{align*}
+
+Une copie par scenario : les deux decisions sont prises une fois les casses connues, et
+rien n'oblige a reagir de la meme facon selon qu'il en casse deux ou six.
+
+\paragraph{Remarque sur l'integralite.} Elle n'a pas a etre imposee sur $y_s$ et $z_s$ :
+la contrainte de bilan les determine comme des differences entre entiers, donc elles sont
+entieres d'office. Le programme ne porte qu'une seule variable entiere, $x$.
+
+\paragraph{Ce qui n'est pas une variable.} Monter un bras du stock sur un rotor casse
+n'est pas une decision : il n'y a aucun arbitrage, et le cout a deja ete paye en mars.
+Une variable represente un choix ou un flux qui pese sur l'objectif, pas un automatisme.
+
+\section*{6. Modele}
+
+\begin{align}
+\min_{x \in \mathbb{Z}_+}\quad & 95\,x + \sum_{s \in S} p_s\left(310\,y_s - 20\,z_s\right)\\
+\text{s.c.}\quad & x + y_s - z_s = d_s && \forall s \in S\\
+& y_s \ge 0,\quad z_s \ge 0 && \forall s \in S
+\end{align}
+
+\paragraph{Pourquoi une egalite.} C'est une conservation : les bras disponibles, stock de
+mars plus express, se repartissent exactement entre ceux qui servent, $d_s$, et ceux qui
+restent, $z_s$. Rien ne dispara\^it. Avec des inegalites, rien n'interdirait formellement
+de commander en express pour rendre aussit\^ot ; ici le co\^ut l'emp\^eche, mais la
+formulation ne doit pas autoriser l'absurde.
+
+\paragraph{Pourquoi $95x$ sort de l'esperance.} Ce montant est engage en mars, identique
+dans tous les futurs. Seuls l'express et la reprise dependent du scenario.
+
+\paragraph{Signes.} L'express est compte positivement, il co\^ute ; la reprise
+negativement, elle rapporte. On minimise un co\^ut diminue d'une recette, pas une
+difference inversee.
+
+\section*{7. Proprietes}
+
+\paragraph{Recours fixe.} Oui. La matrice de recours vaut
+$W = \begin{pmatrix} 1 & -1 \end{pmatrix}$ dans les trois scenarios : seuls les seconds
+membres $h_s = d_s$ sont aleatoires, les coefficients devant $y_s$ et $z_s$ ne bougent
+pas.
+
+\paragraph{Recours complet.} Oui, et donc \emph{a fortiori} relativement
+complet. Pour tout $x \ge 0$ et tout $d_s$, le couple
+\[
+y_s = (d_s - x)^{+}, \qquad z_s = (x - d_s)^{+}
+\]
+est positif et satisfait l'egalite de bilan. Rien dans l'enonce ne plafonne l'express ni
+la reprise, donc le second etage est toujours faisable : $Q(x,\xi) < \infty$ partout.
+Deux verifications : $x = 10$, $d_s = 2$ donne $(0, 8)$ ; $x = 1$, $d_s = 6$ donne
+$(5, 0)$.
+
+\paragraph{Taille.} $1 + 2|S|$ variables et $|S|$ contraintes de bilan,
+soit \textbf{7 variables et 3 contraintes} ici. Une seule variable entiere, $x$ : le
+programme reste un MILP trivial, resoluble par simple enumeration de $x$.
+
+\section*{8. Quantites de verification}
+
+\begin{align*}
+RP  &= \min_{x}\ \mathbb{E}_s\!\left[\,f(x, \xi_s)\,\right] && \text{le modele de la section 6,}\\
+WS  &= \mathbb{E}_s\!\left[\ \min_{x}\ f(x, \xi_s)\ \right] && \text{une optimisation par scenario,}\\
+EEV &= \mathbb{E}_s\!\left[\,f(x_{EV}, \xi_s)\,\right],\quad
+       x_{EV} = \operatorname*{arg\,min}_{x} f(x, \bar{\xi}).
+\end{align*}
+
+\begin{center}\begin{tabular}{lrr}\toprule
+Grandeur & Decision & Valeur \\ \midrule
+$RP$ & $x^\star = 4$ & 525 EUR \\
+$EEV$ & $x_{EV} = 4$ & 525 EUR \\
+$WS$ & $2/4/6$ & 380 EUR \\ \midrule
+VSS & & 0 EUR \\ EVPI & & 145 EUR \\ \bottomrule
+\end{tabular}\end{center}
+
+Valeurs calculees et verifiees. Le VSS nul est le point du probleme : dis-le en section 10.
+
+\section*{9. Controles}
+
+\paragraph{(a)} $VSS = 0$ exactement, pas approximativement.
+
+\paragraph{(b)} Recalcul a la main des trois scenarios en $x = 4$.
+
+\paragraph{(c)} Cas limite : reprise portee de 20 a 95 EUR, la commande doit augmenter.
+
+\paragraph{(d)} Ordre $WS \le RP \le EEV$, ici avec egalite a droite.
+
+\section*{10. Remarque de modelisation}
+
+C'est le controle negatif de la banque. La commande optimale vaut 4, et la commande
+construite sur la casse moyenne vaut 4 aussi : $VSS = 0$ exactement. Un modele faux donne
+donc ici la bonne decision, et un LLM qui repond 4 ne prouve rien. Ce qui discrimine,
+c'est la question de la valeur de l'information : celui qui annonce un VSS strictement
+positif se trahit sur un terrain ou il ne peut pas se rattraper par une decision
+plausible. Pose cette question dans le prompt structure, jamais dans l'enonce.
+
+\end{document}

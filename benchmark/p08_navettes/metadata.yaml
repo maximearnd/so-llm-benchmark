@@ -1,0 +1,33 @@
+id: P08
+title: "Shuttles for a regional airport"
+model_class: "chance-constraint"
+subtype: "individuelle, loi discrete issue d'une somme de Bernoulli ponderees"
+origin: "original"
+source: ""
+author: ""
+date: ""
+language: "en"
+status: "draft"
+
+difficulty: "high"
+pitfalls: >
+  La demande est une somme de onze Bernoulli ponderees par des charges inegales :
+  la loi est discrete, asymetrique, a onze facteurs seulement. L'approximation normale
+  passe a cote du quantile a 95 %. Et la decision est entiere par pas de 88 passagers.
+target_error_codes: [E6, E4, E11]
+memorisation_risk: "low"
+notes: >
+  La loi exacte s'enumere : 2^11 = 2048 combinaisons, calcul direct sans simulation.
+  C'est ce qui rend la reference incontestable et l'approximation normale verifiablement
+  fausse. A chiffrer en ecrivant reference.py.
+
+correction_16_12_2026: >
+  Charge du vol F6 portee de 85 a 95 passagers. Avec 85, la loi exacte et l'approximation
+  normale donnaient toutes deux dix navettes et le discriminateur principal tombait. Avec 95 :
+  loi exacte 10, normale 11, arbitrage par les couts 9, moyenne seule 8. Retouche prevue par
+  le plan.md.
+
+description_18_12_2026: >
+  Les charges des onze vols sont passees dans la prose (40, 55, 65, 70, 80, 95, 95, 100,
+  105, 115, 120) : elles n'existaient que dans data.csv, la description ne donnant qu'une
+  fourchette de 40 a 120.

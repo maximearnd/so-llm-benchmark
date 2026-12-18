@@ -1,0 +1,35 @@
+{
+  "problem": "P02",
+  "llm": "DeepSeek-flash",
+  "strategy": "B",
+  "run": 1,
+  "executes": null,
+  "reported_objective": 67991.0,
+  "decision": {
+    "teams_committed": 50
+  },
+  "structure": {
+    "equipes_entieres": false,
+    "interimaires_second_etage": false,
+    "couverture_par_personne": false,
+    "equipes_inutiles": false
+  },
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "stochastic integer program with recourse (newsvendor-style)",
+  "_hypotheses": [
+    "Agency workers cost 38 EUR/hour for the minimum 6 hours, i.e. 228 EUR per worker",
+    "Attendance scenarios are exact and all attendance figures are multiples of 600, so no ceiling/rounding is needed",
+    "The 90 EUR donation applies per unnecessary whole team",
+    "Agency workers can be hired individually and are used only to cover any shortfall"
+  ],
+  "_parse": "ok",
+  "_duree_s": 67.0,
+  "_tokens": {
+    "prompt": 662,
+    "completion": 9253
+  },
+  "_brut": "brut/DeepSeek-flash_P02_B_1.json",
+  "_code": "code/DeepSeek-flash_P02_B_1.py"
+}

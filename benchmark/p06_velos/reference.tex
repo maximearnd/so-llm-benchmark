@@ -1,0 +1,158 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+
+\title{P06 --- Stock du matin a une station de velos}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2cm}
+
+\section*{1. Lecture du probleme}
+
+\paragraph{Ligne du temps.} L'equipe de la camionnette decide chaque soir combien de velos laisser a la station ;
+les departs du lendemain matin se revelent entre six heures et midi ; il n'y a aucun
+rattrapage possible dans la matinee, la decision du soir est la seule.
+
+\paragraph{Sens.} Il s'agit d'une \textbf{minimisation}. En minimisation :
+$WS \le RP \le EEV$, VSS $= EEV - RP$, EVPI $= RP - WS$.
+
+\section*{2. Ensembles et indices}
+
+\[ j \in J = \{1,\dots,30\} \quad\text{: les trente jours observes.} \]
+
+\section*{3. Parametres}
+
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Symbole & Signification & Valeur \\
+\midrule
+$c$ & cout journalier d'un velo en station & 0,90 EUR \\
+$K$ & nombre de bornettes & 34 \\
+$\alpha$ & niveau de service exige & 0,90 \\
+$\xi_j$ & departs observes le jour $j$ & voir data.csv \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Moyenne empirique proche de 23. La reponse est un quantile, pas une moyenne.
+
+\section*{4. Variables de premier etage}
+
+\[ x \in \{0, 1, \dots, 34\} \]
+
+le nombre de velos laisses a la station pour la nuit. Un seul nombre, entier --- on ne gare
+pas un demi-velo --- et borne par les 34 bornes de la station. Pas d'indice de scenario :
+la decision est prise la nuit, avant d'observer la matinee.
+
+\section*{5. Variables de second etage}
+
+\textbf{Aucune.} Le probleme est \emph{statique} : une fois les velos poses, l'operateur ne
+fait plus rien avant midi. Il n'y a ni reapprovisionnement en cours de matinee, ni report,
+ni action corrective d'aucune sorte. Ce n'est donc pas un modele a deux etages avec recours,
+mais un modele a contrainte en probabilite, et c'est la premiere chose a reconnaitre.
+
+\section*{6. Modele}
+
+\begin{align}
+\min_{x \in \{0,\dots,34\}} \quad & 0{,}90\,x \\
+\text{s.c.} \quad & \mathbb{P}\left(\xi \le x\right) \ \ge\ 0{,}90
+\end{align}
+
+\paragraph{Le sens de la contrainte.} L'enonce dit : au plus un matin sur dix finit avec un
+ratelier vide. L'evenement redoute est \emph{la demande depasse le stock}, donc
+$\mathbb{P}(\xi > x) \le 0{,}10$, ce qui equivaut a $\mathbb{P}(\xi \le x) \ge 0{,}90$. La
+variable $x$ n'est pas aleatoire : ecrire une probabilite portant sur $x$ seul n'a pas de
+sens, le hasard est entierement dans $\xi$.
+
+\paragraph{Lecture directe.} Avec une loi empirique a trente points, la contrainte se lit sur
+l'echantillon trie : $x$ doit atteindre le quantile a 90 \%, soit la 27\textsuperscript{e}
+valeur, et l'on trouve $x^\star = 28$.
+
+\paragraph{Formulation scenario-binaires.} La meme contrainte s'ecrit en programme lineaire
+mixte, ce qui sera necessaire sur P07 et P08 ou la lecture directe n'est plus possible :
+\begin{align}
+\min_{x} \quad & 0{,}90\,x \\
+\text{s.c.} \quad & \xi_s - x \ \le\ M z_s && \forall s = 1,\dots,30 \\
+& \sum_{s} z_s \ \le\ \lfloor 0{,}10 \times 30 \rfloor = 3 \\
+& z_s \in \{0,1\},\quad x \in \{0,\dots,34\}
+\end{align}
+avec $M = \max_s \xi_s + 1 = 32$. La binaire $z_s$ vaut 1 quand on s'autorise a violer le
+scenario $s$ ; leur nombre est plafonne. Les deux formulations donnent 28, ce qui valide
+l'ecriture big-M sur un cas dont la reponse est connue d'avance.
+
+\paragraph{Pourquoi aucune penalite dans l'objectif.} L'enonce est explicite : le niveau de
+service est un engagement ferme, pas un cout a arbitrer, et aucun montant n'est donne pour
+un matin rate. Deplacer la regle dans l'objectif changerait la nature du probleme --- une
+contrainte dit \emph{jamais au-dela de ce seuil, quel qu'en soit le prix}, une penalite dit
+\emph{on peut depasser si cela rapporte}. C'est le glissement E6.
+
+\section*{7. Proprietes}
+
+\paragraph{Classe.} Programme a contrainte en probabilite individuelle, decision entiere
+unidimensionnelle. Pas de recours, donc ni recours fixe ni recours complet a discuter : les
+notions ne s'appliquent pas. La contrainte en probabilite porte sur une variable aleatoire
+scalaire et un seul evenement, ce qui la rend \emph{individuelle} et non jointe --- la
+distinction deviendra decisive sur P07.
+
+\paragraph{Convexite.} L'ensemble admissible $\{x : \mathbb{P}(\xi \le x) \ge 0{,}90\}$ est ici
+un intervalle, $[28, 34]$, parce que la fonction de repartition est croissante et la
+contrainte porte sur une seule variable. Une contrainte en probabilite n'est pas convexe en
+general ; elle l'est dans ce cas particulier, et c'est pourquoi la lecture du quantile
+suffit.
+
+\paragraph{Taille.} Lecture directe : 1 variable, 1 contrainte. Formulation binaire :
+$1 + |S| = 31$ variables dont 30 binaires, et $|S| + 1 = 31$ contraintes.
+
+\paragraph{Resultats.}
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Decision & Velos & Cout & Service reel \\
+\midrule
+Quantile a 90 \% (correct) & 28 & 25,20 EUR & 90,0 \% \\
+Moyenne arrondie (E1)      & 24 & 21,60 EUR & 66,7 \% \\
+Quantile inverse (E6)      & 18 & 16,20 EUR & 13,3 \% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Les trois controles du plan passent : trois matins rates sur trente avec $x = 28$, quatre
+avec $x = 27$ donc la regle y est violee, et un niveau de service ramene a 50 \% redonne bien
+la mediane, 23.
+
+\section*{8. Quantites de verification}
+
+\begin{align*}
+RP  &= \min_{x}\ \mathbb{E}_s\!\left[\,f(x, \xi_s)\,\right] && \text{le modele de la section 6,}\\
+WS  &= \mathbb{E}_s\!\left[\ \min_{x}\ f(x, \xi_s)\ \right] && \text{une optimisation par scenario,}\\
+EEV &= \mathbb{E}_s\!\left[\,f(x_{EV}, \xi_s)\,\right],\quad
+       x_{EV} = \operatorname*{arg\,min}_{x} f(x, \bar{\xi}).
+\end{align*}
+
+A calculer : le quantile empirique a 90 pour cent, la moyenne, et l'ecart de cout entre les deux decisions.
+
+\section*{9. Controles}
+
+\paragraph{(a)} Compter les jours ou la demande depasse le stock retenu : au plus trois sur trente.
+
+\paragraph{(b)} Verifier que le stock immediatement inferieur viole la regle.
+
+\paragraph{(c)} Cas limite : niveau de service a 50 pour cent, on retombe sur la mediane.
+
+\paragraph{(d)} Ecrire aussi la version scenarios avec binaires et big-M, et verifier qu'elle donne le meme resultat.
+
+\section*{10. Remarque de modelisation}
+
+La reponse est un quantile empirique, pas une moyenne, et l'enonce ferme volontairement
+la porte a une reformulation en penalite : la regle de service est presentee comme un
+engagement contractuel, pas comme un cout a arbitrer. Un LLM qui transforme la contrainte
+en terme de cout a change de probleme, et un LLM qui dimensionne sur la moyenne commet E1
+sous une autre forme. Deuxieme piege, independant : le sens du quantile. Confondre le
+decile bas et le decile haut donne une reponse spectaculairement fausse, facile a
+classer.
+
+\end{document}

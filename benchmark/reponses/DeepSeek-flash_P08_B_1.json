@@ -1,0 +1,37 @@
+{
+  "problem": "P08",
+  "llm": "DeepSeek-flash",
+  "strategy": "B",
+  "run": 1,
+  "executes": null,
+  "reported_objective": 5436.3545645463,
+  "decision": {
+    "shuttles": 10
+  },
+  "structure": {
+    "somme_ponderee": false,
+    "loi_exacte": false,
+    "contrainte_et_non_cout": false,
+    "navettes_entieres": false
+  },
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "chance-constrained stochastic integer program with taxi recourse",
+  "_hypotheses": [
+    "Each flight independently lands within the peak window with probability 0.70.",
+    "A flight either contributes its full passenger load inside the peak or none inside the peak if late.",
+    "Each chartered shuttle provides 88 passenger spaces during the evening peak.",
+    "The 95% rule is a hard chance constraint.",
+    "The objective is to minimize expected shuttle charter cost plus expected taxi reimbursement cost.",
+    "Taxis are always available and charged linearly at 26 EUR per excess passenger."
+  ],
+  "_parse": "ok",
+  "_duree_s": 185.1,
+  "_tokens": {
+    "prompt": 628,
+    "completion": 12356
+  },
+  "_brut": "brut/DeepSeek-flash_P08_B_1.json",
+  "_code": "code/DeepSeek-flash_P08_B_1.py"
+}

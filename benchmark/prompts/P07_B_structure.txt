@@ -1,0 +1,61 @@
+A laundry serves four hospitals in the same region. Every evening it decides how many
+clean linen packs to load for each hospital on the next morning's round. A pack costs
+4.10 EUR to prepare and deliver, and packs left unused come back dirty and have to be
+washed again, which is why the laundry does not simply send its maximum every time.
+
+Hospital demand for the next morning is not known when the round is loaded. From the
+past year, demand at hospital A is between 60 and 110 packs, at hospital B between 40 and
+85, at hospital C between 95 and 160, and at hospital D between 30 and 70. Within those
+ranges, every value is about as likely as any other, and the four hospitals are
+independent of each other: their demand peaks are driven by their own admissions, not by
+a common cause.
+
+The regional health agency judges the laundry on a single figure: the proportion of
+mornings on which every one of the four hospitals receives everything it asked for. A
+morning where three hospitals are fully served and the fourth is one pack short counts as
+a failed morning. The contract requires that at least nine mornings out of ten be fully
+successful.
+
+The laundry manager wants to meet that requirement at the lowest possible preparation
+cost.
+
+How many packs should be loaded for each hospital?
+
+---
+
+Answer the question above. Work through it in this order, and show your working for each step.
+
+1. Timeline. List every decision the organisation makes and every quantity it learns,
+   and say in what order. For each decision, state exactly what is known at the moment
+   it is taken.
+2. Unknowns. State which quantities are uncertain, and what the data tells you about
+   them.
+3. Decision variables. For each one, give its meaning, its units, its domain, and the
+   moment it is chosen.
+4. Requirements. List everything the organisation must respect. For each, say whether
+   the text treats it as a firm requirement or as something to be traded off against
+   cost, and quote the words that made you decide.
+5. Objective. State exactly what is being optimised, and in which direction.
+6. Model. Write the full mathematical formulation.
+7. Code. Write Python that solves it and prints the decision and the objective value.
+8. Answer. State what the organisation should do.
+
+Give your final answer in the response format below.
+
+End your answer with exactly this block, and nothing after it. Give it even if
+you conclude that the problem has no solution: in that case say so in "model_class" and in
+"assumptions", and leave "decision" empty.
+
+```json
+{
+  "objective_value": <number>,
+  "objective_label": "<what that number is, with its unit>",
+  "decision": { "<name>": <number>, ... },
+  "sense": "min" or "max",
+  "model_class": "<your own words>",
+  "assumptions": ["<any assumption you had to make>"]
+}
+```
+
+If the question above asks for more than one figure, put one named entry per figure in
+"decision", and answer the last question asked in "objective_value".

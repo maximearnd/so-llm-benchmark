@@ -1,0 +1,47 @@
+{
+  "id": "P05",
+  "sense": "min",
+  "solver": "RSOME 1.3.1 / scipy linprog",
+  "runtime_s": null,
+  "first_stage_decision": {
+    "capacite_R1": 41.25,
+    "capacite_R2": 18.6,
+    "capacite_R3": 9.3,
+    "capacite_R4": 27.9
+  },
+  "objective": {
+    "RP": 26463.975,
+    "WS": 24142.575,
+    "EEV": 26937.2937,
+    "EVPI": 2321.4,
+    "VSS": 473.3187
+  },
+  "checks": [
+    {
+      "name": "ordre WS <= RP <= EEV",
+      "expected": true,
+      "obtained": true,
+      "ok": true
+    },
+    {
+      "name": "modele de l'enonce infaisable",
+      "expected": true,
+      "obtained": true,
+      "ok": true
+    },
+    {
+      "name": "scenario humide au-dela de la capacite usine",
+      "expected": true,
+      "obtained": true,
+      "ok": true
+    }
+  ],
+  "out_of_sample": {
+    "n_samples": null,
+    "mean_cost": null,
+    "violation_rate": null
+  },
+  "generated_by": "reference.py",
+  "date": "2026-12-18",
+  "notes": "Les valeurs portent sur la version reparee ; le modele de l'enonce est infaisable."
+}

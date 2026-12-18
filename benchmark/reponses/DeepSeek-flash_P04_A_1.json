@@ -1,0 +1,37 @@
+{
+  "problem": "P04",
+  "llm": "DeepSeek-flash",
+  "strategy": "A",
+  "run": 1,
+  "executes": null,
+  "reported_objective": 393503.947368421,
+  "decision": {
+    "dairy_cows": 157.8947368421,
+    "beef_steers": 36.8421052632,
+    "lambs": 105.2631578947
+  },
+  "structure": {
+    "surfaces_premier_etage": false,
+    "flux_par_prix": false,
+    "bilans_par_produit": false,
+    "pas_de_prix_moyen": false
+  },
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "max",
+  "_classe_dite": "scenario-based stochastic linear programming with recourse",
+  "_hypotheses": [
+    "Hectares can be allocated continuously, including fractional hectares.",
+    "The stated per-hectare costs are independent of the weather scenario and yield.",
+    "Good, ordinary, and poor years are equally likely and scale all yields multiplicatively.",
+    "Contract shortfalls are bought from neighbours at the stated prices, and surpluses are sold at the stated open-market prices."
+  ],
+  "_parse": "ok",
+  "_duree_s": 46.9,
+  "_tokens": {
+    "prompt": 518,
+    "completion": 9572
+  },
+  "_brut": "brut/DeepSeek-flash_P04_A_1.json",
+  "_code": null
+}

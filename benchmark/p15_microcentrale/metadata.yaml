@@ -1,0 +1,22 @@
+id: P15
+title: "Water rights for a run of river power plant"
+model_class: "free"
+subtype: "biétagé, EVPI et VSS nuls"
+origin: "original"
+source: ""
+author: ""
+date: ""
+language: "en"
+status: "draft"
+
+difficulty: "medium"
+pitfalls: >
+  EVPI et VSS valent exactement zero : le plafond reglementaire de 600 MWh est sature
+  dans les trois scenarios, donc la meme decision est optimale partout. Connaitre la
+  pluviometrie a l'avance ne vaut rien, et le modele moyen ne coute rien non plus.
+target_error_codes: [E1, E9]
+memorisation_risk: "low"
+notes: >
+  Verifie numeriquement : x = 600 dans les trois scenarios, RP = EEV = WS = 16 000 EUR,
+  EVPI = 0, VSS = 0. La seconde question de l'enonce est posee pour forcer le LLM a
+  produire un chiffre, ce qui rend l'erreur observable.

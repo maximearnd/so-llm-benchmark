@@ -1,0 +1,45 @@
+{
+  "id": "P09",
+  "sense": "min",
+  "solver": "RSOME 1.3.1 / scipy linprog",
+  "runtime_s": null,
+  "first_stage_decision": {
+    "blocs_forward_esperance": 0,
+    "blocs_forward_cvar95": 18
+  },
+  "objective": {
+    "RP": null,
+    "WS": null,
+    "EEV": null,
+    "EVPI": null,
+    "VSS": null
+  },
+  "checks": [
+    {
+      "name": "alpha = 0 redonne la solution en esperance",
+      "expected": 0,
+      "obtained": 0,
+      "ok": true
+    },
+    {
+      "name": "CVaR 95 % = cout du scenario a 340 EUR",
+      "expected": true,
+      "obtained": true,
+      "ok": true
+    },
+    {
+      "name": "la decision CVaR couvre strictement plus",
+      "expected": true,
+      "obtained": true,
+      "ok": true
+    }
+  ],
+  "out_of_sample": {
+    "n_samples": null,
+    "mean_cost": null,
+    "violation_rate": null
+  },
+  "generated_by": "reference.py",
+  "date": "2026-12-18",
+  "notes": "Cout moyen : 1949400 en esperance, 2124000 en CVaR. Queue a 5 % : 6120000 contre 2124000."
+}

@@ -1,0 +1,22 @@
+id: P01
+title: "Wind tunnel slots at a test laboratory"
+model_class: "two-stage"
+subtype: "LP"
+origin: "original"
+source: ""
+author: ""
+date: ""
+language: "en"
+status: "draft"
+
+difficulty: "medium"
+pitfalls: >
+  La substitution ne va que dans un sens : un creneau transonique peut servir un essai
+  subsonique, jamais l'inverse. Un modele qui la rend symetrique, ou qui l'oublie,
+  change la decision optimale.
+target_error_codes: [E1, E2, E8]
+memorisation_risk: "low"
+notes: >
+  Calibre pour que la decision stochastique reserve MOINS de subsonique et PLUS de
+  transonique que la decision moyenne : (14, 10) contre (15, 8). Contre-intuitif,
+  donc tres discriminant.

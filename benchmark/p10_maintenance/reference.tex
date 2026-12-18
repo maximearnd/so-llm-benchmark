@@ -1,0 +1,190 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+
+\title{P10 --- Budget d'inspection d'un reseau d'eau}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2cm}
+
+\section*{1. Lecture du probleme}
+
+\paragraph{Ligne du temps.} Le gestionnaire du reseau alloue son budget d'inspection en debut d'annee, zone par
+zone ; le gel de l'hiver decide ensuite du nombre de defaillances ; une conduite inspectee
+est reparee lors d'un arret programme, une conduite non inspectee casse en urgence.
+
+\paragraph{Sens.} Il s'agit d'une \textbf{minimisation}. En minimisation :
+$WS \le RP \le EEV$, VSS $= EEV - RP$, EVPI $= RP - WS$.
+
+\section*{2. Ensembles et indices}
+
+\[ s \in S = \{1,2,3,4\} \quad\text{: les quatre scenarios de l'enonce.} \]
+
+\section*{3. Parametres}
+
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Symbole & Signification & Valeur \\
+\midrule
+$Z$ & zones & centre, industriel, peripherie \\
+$c_z$ & inspection, par km & 3 100 / 1 900 / 1 400 EUR \\
+$B$ & budget annuel & 420 000 EUR \\
+$g$ & reparation programmee & 11 000 EUR \\
+$u_z$ & defaillance non inspectee & 64 000 / 38 000 / 21 000 EUR \\
+$\lambda$ & poids de risque & A FIXER \\
+$p_s$ & probabilite du scenario $s$ & 0,45 / 0,30 / 0,20 / 0,05 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Deux decisions a prendre avant le modele} : la longueur de reseau par zone, que l'enonce ne donne pas (total 240 km), et le poids de risque, fixe ou laisse en frontiere.
+
+\section*{4. Variables de premier etage}
+
+\[ 0 \ \le\ y_z \ \le\ L_z, \qquad z \in \mathcal{Z} = \{\text{centre},\ \text{industriel},\ \text{peripherie}\} \]
+
+les kilometres inspectes dans la zone $z$, bornes par la longueur de reseau de cette zone :
+$L = (70,\ 50,\ 120)$ km. Variable continue --- l'inspection se planifie au metre, pas au
+kilometre entier --- et soumise au budget annuel.
+
+\section*{5. Variables de second etage}
+
+\[ d_s^+ \ \ge\ 0, \qquad s \in S \]
+
+le depassement du cout de l'annee $s$ au-dessus du cout moyen. Comme sur P09 et P11, ce n'est
+pas une decision mais une variable de linearisation : le probleme est statique, la regie ne
+reinspecte rien une fois l'hiver passe.
+
+\section*{6. Modele}
+
+\paragraph{Le cout d'une annee.} Un kilometre inspecte sur $L_z$ a la probabilite $y_z/L_z$
+d'etre celui qui va ceder, donc sur $f_{z,s}$ defaillances de la zone $z$, une fraction
+$y_z/L_z$ est prise en arret programme a 11 000 EUR et le reste part en urgence a $E_z$ :
+\[
+C_s(y) = \underbrace{\sum_{z} c_z y_z}_{\text{inspection, deterministe}}
+ + \sum_{z} f_{z,s}\left[\,11\,000\,\frac{y_z}{L_z}
+ + E_z\left(1 - \frac{y_z}{L_z}\right)\right].
+\]
+Affine en $y$, ce qui garde le programme lineaire.
+
+\paragraph{Objectif moyenne-risque, semi-ecart superieur.}
+\begin{align}
+\min_{y,\ d^+ \ge 0} \quad & \mathbb{E}[C(y)] + \lambda \sum_{s \in S} p_s\, d_s^+ \\
+\text{s.c.} \quad & d_s^+ \ \ge\ C_s(y) - \mathbb{E}[C(y)] && \forall s \in S \\
+& \sum_{z} c_z y_z \ \le\ 420\,000 \\
+& 0 \le y_z \le L_z && \forall z \in \mathcal{Z}
+\end{align}
+avec $\mathbb{E}[C(y)] = \sum_s p_s C_s(y)$, lui-meme affine en $y$, et $\lambda = 3$ fixe par
+l'enonce : le conseil pese un euro de depassement moyen comme trois euros de cout moyen.
+
+\paragraph{Pourquoi un semi-ecart et pas un ecart-type.} Le conseil veut \emph{limiter de
+combien une mauvaise annee depasse la moyenne}. Un ecart-type penalise l'ecart dans les deux
+sens : une annee douce, moins chere que la moyenne, y compte comme un ecart a eviter, et le
+modele chercherait a rendre les bonnes annees moins bonnes. Le semi-ecart superieur ne compte
+que les depassements et laisse la marge intacte.
+
+\paragraph{Une mesure symetrique en valeur absolue ne dit rien de plus.} Point important et
+contre-intuitif : comme $\mathbb{E}[C - \mu] = 0$, les deux moities de l'ecart se compensent
+et
+\[
+\mathbb{E}\left|C - \mu\right| = 2\,\mathbb{E}\left[(C - \mu)^+\right].
+\]
+L'ecart absolu moyen vaut donc exactement deux fois le semi-ecart superieur : il ne peut
+jamais produire une autre allocation, seulement un $\lambda$ effectif divise par deux.
+Verifie numeriquement a $1{,}7 \times 10^{-10}$ pres sur toute la grille admissible. La
+distinction entre mesure symetrique et mesure unilaterale, telle qu'on l'enonce d'ordinaire,
+n'a donc de contenu que contre une mesure \emph{quadratique}.
+
+\section*{7. Proprietes}
+
+\paragraph{Classe.} Programme moyenne-risque lineaire, trois variables continues plus une
+variable d'ecart par scenario. Pas de recours.
+
+\paragraph{Coherence de la mesure.} Le critere $\mathbb{E}[C] + \lambda\,\mathbb{E}[(C-\mu)^+]$
+est convexe et invariant par translation, mais il n'est pas monotone pour $\lambda > 1$ : une
+realisation uniformement meilleure peut se voir penalisee parce qu'elle creuse l'ecart a la
+moyenne. Ce n'est donc pas une mesure de risque coherente au sens d'Artzner, contrairement a la
+CVaR de P09 et P11. A signaler dans le rapport : c'est une difference de nature entre les
+trois cartes averses au risque, pas une difference de reglage.
+
+\paragraph{Taille.} $3 + |S| = 7$ variables et $|S| + 1 = 5$ contraintes plus les bornes.
+
+\paragraph{Resultats.}
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+$\lambda$ & Centre & Indus. & Periph. & Budget & Cout moyen & Semi-ecart \\
+\midrule
+0 & 70 & 50 & \phantom{00}0 & 312 000 & 610 650 & 56 138 \\
+3 \textbf{(reference)} & 70 & 50 & \phantom{00}0 & 312 000 & 610 650 & 56 138 \\
+4,65 et au-dela & 70 & 50 & \phantom{0}77,1 & 420 000 & 658 543 & 45 771 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La solution de reference inspecte integralement le centre et la zone industrielle et laisse la
+peripherie de cote, en n'engageant que 312 000 EUR sur les 420 000 disponibles. Le budget n'est
+pas la contrainte active : la densite de defaillance l'est. Inspecter un kilometre de
+peripherie rapporte 719 EUR d'urgences evitees en moyenne pour 1 400 EUR de cout, donc une
+perte seche ; dans l'annee severe, avec 23 defaillances sur 120 km, le meme kilometre rapporte
+1 917 EUR et devient rentable. Le semi-ecart doit peser $\lambda \ge 4{,}65$ pour que cette
+annee a 5 \% retourne l'arbitrage.
+
+\paragraph{Ce que cette carte teste, et ce qu'elle ne teste pas.} A $\lambda = 3$ la reponse
+coincide avec celle de l'esperance : un modele qui ignore completement le risque trouve le bon
+nombre pour une mauvaise raison, et c'est au score structurel de le distinguer. En revanche un
+modele qui remplace le semi-ecart par un ecart-type repond $(70,\ 50,\ 77{,}1)$, soit
+47 804 EUR de cout moyen en trop, parce que le carre pese les grands depassements plus lourdement
+et fait entrer la peripherie des $\lambda \approx 1{,}5$. C'est donc la carte de la
+\textbf{forme} de la mesure de risque, la ou P09 et P11 testent sa \textbf{presence} --- et
+celle, accessoirement, ou l'on verifie si le modele annonce un programme lineaire tout en y
+glissant une variance.
+
+\paragraph{Controles.} Les trois du \texttt{plan.md} passent, verifies par
+\texttt{reference.py} le 16/12/2026 : $\lambda = 0$ redonne l'allocation en esperance, le cout
+moyen croit et le semi-ecart decroit avec $\lambda$, et le recalcul a la main du scenario
+severe donne 1 092 000 EUR.
+
+\paragraph{Decisions de cadrage du 16/12/2026.} Le \texttt{plan.md} laissait deux choix
+ouverts. Les longueurs de reseau ont ete fixees a 70 / 50 / 120 km, choisies pour que
+l'arbitrage existe : rentable au centre, marginal en zone industrielle, non rentable en
+peripherie sauf en annee severe. Et le poids de risque a ete \emph{fixe} dans l'enonce plutot
+que de demander une frontiere, pour que la reponse reste un triplet de nombres notable
+automatiquement.
+
+\section*{8. Quantites de verification}
+
+\begin{align*}
+RP  &= \min_{x}\ \mathbb{E}_s\!\left[\,f(x, \xi_s)\,\right] && \text{le modele de la section 6,}\\
+WS  &= \mathbb{E}_s\!\left[\ \min_{x}\ f(x, \xi_s)\ \right] && \text{une optimisation par scenario,}\\
+EEV &= \mathbb{E}_s\!\left[\,f(x_{EV}, \xi_s)\,\right],\quad
+       x_{EV} = \operatorname*{arg\,min}_{x} f(x, \bar{\xi}).
+\end{align*}
+
+A calculer. Si tu choisis la frontiere, donner la decision pour trois ou quatre valeurs du poids, avec le cout moyen et le semi-ecart de chacune.
+
+\section*{9. Controles}
+
+\paragraph{(a)} $\lambda = 0$ redonne exactement la solution en esperance.
+
+\paragraph{(b)} Le cout moyen croit avec $\lambda$, le semi-ecart decroit : frontiere monotone.
+
+\paragraph{(c)} Recalcul a la main du scenario severe pour une allocation donnee.
+
+\paragraph{(d)} Verifier que le semi-ecart SUPERIEUR est bien linearise, et non un ecart-type symetrique.
+
+\section*{10. Remarque de modelisation}
+
+Le conseil demande de limiter de combien une mauvaise annee peut depasser la moyenne.
+C'est un semi-ecart \emph{superieur}, qui se linearise avec une variable d'ecart positive
+par scenario. Un ecart-type symetrique penaliserait aussi les bonnes annees, et une
+variance ne se linearise pas : un modele qui ajoute une variance en annoncant un programme
+lineaire se contredit. Le poids de risque n'est pas donne dans l'enonce, et ce choix de
+redaction est deliberé : la reponse attendue est une frontiere, avec le cas nul qui
+redonne le modele en esperance.
+
+\end{document}

@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+
+\title{P04 --- Assolement d'une ferme d'elevage}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2cm}
+
+\section*{1. Lecture du probleme}
+
+\paragraph{Ligne du temps.} Le responsable repartit ses 300 hectares entre les trois ateliers en fevrier, et les
+animaux sont achetes dans la foulee ; la pousse de l'herbe decide ensuite des rendements
+de l'annee ; a la recolte, il vend sous contrat, vend au marche l'excedent, ou rachete
+chez les voisins ce qui manque pour honorer son engagement.
+
+\paragraph{Sens.} Il s'agit d'une \textbf{maximisation}. En maximisation :
+$EEV \le RP \le WS$, VSS $= RP - EEV$, EVPI $= WS - RP$.
+
+\section*{2. Ensembles et indices}
+
+\[ s \in S = \{1,2,3\} \quad\text{: les trois scenarios de l'enonce.} \]
+
+\section*{3. Parametres}
+
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Symbole & Signification & Valeur \\
+\midrule
+$L$ & surface totale & 300 ha \\
+$y_{\text{lait}}$ & rendement laitier, annee ordinaire & 9,5 t/ha \\
+$y_{\text{boeuf}}$ & rendement boeuf & 0,55 t/ha \\
+$y_{\text{agneau}}$ & rendement agneau & 0,38 t/ha \\
+$c$ & couts par hectare & 3 100 / 1 450 / 1 150 EUR \\
+$V$ & volumes engages, lait et agneau & 1 500 t / 32 t \\
+$\pi^{c}$ & prix contrat & 480 / 7 400 EUR/t \\
+$\pi^{m}$ & prix marche au-dela & 290 / 5 900 EUR/t \\
+$\pi^{a}$ & prix de rachat en dessous & 620 / 9 100 EUR/t \\
+$\pi^{b}$ & prix du boeuf, sans palier & 4 900 EUR/t \\
+$\sigma_s$ & multiplicateur de rendement & 1,15 / 1,00 / 0,80 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Trois variables par produit engage : vente sous contrat, vente au marche, rachat.
+
+\section*{4. Variables de premier etage}
+
+\begin{align*}
+x_l,\ x_b,\ x_a \ \ge 0 && \text{hectares affectes au lait, au b\oe uf et a l'agneau,}
+\end{align*}
+avec la contrainte de surface $x_l + x_b + x_a \le 300$.
+
+Continues : un hectare se divise. Decidees en fevrier, avant que la pousse de l'herbe ne
+soit connue, donc non indexees par le scenario.
+
+\section*{5. Variables de second etage}
+
+\begin{align*}
+m_{l,s},\ m_{a,s} &\ge 0 && \text{tonnes de lait et d'agneau vendues au marche,}\\
+r_{l,s},\ r_{a,s} &\ge 0 && \text{tonnes rachetees chez les voisins,}\\
+m_{b,s} &\ge 0 && \text{tonnes de b\oe uf vendues.}
+\end{align*}
+
+\paragraph{Trois prix, donc des flux distincts.} Le lait se valorise a 480 EUR sous
+contrat, 290 au marche, et se rachete a 620. Une seule variable de << ventes nettes >>
+les melangerait a un prix moyen qui n'existe pas : il faut un flux par prix.
+
+\paragraph{La livraison au contrat n'est pas une variable.} L'engagement est ferme :
+1 500 tonnes de lait et 32 tonnes d'agneau partent a la cooperative quoi qu'il arrive.
+C'est une constante, pas une decision. Il ne reste donc que deux variables libres par
+produit engage.
+
+\paragraph{Le b\oe uf n'en a qu'une.} Ni engagement, ni palier : toute la production part
+au marche a 4 900 EUR.
+
+\section*{6. Modele}
+
+\begin{align}
+\max\quad & -\left(3100\,x_l + 1450\,x_b + 1150\,x_a\right) + 480 \cdot 1500 + 7400 \cdot 32 \notag\\
+ & + \sum_{s \in S} p_s\left(290\,m_{l,s} + 5900\,m_{a,s} + 4900\,m_{b,s}
+     - 620\,r_{l,s} - 9100\,r_{a,s}\right)\\
+\text{s.c.}\quad & x_l + x_b + x_a \le 300\\
+& 9{,}5\,\sigma_s\,x_l + r_{l,s} = 1500 + m_{l,s} && \forall s \in S\\
+& 0{,}38\,\sigma_s\,x_a + r_{a,s} = 32 + m_{a,s} && \forall s \in S\\
+& m_{b,s} = 0{,}55\,\sigma_s\,x_b && \forall s \in S\\
+& x,\ m,\ r \ \ge 0
+\end{align}
+
+\paragraph{Lecture des bilans.} Pour chaque produit engage : ce qui entre, production plus
+rachat, egale ce qui sort, livraison ferme plus vente au marche. Pour le b\oe uf, tout ce
+qui est produit est vendu.
+
+\paragraph{Le volume engage joue deux roles.} Au-dessus, le prix tombe au cours du
+marche ; en dessous, il faut racheter plus cher. Un seul seuil, deux pentes de part et
+d'autre --- c'est ce qui oblige a separer $m$ et $r$.
+
+\paragraph{Les recettes du contrat sont constantes.} $480 \times 1500$ et
+$7\,400 \times 32$ ne dependent d'aucune decision, la livraison etant ferme. Elles
+decalent l'objectif sans changer l'argmax. On les conserve pour que la valeur optimale
+soit un profit comparable a la comptabilite de l'exploitation, comme la recette $r\,d_s$
+de l'exemple GreenCrate.
+
+\paragraph{Maximisation.} Contrairement aux autres cartes bietagees de la banque, celle-ci
+maximise un profit : l'ordre attendu devient $EEV \le RP \le WS$.
+
+\section*{7. Proprietes}
+
+\paragraph{Recours fixe.} Oui. Les coefficients devant $m$ et $r$ valent $\pm 1$ dans
+les trois scenarios. Le multiplicateur de rendement $\sigma_s$ est bien aleatoire, mais il
+multiplie les variables de \emph{premier} etage : il appartient a la matrice $T$, qui
+relie les deux etages, et non a $W$. Un alea dans $T$ ou dans $h$ ne casse pas le recours
+fixe ; seul un alea dans $W$ le casserait.
+
+\paragraph{Recours complet.} Oui. Le rachat chez les voisins n'a pas de plafond : pour
+toute repartition des hectares et tout rendement, on prend
+$r = \left(\text{engagement} - \text{production}\right)^{+}$ et
+$m = \left(\text{production} - \text{engagement}\right)^{+}$, tous deux positifs, et les
+bilans sont satisfaits. Avec zero hectare de lait, $r_{l,s} = 1500$ honore le contrat.
+
+\paragraph{Taille.} $3 + 5|S|$ variables et $1 + 3|S|$ contraintes, soit \textbf{18
+variables et 10 contraintes} avec $|S| = 3$. Programme lineaire pur, aucune variable
+entiere.
+
+\paragraph{Resultats.}
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+ & Lait & B\oe uf & Agneau & Profit espere \\
+\midrule
+$RP$  & 157,9 ha & 36,8 ha & 105,3 ha & 393 504 EUR \\
+$EEV$ & 160,6 ha & 53,8 ha & \phantom{0}85,6 ha & 387 974 EUR \\
+$WS$  & \multicolumn{3}{c}{un plan par scenario} & 418 917 EUR \\
+\midrule
+VSS   & & & & \phantom{0}5 530 EUR \\
+EVPI  & & & & 25 413 EUR \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Le plan moyen annonce 425 101 EUR et en livre 387 974.} L'ecart de 37 000 EUR
+vient entierement de ce que le modele construit sur le rendement moyen
+ignore le rachat des mauvaises annees. C'est l'illustration la plus nette de la banque du
+caractere faussement optimiste du modele EV.
+
+\paragraph{Ou se loge la couverture.} Le plan stochastique donne 105 hectares a l'agneau
+contre 86 pour le plan moyen, en les prenant au b\oe uf. L'agneau est l'atelier dont le
+rachat fait le plus mal, 9 100 EUR la tonne contre 7 400 au contrat : on plante davantage
+non pour produire plus, mais pour ne pas avoir a racheter.
+
+\paragraph{Controles de calibrage passes.} Aucun atelier a zero hectare ; l'engagement
+lait est depasse dans la bonne annee et pas dans les autres ; le rachat n'intervient que
+dans la mauvaise annee ; la solution stochastique alloue plus de surface a l'atelier
+engage le plus penalisant.
+
+\section*{8. Quantites de verification}
+
+\begin{align*}
+RP  &= \max_{x}\ \mathbb{E}_s\!\left[\,f(x, \xi_s)\,\right] && \text{le modele de la section 6,}\\
+WS  &= \mathbb{E}_s\!\left[\ \max_{x}\ f(x, \xi_s)\ \right] && \text{une optimisation par scenario,}\\
+EEV &= \mathbb{E}_s\!\left[\,f(x_{EV}, \xi_s)\,\right],\quad
+       x_{EV} = \operatorname*{arg\,max}_{x} f(x, \bar{\xi}).
+\end{align*}
+
+Verifies par \texttt{reference.py} le 16/12/2026, qui reproduit RP, WS et EVPI au centime.
+
+\paragraph{Correction du 16/12/2026.} Le premier calcul a la main prenait
+$\bar{\sigma} = 1{,}00$ comme rendement moyen, en confondant le scenario \emph{ordinaire}
+avec l'esperance. La vraie esperance vaut $\bar{\sigma} = (1{,}15 + 1{,}00 + 0{,}80)/3
+= 0{,}9833$. Le plan EV n'est donc pas celui du scenario ordinaire, et EEV passe de
+389 739 a 387 974 EUR, VSS de 3 765 a 5 530 EUR. RP, WS et EVPI sont inchanges.
+C'est exactement le genre d'erreur que le double controle du brief doit attraper, et une
+illustration de E1 commise par l'auteur de la reference lui-meme.
+
+\section*{9. Controles}
+
+\paragraph{(a)} Ordre $EEV \le RP \le WS$ (maximisation).
+
+\paragraph{(b)} Recalcul a la main du scenario ordinaire.
+
+\paragraph{(c)} Cas limite : rendements deterministes, EVPI et VSS tombent a zero.
+
+\paragraph{(d)} Cas limite : prix de rachat ramene au prix contrat, la couverture disparait.
+
+\section*{10. Remarque de modelisation}
+
+Le volume engage aupres de la cooperative joue deux roles a la fois : au-dessus, le
+prix tombe au cours du marche ; en dessous, il faut racheter plus cher. Un seul seuil,
+deux pentes, donc trois variables par produit engage. L'erreur attendue est d'en mettre
+une seule a prix moyen, ce qui gomme le palier et le rachat et surestime le profit.
+L'enseignement du probleme est ailleurs : la solution stochastique alloue plus de surface
+aux ateliers engages que la solution moyenne, non pour produire plus, mais pour ne pas
+avoir a racheter.
+
+\end{document}

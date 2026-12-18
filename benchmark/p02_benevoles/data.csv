@@ -1,0 +1,5 @@
+scenario,probability,visitors
+s1,0.15,24000
+s2,0.35,30000
+s3,0.35,36000
+s4,0.15,42000

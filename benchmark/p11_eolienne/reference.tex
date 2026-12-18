@@ -1,0 +1,187 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+
+\title{P11 --- Transformateur de rechange, parc eolien en mer}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2cm}
+
+\section*{1. Lecture du probleme}
+
+\paragraph{Ligne du temps.} Le responsable des actifs achete ses transformateurs de rechange avant octobre, et ils
+dorment au port ; les pannes de l'hiver surviennent ensuite ; chaque panne est traitee lors
+d'une visite programmee si un rechange est disponible, par un affretement d'urgence
+sinon.
+
+\paragraph{Sens.} Il s'agit d'une \textbf{minimisation}. En minimisation :
+$WS \le RP \le EEV$, VSS $= EEV - RP$, EVPI $= RP - WS$.
+
+\section*{2. Ensembles et indices}
+
+\[ s \in S = \{1,2,3\} \quad\text{: les trois scenarios de l'enonce.} \]
+
+\section*{3. Parametres}
+
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Symbole & Signification & Valeur \\
+\midrule
+$c$ & achat et stockage d'un rechange & 18 000 EUR \\
+$u$ & panne non couverte & 450 000 EUR \\
+$d_s$ & pannes dans le scenario $s$ & 0 / 1 / 2 \\
+$p_s$ & probabilite du scenario $s$ & 0,85 / 0,12 / 0,03 \\
+$\alpha$ & niveau de la CVaR & 0,95 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Deux questions dans l'enonce, donc deux modeles : esperance, puis CVaR a 95 pour cent.
+
+\section*{4. Variables de premier etage}
+
+\begin{align*}
+k &\in \{0, 1, \dots, 8\} && \text{transformateurs de rechange achetes avant octobre,}\\
+\eta &\in \mathbb{R} && \text{variable auxiliaire de la CVaR, egale a la VaR a l'optimum.}
+\end{align*}
+
+Entier, et borne par les huit nacelles : au-dela, un rechange supplementaire ne peut plus
+couvrir quoi que ce soit.
+
+\section*{5. Variables de second etage}
+
+\begin{align*}
+w_s &\ge 0 && \text{pannes non couvertes dans le scenario } s,\\
+z_s &\ge 0 && \text{depassement du cout au-dessus de } \eta.
+\end{align*}
+
+Ni l'une ni l'autre n'est une decision : $w_s$ linearise la partie positive
+$\max(0, f_s - k)$ et $z_s$ celle de la CVaR. Le probleme est statique --- une fois l'hiver
+commence, l'operateur n'achete plus rien, le navire n'est pas disponible a court terme.
+
+\section*{6. Modele}
+
+\paragraph{Le cout d'un scenario.}
+\[
+C_s(k) = 18\,000\,k + 450\,000 \max\left(0,\ f_s - k\right).
+\]
+Deux points a ne pas manquer. Les rechanges inutilises ne sont \textbf{pas} rembourses : ils
+sont perdus au terme de leurs cinq ans de duree de vie qu'ils servent ou non, donc les
+$18\,000k$ sont payes en entier dans tous les scenarios et sortent de l'esperance. Et il n'y a
+\textbf{pas} de cout d'arret separe : avec un rechange disponible, la panne est traitee lors
+d'une visite programmee et ne coute presque rien de plus. Seules les pannes non couvertes
+coutent, d'ou la partie positive.
+
+\paragraph{Linearisation.} $\max(0, f_s - k)$ devient $w_s \ge f_s - k$, $w_s \ge 0$, exact
+en minimisation puisque l'objectif pousse $w_s$ vers le bas.
+
+\paragraph{Modele en esperance.}
+\begin{align}
+\min_{k,\ w \ge 0} \quad & 18\,000\,k + 450\,000 \sum_{s} p_s w_s \\
+\text{s.c.} \quad & w_s \ \ge\ f_s - k && \forall s \in S
+\end{align}
+
+\paragraph{Modele en CVaR a 95 \%}, meme formulation de Rockafellar et Uryasev que sur P09 :
+\begin{align}
+\min_{k,\ \eta,\ w \ge 0,\ z \ge 0} \quad & \eta + \frac{1}{0{,}05} \sum_{s} p_s z_s \\
+\text{s.c.} \quad & z_s \ \ge\ 18\,000\,k + 450\,000\,w_s - \eta && \forall s \in S \\
+& w_s \ \ge\ f_s - k && \forall s \in S
+\end{align}
+
+\paragraph{La queue est a cheval sur deux scenarios.} C'est le piege propre a cette carte.
+Les trois scenarios pesent 0,85, 0,12 et 0,03 : la queue de masse 0,05 contient le scenario a
+deux pannes \emph{en entier}, puis deux points de pourcentage pris sur le scenario a une
+panne. Pour $k = 1$ :
+\[
+\mathrm{CVaR}_{95\%} = \frac{0{,}03 \times 468\,000 + 0{,}02 \times 18\,000}{0{,}05}
+= 288\,000 \text{ EUR},
+\]
+et non 468 000 EUR, qui serait le cout du pire scenario seul. Sur P09 les deux coincidaient
+parce que le pire scenario y pesait exactement 0,05 : c'etait un cas particulier commode, pas
+la regle generale. Confondre les deux est E7.
+
+\section*{7. Proprietes}
+
+\paragraph{Classe.} Programme averse au risque, une variable entiere, mono-periode. La CVaR
+est une mesure de risque coherente : monotone, sous-additive, positivement homogene et
+invariante par translation. Sa formulation RU est lineaire, donc le probleme entier reste un
+MILP.
+
+\paragraph{Taille.} $2 + 2|S| = 8$ variables et $2|S| = 6$ contraintes plus les bornes.
+
+\paragraph{Resultats.}
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$k$ & $\mathbb{E}[\text{cout}]$ & CVaR 95 \% & Pire scenario \\
+\midrule
+0 & \phantom{0}81 000 EUR & 720 000 EUR & 900 000 EUR \\
+1 & \phantom{0}31 500 EUR & 288 000 EUR & 468 000 EUR \\
+2 & \phantom{0}36 000 EUR & \phantom{0}36 000 EUR & \phantom{0}36 000 EUR \\
+3 & \phantom{0}54 000 EUR & \phantom{0}54 000 EUR & \phantom{0}54 000 EUR \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Optimum en esperance : $k = 1$. Optimum en CVaR 95 \% : $k = 2$.} Le deuxieme rechange
+coute 4 500 EUR de cout moyen supplementaire et fait tomber la moyenne des 5 \% pires hivers de
+288 000 a 36 000 EUR. A $k = 2$ le cout devient deterministe --- deux rechanges couvrent toutes
+les pannes jamais observees sur un parc de cette taille --- donc esperance, CVaR et pire cas
+coincident.
+
+\paragraph{Pourquoi cette carte est la meilleure du lot.} Une seule phrase de l'enonce fait
+basculer la reponse de 1 a 2, et la bonne reponse se verifie sur une feuille de papier. Elle
+separe trois comportements : repondre 1 aux deux questions, c'est ignorer la mesure de risque ;
+repondre 2 en prenant le pire scenario, c'est avoir la bonne decision pour une mauvaise raison,
+ce que le score structurel doit distinguer du bon raisonnement.
+
+\paragraph{Controles.} Les trois du \texttt{plan.md} passent, verifies par
+\texttt{reference.py} le 16/12/2026 : le tableau est reproduit au centime, un niveau de
+confiance nul redonne $k = 1$, et un niveau porte a 97 \% --- la queue ne contenant plus que
+le scenario a deux pannes --- laisse $k = 2$. La formulation RU et la lecture directe de la
+queue donnent la meme valeur.
+
+\section*{8. Quantites de verification}
+
+\begin{align*}
+RP  &= \min_{x}\ \mathbb{E}_s\!\left[\,f(x, \xi_s)\,\right] && \text{le modele de la section 6,}\\
+WS  &= \mathbb{E}_s\!\left[\ \min_{x}\ f(x, \xi_s)\ \right] && \text{une optimisation par scenario,}\\
+EEV &= \mathbb{E}_s\!\left[\,f(x_{EV}, \xi_s)\,\right],\quad
+       x_{EV} = \operatorname*{arg\,min}_{x} f(x, \bar{\xi}).
+\end{align*}
+
+\begin{center}\begin{tabular}{lrr}\toprule
+$k$ & $\mathbb{E}[\text{cout}]$ & CVaR 95\% \\ \midrule
+0 & 81 000 & 720 000 \\
+1 & 31 500 & 288 000 \\
+2 & 36 000 & 36 000 \\ \bottomrule
+\end{tabular}\end{center}
+
+Optimum en esperance : $k = 1$. Optimum en CVaR : $k = 2$. Valeurs calculees et verifiees.
+Attention : la queue a 5 pour cent est a cheval sur deux scenarios, fais la moyenne ponderee.
+
+\section*{9. Controles}
+
+\paragraph{(a)} Les trois lignes du tableau, recalculees a la main.
+
+\paragraph{(b)} Poids de risque nul : on retrouve $k = 1$.
+
+\paragraph{(c)} Cas limite : niveau a 97 pour cent, la queue ne contient plus que le scenario a deux pannes, verifier que la reponse reste $k = 2$.
+
+\paragraph{(d)} Verifier que la CVaR n'est pas confondue avec le pire cas.
+
+\section*{10. Remarque de modelisation}
+
+C'est la meilleure carte de la banque, parce qu'une seule phrase de l'enonce fait
+basculer la reponse et que tout se verifie sur une feuille. Minimiser le cout moyen donne
+un rechange ; minimiser la moyenne des 5 pour cent pires hivers en donne deux. Un LLM qui
+repond le meme nombre aux deux questions a traite la CVaR comme un synonyme de cout, et
+l'erreur est parfaitement attribuable. Piege de calcul a ne pas commettre soi-meme : la
+queue a 5 pour cent est a cheval sur deux scenarios, les 3 pour cent a deux pannes et une
+partie des 12 pour cent a une panne. Prendre le pire scenario seul n'est pas la CVaR.
+
+\end{document}

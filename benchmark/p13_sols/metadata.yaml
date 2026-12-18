@@ -1,0 +1,24 @@
+id: P13
+title: "Pooling soil samples on a brownfield site"
+model_class: "free"
+subtype: "statique, optimisation d'une esperance sur un entier"
+origin: "adapted"
+source: >
+  Dorfman, R. (1943), The detection of defective members of large populations,
+  Annals of Mathematical Statistics 14(4), 436-440. Contexte, taille et taux
+  de contamination changes.
+author: ""
+date: ""
+language: "en"
+status: "draft"
+
+difficulty: "low"
+pitfalls: >
+  L'approximation classique k = 1/racine(p) donne 4 ici, alors que l'optimum exact
+  est 5 : 435,5 analyses attendues contre 426,2, soit 2,2 % d'ecart. Le probleme est
+  calibre pour que l'approximation et l'optimum different.
+target_error_codes: [E9, E1]
+memorisation_risk: "high"
+notes: >
+  Troisieme et dernier probleme d'origine manuel. Verifie : avec N = 1000 et p = 0,05,
+  E[M(k)] = N/k + N(1-(1-p)^k) vaut 435,5 en k=4 et 426,2 en k=5.

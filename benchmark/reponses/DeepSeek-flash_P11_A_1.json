@@ -1,0 +1,36 @@
+{
+  "problem": "P11",
+  "llm": "DeepSeek-flash",
+  "strategy": "A",
+  "run": 1,
+  "executes": null,
+  "reported_objective": 31500,
+  "decision": {
+    "average_cost_optimal_spares": 1,
+    "worst_5pct_optimal_spares": 2
+  },
+  "structure": {
+    "partie_positive": false,
+    "formulation_RU": false,
+    "queue_a_cheval": false,
+    "deux_reponses": false
+  },
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "discrete stochastic inventory/newsvendor model with expected cost and CVaR",
+  "_hypotheses": [
+    "The 18,000 EUR spare cost is charged for the winter decision under consideration, without multi-year amortization or carryover.",
+    "The worst 5% objective is the 95% CVaR: the average cost of the worst 5% of winter outcomes.",
+    "Each uncovered transformer failure costs 450,000 EUR; a covered failure costs only the spare already purchased.",
+    "Failure distribution is for one winter: P(0)=0.85, P(1)=0.12, P(2)=0.03."
+  ],
+  "_parse": "ok",
+  "_duree_s": 196.8,
+  "_tokens": {
+    "prompt": 422,
+    "completion": 26828
+  },
+  "_brut": "brut/DeepSeek-flash_P11_A_1.json",
+  "_code": null
+}

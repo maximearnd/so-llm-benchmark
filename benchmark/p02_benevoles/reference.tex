@@ -1,0 +1,157 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+
+\title{P02 --- Equipes de benevoles d'un festival}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2cm}
+
+\section*{1. Lecture du probleme}
+
+\paragraph{Ligne du temps.} La responsable engage les equipes de benevoles en mars, parce que les associations ont
+besoin de planifier ; la frequentation se revele avec la meteo et la greve ; la derniere
+semaine, previsions fiables en main, elle complete avec du personnel d'agence.
+
+\paragraph{Sens.} Il s'agit d'une \textbf{minimisation}. En minimisation :
+$WS \le RP \le EEV$, VSS $= EEV - RP$, EVPI $= RP - WS$.
+
+\section*{2. Ensembles et indices}
+
+\[ s \in S = \{1,2,3,4\} \quad\text{: les quatre scenarios de l'enonce.} \]
+
+\section*{3. Parametres}
+
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Symbole & Signification & Valeur \\
+\midrule
+$k$ & cout d'un benevole engage & 140 EUR \\
+$g$ & donation a une equipe inutile & 90 EUR \\
+$a$ & personnel d'agence, par heure et par personne & 38 EUR \\
+$h$ & minimum facture & 6 heures \\
+$\kappa$ & visiteurs couverts par personne & 75 \\
+$v_s$ & frequentation du scenario $s$ & 24 / 30 / 36 / 42 milliers \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Ambiguite tranchee : la couverture est \textbf{par personne}, 75 visiteurs chacun, donc 600 par equipe de huit. L'enonce a ete reecrit en consequence.
+
+\section*{4. Variables de premier etage}
+
+\[
+x \in \mathbb{Z}_+ \quad\text{: nombre d'equipes de benevoles engagees aupres des
+associations, en mars.}
+\]
+
+Entier, une equipe etant indivisible, et seule variable entiere du modele. Engagee trois
+mois avant l'evenement, donc non indexee par le scenario.
+
+\section*{5. Variables de second etage}
+
+\begin{align*}
+w_s &\ge 0 && \text{interimaires embauches la derniere semaine, scenario } s,\\
+e_s &\ge 0 && \text{equipes engagees qui se revelent inutiles, scenario } s.
+\end{align*}
+
+\paragraph{Statut de $e_s$.} Ce n'est pas une decision : le nombre d'equipes inutiles
+decoule de $x$ et de la frequentation. C'est une quantite derivee, representee par une
+variable auxiliaire parce qu'un programme lineaire ne sait pas ecrire
+$\max(0,\cdot)$ directement.
+
+\paragraph{Unites, le piege de la carte.} Une equipe couvre 600 visiteurs, un interimaire
+en couvre 75. Raisonner en equipes d'un c\^ote et en personnes de l'autre introduit un
+facteur huit, qui releve de E11 et non de E4.
+
+\section*{6. Modele}
+
+\begin{align}
+\min_{x \in \mathbb{Z}_+}\quad & 1120\,x + \sum_{s \in S} p_s\left(228\,w_s + 90\,e_s\right)\\
+\text{s.c.}\quad & 600\,x + 75\,w_s \ \ge\ v_s && \forall s \in S\\
+& e_s \ \ge\ x - \frac{v_s}{600} && \forall s \in S\\
+& w_s \ge 0,\quad e_s \ge 0 && \forall s \in S
+\end{align}
+
+\paragraph{Co\^ut d'une equipe.} Huit benevoles a 140 EUR, soit 1 120 EUR, engages en
+mars et donc hors esperance. Un interimaire co\^ute $38 \times 6 = 228$ EUR, le minimum
+de facturation etant atteint.
+
+\paragraph{Pourquoi une inegalite sur la couverture.} Rien n'interdit de couvrir plus que
+necessaire ; le surco\^ut s'en charge. Une egalite forcerait a dimensionner exactement,
+ce que l'enonce ne demande pas.
+
+\paragraph{Pourquoi deux inegalites pour $e_s$.} La premiere empeche la variable d'\^etre
+trop petite, la positivite l'emp\^eche de devenir negative quand l'engagement est
+inferieur au besoin. Le co\^ut de 90 EUR la pousse a sa borne inferieure, qui est donc
+exactement $\max(0,\ x - v_s/600)$. M\^eme mecanique que le $\max(0, b - \xi_s)$ de la
+carte 12.
+
+\section*{7. Proprietes}
+
+\paragraph{Recours fixe.} Oui. Les coefficients devant $w_s$ et $e_s$ sont constants ;
+l'alea n'agit que par $v_s$, au second membre.
+
+\paragraph{Recours complet.} Oui. L'agence fournit autant de personnel qu'on veut :
+pour $x = 0$ et toute frequentation, le couple $w_s = v_s/75$, $e_s = 0$ est admissible.
+C'est $w_s$ la soupape, pas $e_s$ : cette derniere ne fait que compter des equipes en
+trop et n'aide en rien a couvrir les visiteurs.
+
+\paragraph{Taille.} $1 + 2|S|$ variables et $2|S|$ contraintes, soit \textbf{9
+variables et 8 contraintes} avec $|S| = 4$. Une seule variable entiere.
+
+\paragraph{Resultats.}
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ & Decision & Co\^ut espere \\
+\midrule
+$RP$ & 50 equipes & 67 991 EUR \\
+$EEV$ & 55 equipes & 69 256 EUR \\
+$WS$ & 40/50/60/70 selon le scenario & 61 600 EUR \\
+\midrule
+VSS & & 1 265 EUR \\
+EVPI & & 6 391 EUR \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Le besoin reel vaut 40, 50, 60 ou 70 equipes selon le scenario. L'optimum stochastique,
+50, ne coincide ni avec la moyenne, 55, ni avec le pire cas, 70 : les deux heuristiques
+echouent, ce qui est l'objet de la carte.
+
+\section*{8. Quantites de verification}
+
+\begin{align*}
+RP  &= \min_{x}\ \mathbb{E}_s\!\left[\,f(x, \xi_s)\,\right] && \text{le modele de la section 6,}\\
+WS  &= \mathbb{E}_s\!\left[\ \min_{x}\ f(x, \xi_s)\ \right] && \text{une optimisation par scenario,}\\
+EEV &= \mathbb{E}_s\!\left[\,f(x_{EV}, \xi_s)\,\right],\quad
+       x_{EV} = \operatorname*{arg\,min}_{x} f(x, \bar{\xi}).
+\end{align*}
+
+A calculer. Verifie que l'optimum entier differe de l'arrondi de la relaxation continue, sinon ajuste la donation et recalcule.
+
+\section*{9. Controles}
+
+\paragraph{(a)} Ordre $WS \le RP \le EEV$.
+
+\paragraph{(b)} Optimum entier contre arrondi de la relaxation : donner les deux valeurs et l'ecart de cout.
+
+\paragraph{(c)} Cas limite : agence gratuite, la solution doit engager zero equipe.
+
+\paragraph{(d)} Coherence des unites : verifier le facteur huit entre equipe et personne.
+
+\section*{10. Remarque de modelisation}
+
+Deux difficultes se superposent ici, et il faut les separer pour classer correctement
+une erreur. L'integralite d'abord : une equipe est indivisible, et l'arrondi de la
+relaxation continue n'est pas l'optimum entier. Les unites ensuite : une equipe est huit
+personnes, alors que la couverture et le cout de l'agence sont donnes par personne. Un
+modele faux d'un facteur huit releve de E11, pas de E4, meme si le symptome visible est
+le meme.
+
+\end{document}

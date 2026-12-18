@@ -1,0 +1,37 @@
+{
+  "problem": "P11",
+  "llm": "DeepSeek-flash",
+  "strategy": "B",
+  "run": 1,
+  "executes": null,
+  "reported_objective": 12983.25375,
+  "decision": {
+    "spares_for_expected_cost": 3,
+    "spares_for_worst_5pct": 5
+  },
+  "structure": {
+    "partie_positive": false,
+    "formulation_RU": false,
+    "queue_a_cheval": false,
+    "deux_reponses": false
+  },
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "finite-horizon stochastic inventory/newsboy with CVaR",
+  "_hypotheses": [
+    "Spares are purchased once at the start of a 5-year shelf-life cycle and any unused spares expire after 5 winters.",
+    "Winter failure counts are independent and identically distributed according to the given PMF.",
+    "No initial spare inventory exists.",
+    "The worst 5% objective is the 95% CVaR (expected shortfall) of average winter cost over 5-year cycles.",
+    "The objective_value shown is the expected average winter cost for the expected-cost optimal decision."
+  ],
+  "_parse": "ok",
+  "_duree_s": 197.0,
+  "_tokens": {
+    "prompt": 641,
+    "completion": 28978
+  },
+  "_brut": "brut/DeepSeek-flash_P11_B_1.json",
+  "_code": "code/DeepSeek-flash_P11_B_1.py"
+}

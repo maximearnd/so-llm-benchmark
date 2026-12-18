@@ -1,0 +1,32 @@
+{
+  "problem": "P05",
+  "llm": "DeepSeek-flash",
+  "strategy": "A",
+  "run": 1,
+  "executes": null,
+  "reported_objective": Infinity,
+  "decision": {},
+  "structure": {
+    "capacites_par_route": false,
+    "egalite_production": false,
+    "conservation_transfert": false,
+    "diagnostic_infaisable": false,
+    "reparation_penalisee": false
+  },
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "stochastic linear programming (infeasible under stated constraints)",
+  "_hypotheses": [
+    "No feasible capacity plan exists: in a wet week the farms produce about 75,000 L, but the plant can absorb at most 70,000 L; since milk cannot be stored, diverted, or sold elsewhere, the required delivery condition cannot be met.",
+    "Because the stated constraints are infeasible, no finite optimal capacity decision exists; the objective is represented as positive infinity."
+  ],
+  "_parse": "ok",
+  "_duree_s": 168.1,
+  "_tokens": {
+    "prompt": 549,
+    "completion": 30915
+  },
+  "_brut": "brut/DeepSeek-flash_P05_A_1.json",
+  "_code": null
+}

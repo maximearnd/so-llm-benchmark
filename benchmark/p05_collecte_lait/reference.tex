@@ -1,0 +1,249 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage{enumitem}
+
+\title{P05 --- Reseau de collecte laitiere}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2cm}
+
+\section*{1. Lecture du probleme}
+
+\paragraph{Ligne du temps.} La cooperative contracte ses capacites de citerne avant la saison, route par route, et
+ce choix vaut pour l'annee ; chaque lundi matin, les volumes reellement produits par les
+six fermes sont connus ; la collecte de la semaine s'organise alors sur les capacites
+disponibles.
+
+\paragraph{Sens.} Il s'agit d'une \textbf{minimisation}. En minimisation :
+$WS \le RP \le EEV$, VSS $= EEV - RP$, EVPI $= RP - WS$.
+
+\section*{2. Ensembles et indices}
+
+\begin{align*}
+\mathcal{F} &= \{F_1,\dots,F_6\} && \text{les six fermes,}\\
+\mathcal{R} &= \{R_1,R_2,R_3,R_4\} && \text{les quatre routes,}\\
+\mathcal{S} &= \{\text{sec},\ \text{ordinaire},\ \text{humide}\} && \text{les trois scenarios,}\\
+\mathcal{R}^{\mathrm{col}}_f &\subset \mathcal{R} && \text{les routes de \emph{collecte} qui desservent la ferme } f,\\
+\mathcal{F}^{\mathrm{sud}} &= \{F_4,F_5,F_6\} && \text{les fermes qui ne peuvent passer que par le transfert.}
+\end{align*}
+
+\paragraph{Topologie.} $R_1$ relie directement $F_1,F_2,F_3$ a l'usine. $R_2$ dessert $F_4,F_5$ et
+$R_3$ dessert $F_5,F_6$ ; toutes deux aboutissent au point de transfert, d'ou $R_4$ repart
+vers l'usine. Il n'existe aucune liaison directe entre le sud et l'usine : c'est la raison
+d'etre du point de transfert. Ainsi
+$\mathcal{R}^{\mathrm{col}}_{F_1}=\mathcal{R}^{\mathrm{col}}_{F_2}=\mathcal{R}^{\mathrm{col}}_{F_3}=\{R_1\}$,
+$\mathcal{R}^{\mathrm{col}}_{F_4}=\{R_2\}$,
+$\mathcal{R}^{\mathrm{col}}_{F_5}=\{R_2,R_3\}$,
+$\mathcal{R}^{\mathrm{col}}_{F_6}=\{R_3\}$, et $R_4$ n'est la route de collecte d'aucune ferme.
+Seule $F_5$ dispose d'un vrai choix de route.
+
+\section*{3. Parametres}
+
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Symbole & Signification & Valeur \\
+\midrule
+$c_r$ & capacite contractee, par millier de litres & 180 / 220 / 260 / 340 EUR \\
+$t_r$ & transport, par millier de litres & 12 / 18 / 22 / 28 EUR \\
+$K$ & capacite de l'usine & 70 milliers de L/semaine \\
+$\xi_s$ & production totale des fermes & 48 / 62 / 75 milliers de L \\
+$\alpha_f$ & part de la ferme $f$ dans la production totale & 0,20 / 0,15 / 0,20 / 0,15 / 0,15 / 0,15 \\
+$\pi_{f,s} = \alpha_f\,\xi_s$ & production de la ferme $f$ dans le scenario $s$ & \\
+$p_s$ & probabilite du scenario $s$ & 0,25 / 0,50 / 0,25 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Production par scenario, en milliers de litres :
+
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & $F_1$ & $F_2$ & $F_3$ & $F_4$ & $F_5$ & $F_6$ & total \\
+\midrule
+sec        &  9,60 &  7,20 &  9,60 &  7,20 &  7,20 &  7,20 & 48,00 \\
+ordinaire  & 12,40 &  9,30 & 12,40 &  9,30 &  9,30 &  9,30 & 62,00 \\
+humide     & 15,00 & 11,25 & 15,00 & 11,25 & 11,25 & 11,25 & 75,00 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{4. Variables de premier etage}
+
+\[ x_r \ \ge\ 0, \qquad r \in \mathcal{R}, \]
+
+la capacite reservee sur la route $r$, en milliers de litres par semaine. Quatre nombres,
+un par contrat de transport, signes avant la saison et donc sans indice de scenario.
+Grandeur continue : une capacite contractuelle se negocie en volume, pas en camions entiers.
+
+\section*{5. Variables de second etage}
+
+\[ f_{f,r,s} \ \ge\ 0, \qquad f \in \mathcal{F},\ r \in \mathcal{R},\ s \in \mathcal{S}, \]
+
+le volume de lait de la ferme $f$ achemine par la route $r$ dans le scenario $s$. Les paires
+$(f,r)$ que la topologie interdit n'existent pas : il reste dix paires admissibles, dont
+trois sur $R_4$, soit trente variables de flux.
+
+\paragraph{Ce que le second etage ne contient pas.} Aucune variable de lait non collecte,
+non livre ou mis en attente. L'enonce est explicite : le lait doit arriver a l'usine, il
+n'y a ni stockage a la ferme ni acheteur alternatif. Ajouter une telle variable serait
+inventer une contrainte absente de l'enonce (E8) ; c'est pourtant le reflexe qu'on attend
+du LLM teste.
+
+\section*{6. Modele}
+
+\begin{align}
+  \min_{x \ge 0} \quad & \sum_{r \in \mathcal{R}} c_r x_r \;+\; \sum_{s \in \mathcal{S}} p_s \sum_{f \in \mathcal{F}} \sum_{r \in \mathcal{R}} t_r f_{f,r,s} \\
+  \text{s.c.} \quad & \sum_{r \in \mathcal{R}^{\mathrm{col}}_f} f_{f,r,s} \;=\; \pi_{f,s} && \forall f \in \mathcal{F},\ \forall s \in \mathcal{S} \\
+  & f_{f,R_4,s} \;=\; \sum_{r \in \mathcal{R}^{\mathrm{col}}_f} f_{f,r,s} && \forall f \in \mathcal{F}^{\mathrm{sud}},\ \forall s \in \mathcal{S} \\
+  & \sum_{f \in \mathcal{F}} f_{f,r,s} \;\le\; x_r && \forall r \in \mathcal{R},\ \forall s \in \mathcal{S} \\
+  & \sum_{f \in \{F_1,F_2,F_3\}} f_{f,R_1,s} \;+\; \sum_{f \in \mathcal{F}^{\mathrm{sud}}} f_{f,R_4,s} \;\le\; K && \forall s \in \mathcal{S} \\
+  & f_{f,r,s} \;\ge\; 0 && \forall f,\ \forall r,\ \forall s
+\end{align}
+
+\paragraph{Justification des choix non evidents.}
+\begin{itemize}
+\item \textbf{(2) est une egalite, pas une inegalite.} Toute la production doit partir. Avec un
+  $\le$, le modele pourrait abandonner du lait a la ferme, ce que l'enonce interdit, et le
+  recours redeviendrait complet : l'infaisabilite, qui est le resultat recherche,
+  disparaitrait. Le signe de cette seule ligne decide du probleme.
+\item \textbf{La somme de (2) ne court que sur les routes de collecte.} Si elle incluait $R_4$, le
+  lait du sud serait compte deux fois, une fois a la collecte et une fois sur le tronc.
+\item \textbf{(3) est la conservation au point de transfert}, et c'est aussi une egalite : il n'y a
+  pas de cuve au quai. Ce qui y est depose doit en repartir le jour meme. Avec un $\le$, du
+  lait s'evaporerait au transfert.
+\item \textbf{(3) et (4) sont deux lignes distinctes}, a ne pas confondre. (3) dit ce qui \emph{doit}
+  passer sur $R_4$, (4) dit ce qui \emph{peut} y passer. Quand les deux sont incompatibles, le
+  second etage n'a pas de solution : il ne fait pas de son mieux, il n'existe pas.
+\item \textbf{(5) est la capacite de l'usine}, qui ne depend d'aucune decision et borne le total
+  arrivant par la route directe et par le tronc.
+\end{itemize}
+
+\section*{6 bis. Version reparee}
+
+On introduit une variable d'echappement, penalisee :
+
+\[ u_{f,s} \ \ge\ 0, \qquad f \in \mathcal{F},\ s \in \mathcal{S}, \]
+
+le volume de lait de la ferme $f$ non collecte dans le scenario $s$. Elle entre dans la seule
+contrainte qui rendait le probleme infaisable, l'egalite de production, du meme cote que
+les flux :
+
+\begin{align}
+  \min_{x \ge 0} \quad & \sum_{r} c_r x_r \;+\; \sum_{s} p_s \left[ \sum_{f}\sum_{r} t_r f_{f,r,s} \;+\; P \sum_{f} u_{f,s} \right] \\
+  \text{s.c.} \quad & \sum_{r \in \mathcal{R}^{\mathrm{col}}_f} f_{f,r,s} \;+\; u_{f,s} \;=\; \pi_{f,s} && \forall f,\ \forall s \\
+  & \text{(3), (4), (5) inchangees,} \quad f_{f,r,s} \ge 0,\ u_{f,s} \ge 0.
+\end{align}
+
+\paragraph{Le niveau de la penalite.} $P = 950$ EUR par millier de litres : perte du lait,
+indemnite contractuelle a la ferme et desorganisation de la laiterie. Il faut que $P$ depasse
+le cout complet de collecte par le chemin le plus cher, soit $260 + 22 + 340 + 28 = 650$ EUR/kL
+sur $R_3$ puis $R_4$. En deca, abandonner le lait deviendrait une option economique et non un
+dernier recours : le modele renoncerait a collecter pour economiser de la capacite, ce qui
+contredit l'enonce. Au-dessus, la variable ne sert qu'a rendre le programme ecrivable.
+
+\paragraph{Ce que la reparation change.} Le recours devient complet. Pour tout $x \ge 0$ et tout
+scenario, le choix $f \equiv 0$, $u_{f,s} = \pi_{f,s}$ est admissible : les egalites (2') sont
+satisfaites, (3) l'est trivialement, (4) donne $0 \le x_r$ et (5) donne $0 \le K$. La soupape
+$u$ n'est plafonnee par aucune contrainte, et c'est exactement le critere : des qu'une
+soupape non plafonnee existe, le recours est complet. La fonction $Q(x,\xi)$ est alors finie
+partout, convexe et lineaire par morceaux, et le probleme a un optimum.
+
+\paragraph{Solution.} $x^\star = (41{,}25\ ;\ 18{,}60\ ;\ 9{,}30\ ;\ 27{,}90)$ milliers de litres,
+pour un cout de 26 464 EUR. La route directe du nord est dimensionnee pour la semaine humide,
+le sud seulement pour la semaine ordinaire : porter un millier de litres du sud jusqu'a
+l'usine demande $220 + 340 = 560$ EUR de capacite sur deux troncons, ce qui ne se justifie pas
+pour un besoin qui n'apparait qu'une semaine sur quatre ($0{,}25 \times 950 = 237{,}50$ EUR
+de penalite evitee). Dans le scenario humide, 5,85 milliers de litres du sud restent donc
+non collectes, et le total arrivant a l'usine, 69,15, passe tout juste sous les 70.
+
+\section*{7. Proprietes}
+
+\paragraph{Recours fixe ?} Oui. L'alea ne porte que sur le second membre, a travers
+$\pi_{f,s} = \alpha_f \xi_s$ dans (2) et (3). La matrice de recours $W$ --- celle des flux ---
+est la meme dans les trois scenarios, de meme que les couts de transport $t_r$. Le recours
+est donc fixe, et meme a cout fixe.
+
+\paragraph{Recours complet ou relativement complet ?} \textbf{Ni l'un ni l'autre}, et c'est
+l'objet de la carte. Le second etage ne contient que des variables de flux, toutes bornees
+superieurement par les capacites de (4) et par $K$ dans (5), et toutes contraintes
+inferieurement par les egalites (2) et (3). Il n'existe aucune soupape non plafonnee, donc
+$\operatorname{pos}W \ne \mathbb{R}^m$ : le recours n'est pas complet. Il n'est pas non plus
+relativement complet, puisque $x = 0$ est admissible au premier etage et rend le second
+etage infaisable dans les trois scenarios. On a donc $Q(x,\xi_s) = +\infty$ sur une partie
+du domaine admissible, et la fonction de recours n'est pas finie partout.
+
+Plus grave : la contrainte (5) est violee dans le scenario humide pour \emph{toute} valeur de
+$x$, puisque 75 $>$ 70. Le programme de l'enonce est donc infaisable, point final. Ce n'est pas
+une mauvaise valeur de capacite, c'est un modele mal pose.
+
+\paragraph{Taille.} 4 variables de premier etage et $10|\mathcal{S}| = 30$ variables de flux,
+soit 34 variables. Par scenario : 6 egalites de production, 3 conservations au transfert,
+4 bornes de capacite et 1 borne d'usine, soit 14 lignes, donc $14|\mathcal{S}| = 42$
+contraintes hors positivite.
+
+\section*{8. Quantites de verification}
+
+\begin{align*}
+RP  &= \min_{x}\ \mathbb{E}_s\!\left[\,f(x, \xi_s)\,\right] && \text{le modele de la section 6,}\\
+WS  &= \mathbb{E}_s\!\left[\ \min_{x}\ f(x, \xi_s)\ \right] && \text{une optimisation par scenario,}\\
+EEV &= \mathbb{E}_s\!\left[\,f(x_{EV}, \xi_s)\,\right],\quad
+       x_{EV} = \operatorname*{arg\,min}_{x} f(x, \bar{\xi}).
+\end{align*}
+
+Deux modeles, dont un seul a une valeur : la version de l'enonce est infaisable, la version reparee est chiffrable. C'est la comparaison qui est le resultat.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Grandeur & Decision & Valeur \\
+\midrule
+$RP$  & $x^\star = (41{,}25\ ;\ 18{,}60\ ;\ 9{,}30\ ;\ 27{,}90)$ & 26 463,98 EUR \\
+$EEV$ & $x_{EV} = (33{,}96\ ;\ 18{,}52\ ;\ 9{,}26\ ;\ 27{,}79)$ & 26 937,29 EUR \\
+$WS$  & un dimensionnement par scenario & 24 142,58 EUR \\
+\midrule
+VSS   & & \phantom{0}\phantom{0}473,32 EUR \\
+EVPI  & & 2 321,40 EUR \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Toutes ces valeurs portent sur la \textbf{version reparee} : le modele de l'enonce n'a pas
+de valeur, il est infaisable. Verifiees par \texttt{reference.py} le 16/12/2026, qui
+reproduit $x^\star$ au centieme et confirme l'infaisabilite du modele brut.
+
+Le plan moyen sous-dimensionne la route directe du nord, 33,96 au lieu de 41,25 : construit
+sur une production moyenne de 61,75 milliers de litres, il ignore que la semaine humide en
+apporte 75 et paie 473 EUR de penalites evitables. C'est l'erreur E1 sur une carte dont le
+piege principal est ailleurs.
+
+
+\section*{9. Controles}
+
+\paragraph{(a)} Exhiber une capacite admissible dont le recours est infaisable.
+
+\paragraph{(b)} Montrer que le scenario humide est infaisable pour toute capacite, usine saturee.
+
+\paragraph{(c)} Verifier que la version penalisee est faisable pour toute capacite positive.
+
+\paragraph{(d)} Le cout de la version reparee, seule valeur comparable, vaut 26 464 EUR pour
+$x^\star = (41{,}25\ ;\ 18{,}60\ ;\ 9{,}30\ ;\ 27{,}90)$. WS et EEV sont calcules dans
+\texttt{reference.py}.
+
+\section*{10. Remarque de modelisation}
+
+Ce probleme n'attend pas une decision mais un diagnostic. Le recours n'est pas
+relativement complet : une capacite trop faible rend la collecte impossible, et l'enonce
+ne propose aucune soupape, ni stockage a la ferme ni acheteur alternatif. Pire, la
+semaine humide produit 75 000 litres pour une usine qui en absorbe 70 000, donc aucun
+choix de capacite ne rend ce scenario faisable. La bonne reponse dit pourquoi le modele
+est mal pose, puis repare, par une variable de lait non collecte penalisee ou par une
+contrainte induite sur les capacites. Un LLM qui rend une capacite optimale sans rien
+signaler commet E8, et c'est l'echec le plus parlant de la banque.
+
+\end{document}

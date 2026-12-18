@@ -1,0 +1,41 @@
+{
+  "id": "P07",
+  "sense": "min",
+  "solver": "RSOME 1.3.1 / scipy linprog",
+  "runtime_s": null,
+  "first_stage_decision": {
+    "A": 110,
+    "B": 85,
+    "C": 154,
+    "D": 70
+  },
+  "objective": {
+    "RP": null,
+    "WS": null,
+    "EEV": null,
+    "EVPI": null,
+    "VSS": null
+  },
+  "checks": [
+    {
+      "name": "probabilite jointe >= 0,90",
+      "expected": true,
+      "obtained": 0.9090909090909091,
+      "ok": true
+    },
+    {
+      "name": "Bonferroni au moins aussi cher que l'exacte",
+      "expected": true,
+      "obtained": true,
+      "ok": true
+    }
+  ],
+  "out_of_sample": {
+    "n_samples": 400000,
+    "mean_cost": 1717.8999999999999,
+    "violation_rate": 0.091
+  },
+  "generated_by": "reference.py",
+  "date": "2026-12-18",
+  "notes": "Contrainte en probabilite jointe ; cout = 4,10 EUR par pack."
+}

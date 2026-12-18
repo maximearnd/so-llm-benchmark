@@ -1,0 +1,52 @@
+{
+  "id": "P10",
+  "sense": "min",
+  "solver": "RSOME 1.3.1 / scipy linprog",
+  "runtime_s": null,
+  "first_stage_decision": {
+    "centre": 70.0,
+    "industriel": 50.0,
+    "peripherie": 0.0
+  },
+  "objective": {
+    "RP": null,
+    "WS": null,
+    "EEV": null,
+    "EVPI": null,
+    "VSS": null
+  },
+  "checks": [
+    {
+      "name": "lambda = 0 redonne l'allocation en esperance",
+      "expected": true,
+      "obtained": true,
+      "ok": true
+    },
+    {
+      "name": "cout moyen croissant en lambda",
+      "expected": true,
+      "obtained": true,
+      "ok": true
+    },
+    {
+      "name": "semi-ecart decroissant en lambda",
+      "expected": true,
+      "obtained": true,
+      "ok": true
+    },
+    {
+      "name": "MAD = 2 x semi-ecart (le discriminateur prevu n'existe pas)",
+      "expected": true,
+      "obtained": 1.7462298274040222e-10,
+      "ok": true
+    }
+  ],
+  "out_of_sample": {
+    "n_samples": null,
+    "mean_cost": null,
+    "violation_rate": null
+  },
+  "generated_by": "reference.py",
+  "date": "2026-12-18",
+  "notes": "lambda = 3. Cout moyen 610650, semi-ecart 56138, annee severe 1092000. L'erreur ecart-type donne [70.0, 50.0, 77.0]."
+}

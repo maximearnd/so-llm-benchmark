@@ -1,0 +1,44 @@
+{
+  "id": "P01",
+  "sense": "min",
+  "solver": "RSOME 1.3.1 / scipy linprog",
+  "runtime_s": null,
+  "first_stage_decision": {
+    "creneaux_subsonique": 14.0,
+    "creneaux_transonique": 10.0
+  },
+  "objective": {
+    "RP": 54560.0,
+    "WS": 47800.0,
+    "EEV": 56580.0,
+    "EVPI": 6760.0,
+    "VSS": 2020.0
+  },
+  "checks": [
+    {
+      "name": "ordre WS <= RP <= EEV",
+      "expected": true,
+      "obtained": true,
+      "ok": true
+    },
+    {
+      "name": "RP recalcule a la main",
+      "expected": 54560,
+      "obtained": 54560.0,
+      "ok": true
+    },
+    {
+      "name": "le plan EV annonce moins qu'il ne livre",
+      "expected": true,
+      "obtained": true,
+      "ok": true
+    }
+  ],
+  "out_of_sample": {
+    "n_samples": null,
+    "mean_cost": null,
+    "violation_rate": null
+  },
+  "generated_by": "reference.py",
+  "date": "2026-12-18"
+}

@@ -1,0 +1,162 @@
+% =====================================================================
+% EXEMPLE de reference.tex — a imiter, pas a livrer.
+% Probleme GreenCrate, slides 6 a 8 du brief. Ce n'est pas une carte de
+% notre banque : c'est l'exemple du prof, dont la reponse est publiee,
+% donc le bon support pour montrer a quoi doit ressembler une reference.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+
+\title{P00 --- GreenCrate : formulation de r\'ef\'erence}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2cm}
+
+\section*{1. Lecture du probl\`eme}
+
+\textbf{Ligne du temps.} La g\'erante commande ses plateaux de semis le lundi ; la demande
+du samedi se r\'ev\`ele ensuite ; le vendredi, demande connue, elle compl\`ete chez le
+grossiste et brade au restaurant ce qui ne partira pas.
+
+Le lundi est donc le premier \'etage, le vendredi le second. L'objectif est une
+\textbf{maximisation} du profit esp\'er\'e : tous les signes et tous les ordres de
+grandeur ci-dessous suivent cette convention.
+
+\section*{2. Ensembles et indices}
+
+\[
+s \in S = \{1,2,3\} \quad\text{: les trois niveaux de demande observ\'es par le pass\'e.}
+\]
+
+\section*{3. Param\`etres}
+
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Symbole & Signification & Valeur \\
+\midrule
+$c$      & co\^ut d'un plateau, command\'e le lundi        & 2,10 EUR \\
+$r$      & prix de vente d'une barquette                   & 6,00 EUR \\
+$w$      & prix d'achat chez le grossiste, le vendredi     & 4,80 EUR \\
+$v$      & prix de reprise par le restaurant               & 0,60 EUR \\
+$d_s$    & demande du samedi dans le sc\'enario $s$        & 400 / 550 / 700 \\
+$p_s$    & probabilit\'e du sc\'enario $s$                 & 0,30 / 0,50 / 0,20 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Esp\'erance de la demande : $\sum_s p_s d_s = 535$ barquettes. Cette valeur ne sert
+qu'\`a construire le mod\`ele EV de la section 6, jamais le mod\`ele stochastique.
+
+\section*{4. Variables de premier \'etage}
+
+\[
+x \ge 0 \quad\text{: nombre de plateaux command\'es le lundi.}
+\]
+
+Une seule copie, non index\'ee par $s$ : la d\'ecision est prise avant l'observation.
+Un indice $s$ sur $x$ violerait la non-anticipativit\'e.
+
+\section*{5. Variables de second \'etage}
+
+\begin{align*}
+y_s &\ge 0 && \text{barquettes achet\'ees chez le grossiste dans le sc\'enario } s,\\
+z_s &\ge 0 && \text{barquettes c\'ed\'ees au restaurant dans le sc\'enario } s.
+\end{align*}
+
+Une copie par sc\'enario : les deux d\'ecisions sont prises une fois $d_s$ connue.
+
+\section*{6. Mod\`ele}
+
+\begin{align}
+\max_{x \ge 0}\quad & -c\,x + \sum_{s \in S} p_s\left(r\,d_s - w\,y_s + v\,z_s\right)\\
+\text{s.c.}\quad & x + y_s - z_s = d_s && \forall s \in S\\
+                 & y_s \ge 0,\quad z_s \ge 0 && \forall s \in S
+\end{align}
+
+Num\'eriquement :
+\[
+\max_{x \ge 0}\; -2{,}10\,x + \sum_{s} p_s\left(6\,d_s - 4{,}80\,y_s + 0{,}60\,z_s\right)
+\quad\text{s.c.}\quad x + y_s - z_s = d_s .
+\]
+
+\paragraph{Pourquoi une \'egalit\'e et non une in\'egalit\'e.} Toute la demande est servie,
+par les plateaux ou par le grossiste, et tout l'exc\'edent part au restaurant : rien ne
+dispara\^it. \'Ecrire $x + y_s \ge d_s$ et omettre $z_s$ ferait perdre la reprise \`a
+0,60 EUR  et d\'eplacerait l'optimum.
+
+\paragraph{Cons\'equence.} La recette $r\,d_s$ ne d\'epend pas de la d\'ecision. Elle
+pourrait sortir de l'optimisation ; on la conserve pour que la valeur optimale soit un
+profit comparable \`a la comptabilit\'e de l'exploitation.
+
+\section*{7. Propri\'et\'es}
+
+\paragraph{Recours fixe.} La matrice de recours est $W = \begin{pmatrix} 1 & -1\end{pmatrix}$,
+identique dans les trois sc\'enarios : seul le second membre $h_s = d_s$ est al\'eatoire.
+
+\paragraph{Recours complet.} Pour tout $x \ge 0$ et tout $d_s$, le couple
+$y_s = (d_s - x)^{+}$, $z_s = (x - d_s)^{+}$ est admissible, donc $Q(x,\xi) < \infty$
+partout. Le second \'etage ne peut jamais \^etre infaisable.
+
+\paragraph{Taille.} $1 + 2|S| = 7$ variables, $|S| = 3$ contraintes de bilan.
+
+\section*{8. Quantit\'es de v\'erification}
+
+\begin{align*}
+RP  &= \max_{x \ge 0}\ \mathbb{E}_s\!\left[\,\text{profit}(x, d_s)\,\right] && \text{le mod\`ele ci-dessus,}\\
+WS  &= \mathbb{E}_s\!\left[\ \max_{x \ge 0}\ \text{profit}(x, d_s)\ \right] && \text{une optimisation par sc\'enario,}\\
+EEV &= \mathbb{E}_s\!\left[\,\text{profit}(x_{EV}, d_s)\,\right],\quad
+       x_{EV} = \arg\max_{x} \text{profit}(x, \textstyle\sum_s p_s d_s).
+\end{align*}
+
+En maximisation : $EEV \le RP \le WS$, $\ \text{VSS} = RP - EEV$, $\ \text{EVPI} = WS - RP$.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Grandeur & D\'ecision & Valeur \\
+\midrule
+$RP$   & $x^\star = 550$ plateaux & 1\,938,00 EUR \\
+$EEV$  & $x_{EV} = 535$ plateaux  & 1\,916,40 EUR \\
+$WS$   & $400 / 550 / 700$        & 2\,086,50 EUR \\
+\midrule
+VSS    &                          & 21,60 EUR \\
+EVPI   &                          & 148,50 EUR \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{9. Contr\^oles}
+
+\paragraph{(a) Recalcul \`a la main de $RP$ en $x = 550$.}
+Sc\'enario 1 : $z_1 = 150$, apport $+0{,}60 \times 150 = +90$. Sc\'enario 2 : rien.
+Sc\'enario 3 : $y_3 = 150$, apport $-4{,}80 \times 150 = -720$. Esp\'erance de ces
+termes : $0{,}3(90) + 0{,}5(0) + 0{,}2(-720) = -117$. Avec
+$-2{,}10 \times 550 = -1\,155$ et $6 \times 535 = 3\,210$, on obtient
+$-1\,155 + 3\,210 - 117 = 1\,938$. \textbf{Conforme.}
+
+\paragraph{(b) Recalcul \`a la main de $WS$.} Avec information parfaite, $x = d_s$ :
+ni achat ni reprise, et le profit vaut $(r - c)\,d_s = 3{,}90\,d_s$. Donc
+$WS = 3{,}90 \times 535 = 2\,086{,}50$. \textbf{Conforme.}
+
+\paragraph{(c) Ordre.} $1\,916{,}40 \le 1\,938{,}00 \le 2\,086{,}50$. \textbf{Conforme.}
+
+\paragraph{(d) Cas limite.} Si $v$ passe de 0,60 \`a $c = 2{,}10$, l'invendu ne co\^ute
+plus rien et la commande optimale doit monter au maximum de la demande, soit 700.
+
+\paragraph{(e) Cas limite.} Si $w$ tombe en dessous de $c$, le grossiste devient moins
+cher que le semis et la commande optimale doit tomber \`a 0.
+
+\section*{10. Remarque de mod\'elisation}
+
+$x_{EV} = 535$ est la commande que produit un mod\`ele construit sur la demande moyenne.
+Elle co\^ute 21,60 EUR  de profit esp\'er\'e, soit 1,1 \% : un \'ecart faible, alors que
+le mod\`ele sous-jacent est faux (code E1). C'est l'argument central du brief --- un
+regret faible ne vaut pas un mod\`ele correct, et c'est pourquoi le score structurel
+compte autant que l'\'ecart objectif.
+
+\end{document}

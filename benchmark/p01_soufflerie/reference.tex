@@ -1,0 +1,163 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+
+\title{P01 --- Creneaux de soufflerie}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2cm}
+
+\section*{1. Lecture du probleme}
+
+\paragraph{Ligne du temps.} La directrice reserve ses creneaux au debut du trimestre, sans savoir quels programmes
+clients seront confirmes ; la charge reelle se revele ensuite ; le trimestre commence, et
+elle peut alors reaffecter des creneaux transoniques vers des essais subsoniques,
+sous-traiter ce qui ne passe pas, et rendre ce qui ne sert pas.
+
+\paragraph{Sens.} Il s'agit d'une \textbf{minimisation}. En minimisation :
+$WS \le RP \le EEV$, VSS $= EEV - RP$, EVPI $= RP - WS$.
+
+\section*{2. Ensembles et indices}
+
+\[ s \in S = \{1,2,3,4\} \quad\text{: les quatre scenarios de l'enonce.} \]
+
+\section*{3. Parametres}
+
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Symbole & Signification & Valeur \\
+\midrule
+$c_1,c_2$ & cout d'un creneau reserve, subsonique / transonique & 1 800 / 2 600 EUR \\
+$e_1,e_2$ & sous-traitance en urgence, subsonique / transonique & 4 200 / 5 600 EUR \\
+$a_1,a_2$ & remboursement d'un creneau rendu & 600 / 900 EUR \\
+$d^1_s,d^2_s$ & essais demandes dans le scenario $s$ & voir data.csv \\
+$p_s$ & probabilite du scenario $s$ & 0,30 / 0,20 / 0,20 / 0,30 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Demandes moyennes : 15 essais subsoniques, 8 transoniques.
+
+\section*{4. Variables de premier etage}
+
+\begin{align*}
+x_1 &\in \mathbb{Z}_+ && \text{creneaux subsoniques reserves aupres de l'exploitant,}\\
+x_2 &\in \mathbb{Z}_+ && \text{creneaux transoniques reserves aupres de l'exploitant.}
+\end{align*}
+
+Reserves en debut de trimestre, avant de savoir quels programmes seront confirmes, donc
+non indexes par le scenario. L'integralite est reelle ici et non un simple confort : un
+creneau ne se decoupe pas, et l'optimum continu ne tombe pas sur un entier.
+
+\paragraph{A ne pas confondre.} La reservation se fait aupres de l'\emph{exploitant} des
+souffleries. Le laboratoire partenaire, lui, n'intervient qu'au second etage, en urgence :
+ce sont deux acteurs et deux instants differents.
+
+\section*{5. Variables de second etage}
+
+\begin{align*}
+c_s &\ge 0 && \text{creneaux transoniques reaffectes a des essais subsoniques,}\\
+v^1_s,\ v^2_s &\ge 0 && \text{essais sous-traites, subsoniques puis transoniques,}\\
+r^1_s,\ r^2_s &\ge 0 && \text{creneaux rendus a l'exploitant, par type.}
+\end{align*}
+
+Cinq variables par scenario, toutes decidees une fois la charge connue.
+
+\paragraph{Convention de notation.} Le type est en exposant, le scenario en indice. La
+lettre $s$ designe le scenario et rien d'autre dans tout le document.
+
+\paragraph{La substitution est a sens unique.} Un creneau transonique peut accueillir un
+essai subsonique ; l'inverse est impossible. Il n'existe donc qu'une variable de
+reaffectation, $c_s$, et non deux.
+
+\section*{6. Modele}
+
+\begin{align}
+\min_{x_1, x_2 \in \mathbb{Z}_+}\quad & 1800\,x_1 + 2600\,x_2
+  + \sum_{s \in S} p_s\left(4200\,v^1_s + 5600\,v^2_s - 600\,r^1_s - 900\,r^2_s\right)\\
+\text{s.c.}\quad & x_1 + c_s = d^1_s - v^1_s + r^1_s && \forall s \in S\\
+& x_2 - c_s = d^2_s - v^2_s + r^2_s && \forall s \in S\\
+& c_s \le x_2 && \forall s \in S\\
+& c_s,\ v^1_s,\ v^2_s,\ r^1_s,\ r^2_s \ge 0 && \forall s \in S
+\end{align}
+
+\paragraph{Lecture des deux bilans.} Chacun dit : capacite disponible = essais passes en
+interne + creneaux rendus. Au subsonique, la capacite disponible est $x_1 + c_s$, car la
+reaffectation \emph{ajoute} de la capacite ; au transonique elle vaut $x_2 - c_s$, car
+elle lui en \emph{retire}. Ce couple de signes opposes porte tout le couplage du probleme.
+
+\paragraph{La borne $c_s \le x_2$.} Sans elle, rien n'interdirait formellement de
+reaffecter plus de creneaux transoniques qu'il n'en a ete reserve. Le co\^ut
+l'emp\^echerait en pratique ; la formulation doit l'interdire en droit.
+
+\paragraph{Pourquoi $c_s$ n'appara\^it pas dans l'objectif.} La reaffectation ne co\^ute
+rien au guichet. Elle n'est pas gratuite pour autant : chaque creneau reaffecte retire de
+la capacite transonique et pousse un essai vers la sous-traitance a 5 600 EUR. Son co\^ut
+est entierement indirect, porte par la contrainte et non par l'objectif.
+
+\paragraph{Pas de recette dans ce probleme.} Les clients paient leurs essais quoi qu'il
+arrive. On minimise donc une depense diminuee des remboursements, et non un profit.
+
+\section*{7. Proprietes}
+
+\paragraph{Recours fixe.} Oui. Les coefficients devant $c_s$, $v^1_s$, $v^2_s$,
+$r^1_s$, $r^2_s$ sont les memes dans les quatre scenarios ; seuls les seconds membres
+$d^1_s$ et $d^2_s$ varient.
+
+\paragraph{Recours complet.} Oui. Le cas le plus defavorable est
+$x_1 = x_2 = 0$ : on prend alors $c_s = 0$, $r^1_s = r^2_s = 0$ et l'on sous-traite tout,
+$v^1_s = d^1_s$, $v^2_s = d^2_s$. Les deux bilans donnent $0 = 0$, la borne est
+satisfaite. La solution est ruineuse, mais la completude ne demande que l'existence.
+
+\paragraph{Le critere general.} Des qu'une soupape non plafonnee existe --- ici la
+sous-traitance --- le recours est complet. Il cesse de l'\^etre quand l'enonce ne laisse
+aucune issue, comme dans la carte 05 ou le lait doit imperativement arriver a l'usine.
+
+\paragraph{Taille.} $2 + 5|S|$ variables et $3|S|$ contraintes, soit
+\textbf{22 variables et 12 contraintes} avec $|S| = 4$. Deux variables entieres
+seulement, celles du premier etage.
+
+\section*{8. Quantites de verification}
+
+\begin{align*}
+RP  &= \min_{x}\ \mathbb{E}_s\!\left[\,f(x, \xi_s)\,\right] && \text{le modele de la section 6,}\\
+WS  &= \mathbb{E}_s\!\left[\ \min_{x}\ f(x, \xi_s)\ \right] && \text{une optimisation par scenario,}\\
+EEV &= \mathbb{E}_s\!\left[\,f(x_{EV}, \xi_s)\,\right],\quad
+       x_{EV} = \operatorname*{arg\,min}_{x} f(x, \bar{\xi}).
+\end{align*}
+
+\begin{center}\begin{tabular}{lrr}\toprule
+Grandeur & Decision & Valeur \\ \midrule
+$RP$ & $(14, 10)$ & 54 560 EUR \\
+$EEV$ & $(15, 8)$ & 56 580 EUR \\
+$WS$ & par scenario & 47 800 EUR \\ \midrule
+VSS & & 2 020 EUR \\ EVPI & & 6 760 EUR \\ \bottomrule
+\end{tabular}\end{center}
+
+Valeurs calculees et verifiees : ton modele doit les retrouver.
+
+\section*{9. Controles}
+
+\paragraph{(a)} Ordre $WS \le RP \le EEV$.
+
+\paragraph{(b)} Recalcul a la main du scenario $(18,10)$ a la decision $(14,10)$.
+
+\paragraph{(c)} Cas limite : sous-traitance tres chere, la decision doit tendre vers la couverture du pire scenario.
+
+\paragraph{(d)} Verifier que la substitution ne joue QUE du transonique vers le subsonique.
+
+\section*{10. Remarque de modelisation}
+
+La substitution ne va que dans un sens, et c'est elle qui fait tout. Un creneau
+transonique vaut plus qu'un creneau subsonique non pas pour sa capacite, mais pour sa
+souplesse : il couvre les deux usages. La solution stochastique reserve donc
+\emph{moins} de subsonique et \emph{plus} de transonique que la solution construite sur
+les demandes moyennes, $(14,10)$ contre $(15,8)$, ce qu'aucune intuition ne donne sans
+modeliser. La decision moyenne coute 2 020 EUR de plus par trimestre, soit 3,7 pour cent,
+et releve du code E1.
+
+\end{document}

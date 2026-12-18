@@ -1,0 +1,36 @@
+{
+  "problem": "P06",
+  "llm": "DeepSeek-flash",
+  "strategy": "A",
+  "run": 1,
+  "executes": null,
+  "reported_objective": 25.2,
+  "decision": {
+    "bikes_left": 28
+  },
+  "structure": {
+    "contrainte_probabilite": false,
+    "bon_sens_du_quantile": false,
+    "pas_de_second_etage": false,
+    "entier_borne": false
+  },
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "Integer chance-constrained inventory/service-level optimization",
+  "_hypotheses": [
+    "The 30 recorded morning departure counts are treated as equally likely scenarios for the long-run demand distribution.",
+    "A user encounters an empty rack only when departures/demand strictly exceeds the number of bikes left.",
+    "The objective is to minimize daily cost at 0.90 EUR per bike left while satisfying the 10% service-level constraint.",
+    "Demand is independent across days and morning returns are ignored.",
+    "The 34-dock capacity is not binding."
+  ],
+  "_parse": "ok",
+  "_duree_s": 67.8,
+  "_tokens": {
+    "prompt": 444,
+    "completion": 13272
+  },
+  "_brut": "brut/DeepSeek-flash_P06_A_1.json",
+  "_code": null
+}

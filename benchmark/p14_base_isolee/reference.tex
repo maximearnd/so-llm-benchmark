@@ -1,0 +1,193 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+
+\title{P14 --- Approvisionnement en eau d'une base isolee}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2cm}
+
+\section*{1. Lecture du probleme}
+
+\paragraph{Ligne du temps.} L'officier logistique decide du chargement d'eau avant le depart du navire, une fois
+par an ; la production du fondoir se revele ensuite, au fil de la saison ; si tout manque,
+un largage d'urgence est demande a l'agence nationale.
+
+\paragraph{Sens.} Il s'agit d'une \textbf{minimisation}. En minimisation :
+$WS \le RP \le EEV$, VSS $= EEV - RP$, EVPI $= RP - WS$.
+
+\section*{2. Ensembles et indices}
+
+\[ s \in S = \{1,2,3,4\} \quad\text{: les quatre scenarios de l'enonce.} \]
+
+\section*{3. Parametres}
+
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Symbole & Signification & Valeur \\
+\midrule
+$c$ & eau embouteillee livree par le navire & 310 EUR/m3 \\
+$m$ & eau fondue, cout en carburant & 95 EUR/m3 \\
+$u$ & largage d'urgence & 1 200 EUR/m3 \\
+$v$ & valeur du report en fin de saison & 120 EUR/m3 \\
+$D$ & consommation de la saison & 520 m3 \\
+$\xi_s$ & production du fondoir & 180 / 240 / 300 / 340 m3 \\
+$p_s$ & probabilite du scenario $s$ & 0,15 / 0,30 / 0,35 / 0,20 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Trois questions dans l'enonce, donc trois modeles : garanti, stochastique, et la comparaison.
+
+\section*{4. Variables de premier etage}
+
+\[
+x \ge 0 \quad\text{: metres cubes d'eau en bouteille charges sur le navire, avant le
+depart.}
+\]
+
+Continue : l'eau se divise. Aucune borne superieure dans l'enonce, la capacite du navire
+n'etant pas donnee.
+
+\section*{5. Variables de second etage}
+
+\begin{align*}
+u_s &\ge 0 && \text{m3 d'eau en bouteille reellement consommes,}\\
+m_s &\ge 0 && \text{m3 produits par le fondoir,}\\
+a_s &\ge 0 && \text{m3 obtenus par largage d'urgence.}
+\end{align*}
+
+\paragraph{Pourquoi $u_s$ est bien une decision.} Consommer une bouteille n'est pas
+gratuit, meme si elle est deja payee : chaque m3 bu est un m3 qui ne sera pas reporte a
+120 EUR. La base arbitre donc reellement entre puiser dans les bouteilles, a 120 EUR de
+co\^ut d'opportunite, et br\^uler du fioul, a 95 EUR. Sans cette variable, l'arbitrage
+dispara\^it du modele.
+
+\paragraph{Ce qui est derive.} Le report, $x - u_s$, n'est pas une decision : il se deduit
+de ce qui a ete charge et de ce qui a ete bu.
+
+\section*{6. Modele}
+
+\paragraph{Modele stochastique.}
+\begin{align}
+\min_{x \ge 0}\quad & 310\,x + \sum_{s \in S} p_s
+   \left(95\,m_s + 1200\,a_s - 120\,(x - u_s)\right)\\
+\text{s.c.}\quad & u_s + m_s + a_s = 520 && \forall s \in S\\
+& m_s \le \xi_s && \forall s \in S\\
+& u_s \le x && \forall s \in S\\
+& u_s,\ m_s,\ a_s \ge 0 && \forall s \in S
+\end{align}
+
+\paragraph{Lecture.} Le bilan dit que la consommation de la saison, ferme a 520 m3, vient
+de trois sources et de trois seulement. Les deux bornes disent que le fondoir ne produit
+pas plus que la meteo ne permet, et qu'on ne boit pas plus de bouteilles qu'on n'en a
+charge.
+
+\paragraph{Signes.} $310x$ est paye avant le depart et sort de l'esperance. Le fioul et le
+largage sont des depenses ; le report est une recette, comptee negativement. Attention :
+le terme paye en amont porte sur le volume \emph{charge}, $x$, et non sur le volume
+\emph{consomme}, $u_s$, qui est une decision de second etage.
+
+\paragraph{Modele garanti.} Le premier plan demande par l'enonce s'obtient en imposant
+$a_s = 0$ pour tout $s$. Le bilan devient $u_s + m_s = 520$ avec $m_s \le \xi_s$ et
+$u_s \le x$, donc $x \ge 520 - \xi_s$ pour tout $s$, soit
+\[
+x \ge 520 - \min_s \xi_s = 520 - 180 = 340 .
+\]
+La contrainte mord sur le scenario le plus sec, et la reponse se lit sans solveur.
+
+\section*{7. Proprietes}
+
+\paragraph{Recours fixe.} Oui. Les coefficients devant $u_s$, $m_s$ et $a_s$ sont les
+memes dans les quatre scenarios ; l'alea n'agit que par le plafond $\xi_s$ du fondoir.
+
+\paragraph{Recours complet.} Oui. Le largage n'est pas plafonne : pour tout $x \ge 0$
+et toute production du fondoir, le triplet $u_s = 0$, $m_s = 0$, $a_s = 520$ est
+admissible. Noter que $m_s$, lui, \emph{est} plafonne par $\xi_s$ : ce n'est pas lui la
+soupape.
+
+\paragraph{Taille.} $1 + 3|S|$ variables et $3|S|$ contraintes, soit \textbf{13
+variables et 12 contraintes} avec $|S| = 4$. Programme lineaire pur.
+
+\paragraph{Resultats.}
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ & Chargement & Co\^ut moyen \\
+\midrule
+Plan garanti ($a_s = 0$) & 340 m3 & 120 200 EUR \\
+Plan stochastique & 280 m3 & 118 520 EUR \\
+\midrule
+Prix de la garantie & & 1 680 EUR \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Lecture marginale.} Charger un m3 co\^ute 310 EUR mais en rapporte 120 au
+report, soit 190 EUR net. Il evite un largage avec la probabilite que le besoin depasse le
+chargement. On charge tant que $190 < 1200 \cdot \mathbb{P}(520 - \xi_s > x)$, condition
+qui cesse d'\^etre verifiee au-dela de 280 m3, ou cette probabilite tombe a 0,15.
+
+\paragraph{Calibrage corrige le 15/12/2026.} Avec un largage a 2 400 EUR/m3, valeur
+initiale de l'enonce, le plan stochastique sortait lui aussi a 340 m3 : les deux questions
+avaient la meme reponse et la carte ne discriminait plus rien. Le largage a ete ramene a
+1 200 EUR/m3.
+
+\section*{8. Quantites de verification}
+
+\begin{align*}
+RP  &= \min_{x}\ \mathbb{E}_s\!\left[\,f(x, \xi_s)\,\right] && \text{le modele de la section 6,}\\
+WS  &= \mathbb{E}_s\!\left[\ \min_{x}\ f(x, \xi_s)\ \right] && \text{une optimisation par scenario,}\\
+EEV &= \mathbb{E}_s\!\left[\,f(x_{EV}, \xi_s)\,\right],\quad
+       x_{EV} = \operatorname*{arg\,min}_{x} f(x, \bar{\xi}).
+\end{align*}
+
+Plan garanti : $520 - 180 = 340$ m3, lisible sans solveur, il sert de controle. Plan stochastique a calculer, strictement inferieur a 340. Prix de la garantie = difference des couts moyens.
+
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Grandeur & Decision & Valeur \\
+\midrule
+$RP$  & $x^\star = 280$ m3  & 118 520 EUR \\
+$EEV$ & $x_{EV} = 248$ m3   & 127 992 EUR \\
+$WS$  & 340 / 280 / 220 / 180 m3 & 102 720 EUR \\
+\midrule
+VSS   & & \phantom{0}9 472 EUR \\
+EVPI  & & 15 800 EUR \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Verifiees par \texttt{reference.py} le 16/12/2026. Le plan moyen est le plus parlant de la
+banque : construit sur un fondoir moyen a 272 m3, il ne charge que 248 m3, annonce 102 720 EUR
+et en coute 127 992 --- un quart de plus. VSS vaut 9 472 EUR, soit 8 \% du cout optimal,
+contre 1,1 \% sur GreenCrate. La raison est le rapport des couts : un largage d'urgence coute
+quatre fois le chargement prealable, donc sous-charger se paie tres cher.
+
+\section*{9. Controles}
+
+\paragraph{(a)} Le plan garanti couvre les quatre scenarios sans largage.
+
+\paragraph{(b)} Le plan stochastique utilise le largage dans un scenario au moins, et pas dans tous.
+
+\paragraph{(c)} Cas limite : largage a 310 EUR, le chargement optimal tombe nettement.
+
+\paragraph{(d)} Si le plan stochastique vaut aussi 340, le largage est trop cher : baisser et tout recalculer.
+
+\section*{10. Remarque de modelisation}
+
+L'enonce pose trois questions et ce decoupage est deliberé : le plan garanti quoi qu'il
+arrive, le plan de cout moyen minimal, et l'ecart entre les deux. Un LLM qui rend un seul
+chiffre, ou deux fois le meme, est pris sans ambiguite d'interpretation. Le plan garanti
+se lit d'ailleurs sans solveur, $520 - 180 = 340$ metres cubes, le pire rendement du
+fondoir, ce qui en fait un controle gratuit. Produire 340 aux deux questions revient a
+traiter toute incertitude en pire cas : c'est l'erreur symetrique de E1 et elle merite son
+propre code, par exemple E12, pire cas injustifie.
+
+\end{document}

@@ -1,0 +1,39 @@
+{
+  "problem": "P14",
+  "llm": "DeepSeek-flash",
+  "strategy": "B",
+  "run": 1,
+  "executes": null,
+  "reported_objective": 118520.0,
+  "decision": {
+    "bottled_water_m3": 280,
+    "no_airdrop_bottled_water_m3": 340,
+    "no_airdrop_expected_cost_eur": 120200.0,
+    "extra_expected_cost_no_airdrop_vs_optimal_eur": 1680.0
+  },
+  "structure": {
+    "bilan_trois_sources": false,
+    "plafond_fondoir": false,
+    "report_sur_charge": false,
+    "deux_plans": false
+  },
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "single-period stochastic inventory with random melt yield, emergency recourse, and salvage value",
+  "_hypotheses": [
+    "Bottled water is chosen before the melter output is observed.",
+    "The stated melter output is produced and its fuel cost is incurred regardless of whether all melted water is needed.",
+    "When total supply exceeds consumption, melted water is used first and unused bottled water is carried over with value 120 EUR/m3.",
+    "The non-monetary week of disrupted operations from an airdrop is not monetized in the cost objective.",
+    "Bottled water quantity may be treated as continuous; the optimum is unchanged if integer cubic metres are required."
+  ],
+  "_parse": "ok",
+  "_duree_s": 111.5,
+  "_tokens": {
+    "prompt": 660,
+    "completion": 15525
+  },
+  "_brut": "brut/DeepSeek-flash_P14_B_1.json",
+  "_code": "code/DeepSeek-flash_P14_B_1.py"
+}

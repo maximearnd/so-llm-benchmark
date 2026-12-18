@@ -1,0 +1,50 @@
+{
+  "id": "P14",
+  "sense": "min",
+  "solver": "RSOME 1.3.1 / scipy linprog",
+  "runtime_s": null,
+  "first_stage_decision": {
+    "chargement_m3": 280.0,
+    "chargement_plan_garanti_m3": 340.0
+  },
+  "objective": {
+    "RP": 118520.0,
+    "WS": 102720.0,
+    "EEV": 127992.0,
+    "EVPI": 15800.0,
+    "VSS": 9472.0
+  },
+  "checks": [
+    {
+      "name": "ordre WS <= RP <= EEV",
+      "expected": true,
+      "obtained": true,
+      "ok": true
+    },
+    {
+      "name": "plan garanti a 340 m3",
+      "expected": 340,
+      "obtained": 340.0,
+      "ok": true
+    },
+    {
+      "name": "plan stochastique strictement sous le plan garanti",
+      "expected": true,
+      "obtained": true,
+      "ok": true
+    },
+    {
+      "name": "prix de la garantie",
+      "expected": 1680,
+      "obtained": 1680.0,
+      "ok": true
+    }
+  ],
+  "out_of_sample": {
+    "n_samples": null,
+    "mean_cost": null,
+    "violation_rate": null
+  },
+  "generated_by": "reference.py",
+  "date": "2026-12-18"
+}

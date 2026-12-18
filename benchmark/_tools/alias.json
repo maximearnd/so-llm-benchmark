@@ -1,0 +1,143 @@
+{
+  "_doc": "Correspondance entre les noms de decision rendus par les LLM et les arguments de evaluer() dans chaque reference.py. Un LLM nomme ses variables comme il veut ; cette table rend le depouillement mecanique au lieu de reposer sur ton jugement. Chaque entree vaut soit un nom canonique, soit un objet {cible, ajouter} quand une conversion est necessaire. Les cles listees dans _ignorer sont des grandeurs annexes rendues en plus de la decision, et non la decision elle-meme. A completer au fil des campagnes : score.py signale tout nom inconnu.",
+  "P01": {
+    "subsonic_slots": "creneaux_subsonique",
+    "transonic_slots": "creneaux_transonique",
+    "slots_subsonic": "creneaux_subsonique",
+    "slots_transonic": "creneaux_transonique"
+  },
+  "P02": {
+    "teams": "equipes",
+    "teams_committed": "equipes",
+    "volunteer_teams": "equipes"
+  },
+  "P03": {
+    "spare_arms_ordered": "bras_en_stock",
+    "spare_arms_to_order": "bras_en_stock",
+    "spares": "bras_en_stock",
+    "spare_arms": "bras_en_stock"
+  },
+  "P04": {
+    "dairy_hectares": "ha_lait",
+    "dairy_cows": "ha_lait",
+    "dairy": "ha_lait",
+    "beef_hectares": "ha_boeuf",
+    "beef_steers": "ha_boeuf",
+    "beef": "ha_boeuf",
+    "sheep_hectares": "ha_agneau",
+    "lambs": "ha_agneau",
+    "sheep": "ha_agneau"
+  },
+  "P05": {
+    "northern_run": "capacite_R1",
+    "hill_run": "capacite_R2",
+    "valley_run": "capacite_R3",
+    "trunk_run": "capacite_R4",
+    "R1": "capacite_R1",
+    "R2": "capacite_R2",
+    "R3": "capacite_R3",
+    "R4": "capacite_R4"
+  },
+  "P06": {
+    "bikes_left": "velos",
+    "bikes_left_per_night": "velos",
+    "bikes": "velos"
+  },
+  "P07": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D",
+    "hospital_A": "A",
+    "hospital_B": "B",
+    "hospital_C": "C",
+    "hospital_D": "D",
+    "packs_A": "A",
+    "packs_B": "B",
+    "packs_C": "C",
+    "packs_D": "D"
+  },
+  "P08": {
+    "shuttles": "navettes",
+    "shuttles_chartered": "navettes"
+  },
+  "P09": {
+    "forward_blocks": "blocs_forward",
+    "blocks": "blocs_forward",
+    "forward_blocks_cvar": "blocs_forward",
+    "_ignorer": [
+      "forward_blocks_expected_cost",
+      "blocks_expected"
+    ]
+  },
+  "P10": {
+    "city_centre_km_inspected": "centre",
+    "city_centre_km": "centre",
+    "centre_km": "centre",
+    "city_centre": "centre",
+    "industrial_zone_km_inspected": "industriel",
+    "industrial_zone_km": "industriel",
+    "industrial_km": "industriel",
+    "industrial_zone": "industriel",
+    "residential_outskirts_km_inspected": "peripherie",
+    "residential_outskirts_km": "peripherie",
+    "outskirts_km": "peripherie",
+    "residential_outskirts": "peripherie",
+    "_ignorer": [
+      "city_centre_budget_eur",
+      "industrial_zone_budget_eur",
+      "residential_outskirts_budget_eur",
+      "total_inspection_budget_eur",
+      "city_centre_spend_EUR",
+      "industrial_zone_spend_EUR",
+      "residential_outskirts_spend_EUR"
+    ]
+  },
+  "P11": {
+    "spares_for_worst_5pct": "rechanges",
+    "worst_5pct_optimal_spares": "rechanges",
+    "spares_cvar": "rechanges",
+    "_ignorer": [
+      "spares_for_expected_cost",
+      "average_cost_optimal_spares",
+      "spares_expected"
+    ]
+  },
+  "P12": {
+    "tickets_on_sale": {
+      "cible": "billets_surbookes",
+      "ajouter": -312
+    },
+    "tickets_sold": {
+      "cible": "billets_surbookes",
+      "ajouter": -312
+    },
+    "overbooking": "billets_surbookes",
+    "extra_tickets": "billets_surbookes"
+  },
+  "P13": {
+    "batch_size": "taille_de_lot",
+    "samples_per_batch": "taille_de_lot",
+    "pool_size": "taille_de_lot",
+    "k": "taille_de_lot"
+  },
+  "P14": {
+    "bottled_water_m3": "chargement_m3",
+    "optimal_bottled_water_m3": "chargement_m3",
+    "_ignorer": [
+      "no_airdrop_bottled_water_m3",
+      "no_airdrop_expected_cost_eur",
+      "extra_expected_cost_no_airdrop_vs_optimal_eur",
+      "guaranteed_bottled_water_m3"
+    ]
+  },
+  "P15": {
+    "rights_mwh": "MWh_reserves",
+    "rights_purchased_MWh": "MWh_reserves",
+    "rights": "MWh_reserves",
+    "_ignorer": [
+      "evpi_eur",
+      "value_of_perfect_information_eur"
+    ]
+  }
+}

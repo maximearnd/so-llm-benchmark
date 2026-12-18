@@ -1,0 +1,30 @@
+id: P02
+title: "Volunteer teams for a city festival"
+model_class: "two-stage"
+subtype: "MILP"
+origin: "original"
+source: ""
+author: ""
+date: ""
+language: "en"
+status: "draft"
+
+difficulty: "medium"
+pitfalls: >
+  Le premier etage est entier : une equipe est indivisible. L'arrondi de la relaxation
+  continue n'est pas forcement la solution entiere. Piege d'unites en plus : une equipe
+  est huit personnes, mais la couverture est donnee par personne.
+target_error_codes: [E4, E10, E11]
+memorisation_risk: "low"
+notes: >
+  AMBIGUITE TRANCHEE le 15/12/2026 : la couverture est PAR PERSONNE, 75 visiteurs chacun,
+  equipe de huit comprise. L'enonce a ete reecrit pour le dire sans equivoque.
+  CALIBRAGE CORRIGE le meme jour : le coût d'une equipe passe de 140 EUR au total a
+  140 EUR par personne, soit 1 120 EUR l'equipe. Avec l'ancienne valeur l'optimum
+  stochastique valait 70 equipes, c'est-a-dire le maximum jamais necessaire : un
+  raisonnement en pire cas trouvait la bonne reponse sans modeliser, ce qui recompensait
+  l'erreur que la carte 14 sert a punir. A 1 120 EUR, l'optimum tombe a 50, ni la moyenne
+  (55) ni le pire cas (70).
+  Note ancienne : A calibrer en ecrivant reference.py : verifier que l'arrondi de la relaxation differe
+  de l'optimum entier. Sinon, deplacer la donation de 90 EUR jusqu'a ce que ce soit
+  vrai, puis recalculer toutes les references.

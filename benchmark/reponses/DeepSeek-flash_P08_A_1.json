@@ -1,0 +1,36 @@
+{
+  "problem": "P08",
+  "llm": "DeepSeek-flash",
+  "strategy": "A",
+  "run": 1,
+  "executes": null,
+  "reported_objective": 5436.3545645463,
+  "decision": {
+    "shuttles": 10
+  },
+  "structure": {
+    "somme_ponderee": false,
+    "loi_exacte": false,
+    "contrainte_et_non_cout": false,
+    "navettes_entieres": false
+  },
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "chance-constrained stochastic integer programming",
+  "_hypotheses": [
+    "Each shuttle provides 88 passenger spaces in the evening peak (22 passengers per rotation x 4 rotations).",
+    "Flight on-time events are independent with probability 0.7.",
+    "Passengers on late flights require no evening-peak shuttle capacity.",
+    "If demand exceeds shuttle capacity, all excess passengers are transported by taxi at 26 EUR each.",
+    "The objective is to minimize expected total cost (shuttle charter cost plus expected taxi reimbursement) subject to the 95% no-taxi chance constraint."
+  ],
+  "_parse": "ok",
+  "_duree_s": 64.2,
+  "_tokens": {
+    "prompt": 409,
+    "completion": 10302
+  },
+  "_brut": "brut/DeepSeek-flash_P08_A_1.json",
+  "_code": null
+}

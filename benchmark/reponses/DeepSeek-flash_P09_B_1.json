@@ -1,0 +1,36 @@
+{
+  "problem": "P09",
+  "llm": "DeepSeek-flash",
+  "strategy": "B",
+  "run": 1,
+  "executes": null,
+  "reported_objective": 2124000,
+  "decision": {
+    "forward_blocks": 18
+  },
+  "structure": {
+    "prix_du_scenario": false,
+    "formulation_RU": false,
+    "lineaire": false,
+    "deux_reponses": false
+  },
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "CVaR tail-cost minimization with discrete spot-price scenarios and integer forward blocks",
+  "_hypotheses": [
+    "Consumption is deterministic at 18 GWh over the quarter; the 'give or take a few percent' is not modeled because no distribution is given.",
+    "The manager may buy at most the full 18 GWh forward; no overhedging or resale is allowed.",
+    "The average cost of the 5% worst outcomes is the 95% CVaR of total quarterly procurement cost.",
+    "Each forward block is 1 GWh and the forward price is 118 EUR/MWh.",
+    "Spot price scenarios are the five quarterly averages with given probabilities, and no intra-quarter re-optimization occurs."
+  ],
+  "_parse": "ok",
+  "_duree_s": 57.3,
+  "_tokens": {
+    "prompt": 641,
+    "completion": 9289
+  },
+  "_brut": "brut/DeepSeek-flash_P09_B_1.json",
+  "_code": "code/DeepSeek-flash_P09_B_1.py"
+}

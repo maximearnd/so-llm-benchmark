@@ -1,0 +1,28 @@
+{
+  "id": "P<NN>",
+  "solver": "",
+  "runtime_s": null,
+
+  "first_stage_decision": {},
+  "objective": {
+    "RP": null,
+    "WS": null,
+    "EEV": null,
+    "EVPI": null,
+    "VSS": null
+  },
+
+  "checks": [
+    {"name": "ordre WS <= RP <= EEV", "expected": true, "obtained": null, "ok": false},
+    {"name": "", "expected": null, "obtained": null, "ok": false}
+  ],
+
+  "out_of_sample": {
+    "n_samples": null,
+    "mean_cost": null,
+    "violation_rate": null
+  },
+
+  "generated_by": "reference.py",
+  "date": ""
+}

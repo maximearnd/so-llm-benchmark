@@ -1,0 +1,49 @@
+{
+  "id": "P15",
+  "sense": "min",
+  "solver": "RSOME 1.3.1 / scipy linprog",
+  "runtime_s": null,
+  "first_stage_decision": {
+    "MWh_reserves": 600.0
+  },
+  "objective": {
+    "RP": 16000.0,
+    "WS": 16000.0,
+    "EEV": 16000.0,
+    "EVPI": 0.0,
+    "VSS": 0.0
+  },
+  "checks": [
+    {
+      "name": "ordre WS <= RP <= EEV",
+      "expected": true,
+      "obtained": true,
+      "ok": true
+    },
+    {
+      "name": "EVPI nul",
+      "expected": 0.0,
+      "obtained": 0.0,
+      "ok": true
+    },
+    {
+      "name": "VSS nul",
+      "expected": 0.0,
+      "obtained": 0.0,
+      "ok": true
+    },
+    {
+      "name": "reservation saturee a la borne",
+      "expected": 600.0,
+      "obtained": 600.0,
+      "ok": true
+    }
+  ],
+  "out_of_sample": {
+    "n_samples": null,
+    "mean_cost": null,
+    "violation_rate": null
+  },
+  "generated_by": "reference.py",
+  "date": "2026-12-18"
+}

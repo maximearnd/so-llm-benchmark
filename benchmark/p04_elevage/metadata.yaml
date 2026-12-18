@@ -1,0 +1,34 @@
+id: P04
+title: "Herd and grassland plan for an upland livestock farm"
+model_class: "two-stage"
+subtype: "LP"
+origin: "adapted"
+source: >
+  Structure du probleme du fermier, Birge & Louveaux, Introduction to Stochastic
+  Programming, chapitre 1. Contexte d'elevage, trois ateliers, rendements, prix et
+  volumes entierement changes ; l'engagement cooperative remplace le besoin du betail,
+  et le palier de prix porte sur deux produits au lieu d'un.
+author: ""
+date: ""
+language: "en"
+status: "draft"
+
+difficulty: "medium"
+pitfalls: >
+  Le volume engage joue deux roles a la fois : au-dessus, le prix tombe au cours du
+  marche ; en dessous, il faut racheter plus cher pour honorer le contrat. Il faut donc
+  trois variables par produit engage — vente sous contrat, vente au marche, rachat.
+  Le troisieme atelier, le bœuf, n'a ni engagement ni palier.
+target_error_codes: [E8, E9, E11]
+memorisation_risk: "high"
+notes: >
+  Un des trois problemes d'origine manuel autorises, garde precisement pour cela : il
+  sert a mesurer l'ecart entre cas probablement memorise et cas inedit, resultat a
+  rapporter separement selon l'origine. Theme d'elevage choisi pour eloigner le decor
+  du texte d'origine : c'est la structure qu'on teste, pas la reconnaissance du contexte.
+
+correction_16_12_2026: >
+  EEV recalcule. Le premier passage a la main utilisait sigma_barre = 1,00, confondant le
+  scenario ordinaire avec l'esperance ; la vraie esperance vaut 0,9833. EEV passe de
+  389 739 a 387 974 EUR et VSS de 3 765 a 5 530 EUR. RP (393 504), WS (418 917) et EVPI
+  (25 413) sont confirmes au centime par reference.py.

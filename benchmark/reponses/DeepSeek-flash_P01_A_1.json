@@ -1,0 +1,38 @@
+{
+  "problem": "P01",
+  "llm": "DeepSeek-flash",
+  "strategy": "A",
+  "run": 1,
+  "executes": null,
+  "reported_objective": 54560,
+  "decision": {
+    "subsonic_slots": 14,
+    "transonic_slots": 10
+  },
+  "structure": {
+    "deux_variables_premier_etage": false,
+    "reaffectation_second_etage": false,
+    "signes_opposes": false,
+    "borne_reaffectation": false,
+    "pas_de_cout_reaffectation": false
+  },
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "two-stage stochastic integer program with substitutable capacity",
+  "_hypotheses": [
+    "The four demand patterns and their probabilities are exact.",
+    "Reserved slots, refunds, and subcontracting costs are linear and deterministic as stated.",
+    "After demand is known, slot usage is optimized separately for each scenario.",
+    "Slots and tests are integer-valued.",
+    "All monetary values are in EUR."
+  ],
+  "_parse": "ok",
+  "_duree_s": 83.9,
+  "_tokens": {
+    "prompt": 463,
+    "completion": 15838
+  },
+  "_brut": "brut/DeepSeek-flash_P01_A_1.json",
+  "_code": null
+}
