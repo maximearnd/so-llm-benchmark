@@ -55,6 +55,8 @@ Le brief complet : [docs/brief/SO_mini_challenge_slides_1.pdf](docs/brief/SO_min
 ## Démarrer
 
 ```bash
+git clone https://github.com/maximearnd/so-llm-benchmark.git
+cd so-llm-benchmark
 pip install -r requirements.txt
 
 # Recalculer la référence d'un problème
