@@ -1,0 +1,38 @@
+{
+  "_doc": "Compléments d'évaluation, lus par juge.py seulement (jamais par l'agent ni les contrôles). Rien ici ne modifie les fichiers de Thibault : tout est ajouté en mémoire au moment du jugement.",
+  "alias": {
+    "_doc": "Noms de décision absents de benchmark/_tools/alias.json, même format.",
+    "P14": {
+      "expected_cost_minimizing_bottled_water_m3": "chargement_m3",
+      "expected_cost_bottled_water_m3": "chargement_m3",
+      "_ignorer": [
+        "bottled_water_to_avoid_airdrop_m3"
+      ]
+    }
+  },
+  "objectifs_acceptes": {
+    "_doc": "Chiffrages légitimes en plus de benchmark/_tools/notation.json.",
+    "P14": {
+      "ecart_plan_garanti_moins_stochastique": 1680.0
+    }
+  },
+  "decisions_secondaires": {
+    "_doc": "Côté évaluation seulement (lu par juge.py, jamais par l'agent). score.py ne note qu'une décision par carte ; certaines cartes en demandent deux. Ici, la seconde : la clé du JSON rendu est reconnue par le motif (regex, insensible à la casse), et la valeur doit égaler 'attendu' à 'tolerance' près. Une décision secondaire absente compte comme fausse. P09 n'en a pas : l'énoncé ne pose que la question CVaR.",
+    "P11": [
+      {
+        "nom": "rechanges_esperance",
+        "motif": "expect|mean|average|esperance|risk.?neutral",
+        "attendu": 1,
+        "tolerance": 0.5
+      }
+    ],
+    "P14": [
+      {
+        "nom": "plan_garanti_m3",
+        "motif": "no.?airdrop|guarant|without.?airdrop|no.?drop|avoid.?airdrop",
+        "attendu": 340,
+        "tolerance": 1.0
+      }
+    ]
+  }
+}

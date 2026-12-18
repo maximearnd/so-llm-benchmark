@@ -1,6 +1,9 @@
-"""Un seul appel OpenRouter. La clé est lue dans un fichier local, jamais dans le repo."""
+"""Un seul appel OpenRouter. La clé est lue dans un fichier local, jamais dans le repo.
+Chaque appel est journalisé dans journal_couts.csv, avec un plafond de dépense."""
+import csv
 import json
 import os
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -8,6 +11,7 @@ import urllib.request
 import reglages
 
 API = "https://openrouter.ai/api/v1/chat/completions"
+_VERROU = threading.Lock()
 
 
 def cle():
@@ -21,18 +25,53 @@ def cle():
     return k
 
 
-def appeler(messages, modele, essais=3):
+def depense():
+    """Total dépensé, en équivalent Haiku, d'après journal_couts.csv."""
+    if not os.path.exists(reglages.JOURNAL_COUTS):
+        return 0.0
+    with open(reglages.JOURNAL_COUTS, encoding="utf-8") as f:
+        return sum(float(l["cout_equiv_haiku"]) for l in csv.DictReader(f))
+
+
+def _journaliser(role, modele, usage, duree):
+    ent, sor = usage.get("prompt_tokens") or 0, usage.get("completion_tokens") or 0
+    ligne = {"horodatage": time.strftime("%Y-%m-%dT%H:%M:%S"), "role": role, "modele": modele,
+             "tokens_entree": ent, "tokens_sortie": sor,
+             "tokens_raisonnement": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens"),
+             "cout_reel": usage.get("cost"),
+             "cout_equiv_haiku": round(ent * reglages.PRIX_ENTREE_PAR_M / 1e6
+                                       + sor * reglages.PRIX_SORTIE_PAR_M / 1e6, 5),
+             "duree_s": duree}
+    with _VERROU:
+        neuf = not os.path.exists(reglages.JOURNAL_COUTS)
+        with open(reglages.JOURNAL_COUTS, "a", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(ligne))
+            if neuf:
+                w.writeheader()
+            w.writerow(ligne)
+
+
+def appeler(messages, modele, role="", effort=None, essais=3):
     """messages : liste de {"role": "user"|"assistant"|"system", "content": str}.
+    effort : "low" / "medium" / "high" pour limiter le raisonnement, None = défaut du modèle.
     Renvoie (texte de la réponse, réponse brute de l'API)."""
-    charge = json.dumps({"model": modele, "messages": messages}).encode()
+    if depense() >= reglages.BUDGET_USD:
+        raise RuntimeError(f"Budget atteint ({depense():.2f} $ équiv. Haiku >= {reglages.BUDGET_USD} $). "
+                           "Augmenter BUDGET_USD dans reglages.py pour continuer.")
+    corps = {"model": modele, "messages": messages, "usage": {"include": True}}
+    if effort:
+        corps["reasoning"] = {"effort": effort}
+    charge = json.dumps(corps).encode()
     entetes = {"Authorization": f"Bearer {cle()}", "Content-Type": "application/json",
                "X-Title": "SO mini-challenge - bonus agent"}
     attente = 4
     for tentative in range(1, essais + 1):
         try:
+            t0 = time.time()
             req = urllib.request.Request(API, data=charge, headers=entetes, method="POST")
             with urllib.request.urlopen(req, timeout=reglages.DELAI_API_S) as r:
                 brut = json.loads(r.read().decode())
+            _journaliser(role, brut.get("model", modele), brut.get("usage") or {}, round(time.time() - t0, 1))
             texte = (brut.get("choices") or [{}])[0].get("message", {}).get("content") or ""
             return texte, brut
         except urllib.error.HTTPError as e:

@@ -1,0 +1,12 @@
+horodatage,role,modele,tokens_entree,tokens_sortie,tokens_raisonnement,cout_reel,cout_equiv_haiku,duree_s
+2026-12-18T18:00:00,agent,deepseek/deepseek-v4.1-flash-1017,2786,32196,31724,0.0118413,0.16377,180
+2026-12-18T18:03:00,resolveur (estime),deepseek/deepseek-v4.1-flash-1017,12000,30000,,,0.162,200
+2026-12-18T18:06:00,juge (estime),deepseek/deepseek-v4.1-flash-1017,12000,3000,,,0.027,14
+2026-12-18T18:34:05,agent,deepseek/deepseek-v4.1-flash-1017,4254,5158,4939,0.00193026,0.03004,21.1
+2026-12-18T18:34:08,agent,deepseek/deepseek-v4.1-flash-1017,1488,4386,4177,0.002246568,0.02342,25.7
+2026-12-18T18:34:15,agent,deepseek/deepseek-v4.1-flash-1017,2946,7500,7129,0.00380892,0.04045,31.9
+2026-12-18T18:34:39,resolveur,deepseek/deepseek-v4.1-flash-1017,3805,8936,6644,0.0039549,0.04849,32.7
+2026-12-18T18:34:40,resolveur,deepseek/deepseek-v4.1-flash-1017,995,8575,7801,0.0043074,0.04387,31.3
+2026-12-18T18:34:58,juge,deepseek/deepseek-v4.1-flash-1017,4867,2394,2318,0.00129987,0.01684,16.9
+2026-12-18T18:36:08,resolveur,deepseek/deepseek-v4.1-flash-1017,2671,33867,32969,0.015131793,0.17201,112.4
+2026-12-18T18:37:04,juge,deepseek/deepseek-v4.1-flash-1017,6390,12740,12630,0.00660004,0.07009,55.6

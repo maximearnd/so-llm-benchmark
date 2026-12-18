@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "q_no_airdrop = 340.00 m^3\nq_min_expected_cost = 280.00 m^3\nexpected cost no-airdrop = 120200.00 EUR\nexpected cost min = 118520.00 EUR\nextra cost first vs second = 1680.00 EUR\n",
+  "stderr": "",
+  "duree_s": 0.1
+}

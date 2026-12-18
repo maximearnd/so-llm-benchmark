@@ -67,12 +67,32 @@ def e10_valeur_annoncee_imprimee(cas):
                       "le modèle écrit et le code exécuté ne donnent pas le même résultat."}
 
 
+def questions_toutes_repondues(cas):
+    """Chaque question quantitative de l'énoncé (« How many / How much ... ? ») doit avoir sa
+    propre entrée dans la décision du JSON final. Attrape la réponse qui oublie une question."""
+    enonce = cas["prompt"].split("\n---")[0]
+    phrases = re.split(r"(?<=[.?!])\s+", " ".join(enonce.split()))
+    questions = [q for q in phrases if q.endswith("?") and re.match(r"(and )?how (many|much)", q, re.I)]
+    if len(questions) < 2:
+        return {"code": "E8", "ok": None, "preuve": "Une seule question quantitative."}
+    n = len((cas["json"] or {}).get("decision") or {})
+    # l'énoncé répète souvent la question principale en dernière ligne : on ne signale que
+    # le cas net, une seule entrée pour plusieurs questions
+    if n >= 2:
+        return {"code": "E8", "ok": True, "preuve": f"{len(questions)} questions, {n} entrées de décision."}
+    return {"code": "E8", "ok": False,
+            "preuve": f"The text asks {len(questions)} quantitative questions but the final JSON "
+                      f"\"decision\" has only {n} entr{'y' if n == 1 else 'ies'}. Questions asked: "
+                      + " | ".join(questions)}
+
+
 # Ordre d'exécution. Ajouter les nouveaux contrôles ici.
 CONTROLES = [
     json_present,
     code_present,
     code_tourne,
     e10_valeur_annoncee_imprimee,
+    questions_toutes_repondues,
 ]
 
 

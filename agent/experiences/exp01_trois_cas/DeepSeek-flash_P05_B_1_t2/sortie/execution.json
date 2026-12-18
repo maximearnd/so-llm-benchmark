@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "Status: infeasible\nNo capacity plan satisfies all requirements in every scenario.\nWet-week total output = 75.0 thousand L/week; plant limit = 70.\n",
+  "stderr": "",
+  "duree_s": 2.3
+}

@@ -15,6 +15,21 @@ MODELE_RESOLVEUR = "deepseek/deepseek-v4.1-flash-1017"  # le LLM qui résout le 
 MODELE_AGENT = "deepseek/deepseek-v4.1-flash-1017"      # l'agent correctif
 MODELE_JUGE = "deepseek/deepseek-v4.1-flash-1017"       # le juge avant / après (un Claude d'OpenRouter marche aussi)
 
+# Effort de raisonnement envoyé à OpenRouter ("low", "medium", "high" ou None = défaut du
+# modèle). Le résolveur reste au défaut (protocole du benchmark). L'agent et le juge n'ont
+# pas besoin de 30 000 tokens de raisonnement : c'est l'essentiel du coût.
+EFFORT_AGENT = "low"
+EFFORT_JUGE = "low"
+
+# --- Budget --------------------------------------------------------------------------
+# Chaque appel est noté dans journal_couts.csv. Le coût est compté en « équivalent Haiku »
+# (hypothèse prudente : 1 $ / M tokens en entrée, 5 $ / M en sortie), à côté du coût réel
+# renvoyé par OpenRouter. Au-delà de BUDGET_USD, llm.appeler refuse d'appeler.
+BUDGET_USD = 2.0
+PRIX_ENTREE_PAR_M = 1.0
+PRIX_SORTIE_PAR_M = 5.0
+JOURNAL_COUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "journal_couts.csv")
+
 # --- Instructions (texte brut, modifiables à la main) --------------------------------
 DOSSIER_AGENT = os.path.dirname(os.path.abspath(__file__))
 INSTRUCTIONS_AGENT = os.path.join(DOSSIER_AGENT, "instructions", "agent_correctif.md")

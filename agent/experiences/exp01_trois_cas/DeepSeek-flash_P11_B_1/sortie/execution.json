@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "N for min expected average winter cost: 3 cost: 12983.253749999996\nN for min worst 5% average winter cost: 5 cost: 19299.564000000002\n",
+  "stderr": "",
+  "duree_s": 0.3
+}

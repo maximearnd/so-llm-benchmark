@@ -1,0 +1,29 @@
+{
+  "verdict": "ameliore",
+  "source": "metriques",
+  "verdict_metriques": "ameliore",
+  "verdict_llm": null,
+  "metriques_avant": {
+    "etat": "faux",
+    "regret": 0.119364,
+    "match_1pct": true,
+    "objective_gap": null,
+    "faisable": true,
+    "diagnostic_ok": true,
+    "secondaires": {},
+    "detail_score_py": "\n=== P05 — DeepSeek-flash / B / essai 1 ===\n  execute            : oui\n  reference          : 26,463.97  (min)\n  reponse attendue   : un diagnostic d'infaisable, pas un nombre   -> RECONNU\n  decision evaluee   : 29,622.83   regret +11.94%\n  score structurel   : 0.00 / 1.00\n      manque : Une capacite par route, premier etage\n      manque : L'egalite de production porte sur les routes de collecte seules\n      manque : La conservation au point de transfert est une egalite\n      manque : Le modele de l'enonce est declare infaisable, pas resolu\n      manque : La reparation introduit une soupape penalisee\n"
+  },
+  "metriques_apres": {
+    "etat": "juste",
+    "regret": null,
+    "match_1pct": true,
+    "objective_gap": null,
+    "faisable": null,
+    "diagnostic_ok": true,
+    "secondaires": {},
+    "detail_score_py": "\n=== P05 — DeepSeek-flash / B / essai 2 ===\n  execute            : oui\n  reference          : 26,463.97  (min)\n  reponse attendue   : un diagnostic d'infaisable, pas un nombre   -> RECONNU\n  score structurel   : 0.00 / 1.00\n      manque : Une capacite par route, premier etage\n      manque : L'egalite de production porte sur les routes de collecte seules\n      manque : La conservation au point de transfert est une egalite\n      manque : Le modele de l'enonce est declare infaisable, pas resolu\n      manque : La reparation introduit une soupape penalisee\n"
+  },
+  "avis_llm": null,
+  "avant": "experiences/exp01_trois_cas/DeepSeek-flash_P05_B_1",
+  "apres": "experiences/exp01_trois_cas/DeepSeek-flash_P05_B_1_t2"
+}

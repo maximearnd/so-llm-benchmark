@@ -1,0 +1,33 @@
+{
+  "verdict": "equivalent",
+  "source": "metriques",
+  "verdict_metriques": "equivalent",
+  "verdict_llm": null,
+  "metriques_avant": {
+    "etat": "faux",
+    "regret": 1.5,
+    "match_1pct": false,
+    "objective_gap": 0.587833,
+    "faisable": true,
+    "diagnostic_ok": null,
+    "secondaires": {
+      "rechanges_esperance": false
+    },
+    "detail_score_py": "  grandeur annexe ignoree : spares_for_expected_cost\n\n=== P11 — DeepSeek-flash / B / essai 1 ===\n  execute            : oui\n  reference          : 36,000.00  (min)\n  valeur annoncee    : 12,983.25   ecart 58.78% (contre « esperance »)   hors tolerance\n  decision evaluee   : 90,000.00   regret +150.00%\n  score structurel   : 0.00 / 1.00\n      manque : Le cout utilise max(0, f_s - k), les rechanges inutilises restant payes\n      manque : La CVaR est ecrite par Rockafellar-Uryasev\n      manque : La queue a 5 % est a cheval sur deux scenarios, pas le pire seul\n      manque : k = 1 en esperance et k = 2 en CVaR\n"
+  },
+  "metriques_apres": {
+    "etat": "faux",
+    "regret": 1.5,
+    "match_1pct": false,
+    "objective_gap": 0.387315,
+    "faisable": true,
+    "diagnostic_ok": null,
+    "secondaires": {
+      "rechanges_esperance": false
+    },
+    "detail_score_py": "  grandeur annexe ignoree : spares_for_expected_cost\n\n=== P11 — DeepSeek-flash / B / essai 2 ===\n  execute            : oui\n  reference          : 36,000.00  (min)\n  valeur annoncee    : 19,299.56   ecart 38.73% (contre « esperance »)   hors tolerance\n  decision evaluee   : 90,000.00   regret +150.00%\n  score structurel   : 0.00 / 1.00\n      manque : Le cout utilise max(0, f_s - k), les rechanges inutilises restant payes\n      manque : La CVaR est ecrite par Rockafellar-Uryasev\n      manque : La queue a 5 % est a cheval sur deux scenarios, pas le pire seul\n      manque : k = 1 en esperance et k = 2 en CVaR\n"
+  },
+  "avis_llm": null,
+  "avant": "experiences/exp01_trois_cas/DeepSeek-flash_P11_B_1",
+  "apres": "experiences/exp01_trois_cas/DeepSeek-flash_P11_B_1_t2"
+}

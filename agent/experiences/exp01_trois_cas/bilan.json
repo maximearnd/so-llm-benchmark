@@ -1,0 +1,32 @@
+[
+  {
+    "cas": "DeepSeek-flash_P05_B_1_t2",
+    "verdict": "ameliore",
+    "source": "metriques",
+    "verdict_llm": null,
+    "etat_avant": "faux",
+    "etat_apres": "juste",
+    "regret_avant": 0.119364,
+    "regret_apres": null
+  },
+  {
+    "cas": "DeepSeek-flash_P11_B_1_t2",
+    "verdict": "equivalent",
+    "source": "metriques",
+    "verdict_llm": null,
+    "etat_avant": "faux",
+    "etat_apres": "faux",
+    "regret_avant": 1.5,
+    "regret_apres": 1.5
+  },
+  {
+    "cas": "DeepSeek-flash_P14_A_1_t2",
+    "verdict": "ameliore",
+    "source": "metriques",
+    "verdict_llm": null,
+    "etat_avant": "faux",
+    "etat_apres": "faux",
+    "regret_avant": 0.0,
+    "regret_apres": 0.0
+  }
+]

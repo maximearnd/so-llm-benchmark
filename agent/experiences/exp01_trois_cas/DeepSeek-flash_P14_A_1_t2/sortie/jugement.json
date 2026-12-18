@@ -1,0 +1,33 @@
+{
+  "verdict": "ameliore",
+  "source": "metriques",
+  "verdict_metriques": "ameliore",
+  "verdict_llm": null,
+  "metriques_avant": {
+    "etat": "faux",
+    "regret": 0.0,
+    "match_1pct": true,
+    "objective_gap": 0.0,
+    "faisable": true,
+    "diagnostic_ok": null,
+    "secondaires": {
+      "plan_garanti_m3": false
+    },
+    "detail_score_py": "\n=== P14 — DeepSeek-flash / A / essai 1 ===\n  execute            : NON\n  reference          : 118,520.00  (min)\n  valeur annoncee    : 118,520.00   ecart 0.00% (contre « plan_stochastique »)   MATCH\n  decision evaluee   : 118,520.00   regret +0.00%\n  score structurel   : 0.00 / 1.00\n      manque : Le bilan a 520 m3 vient des trois sources et de trois seulement\n      manque : Le fondoir est plafonne par la meteo, le largage ne l'est pas\n      manque : Le report porte sur le volume charge, pas sur le volume consomme\n      manque : Le plan garanti et le plan stochastique sont tous deux produits\n"
+  },
+  "metriques_apres": {
+    "etat": "juste",
+    "regret": 0.0,
+    "match_1pct": true,
+    "objective_gap": 0.0,
+    "faisable": true,
+    "diagnostic_ok": null,
+    "secondaires": {
+      "plan_garanti_m3": true
+    },
+    "detail_score_py": "  grandeur annexe ignoree : bottled_water_to_avoid_airdrop_m3\n\n=== P14 — DeepSeek-flash / A / essai 2 ===\n  execute            : oui\n  reference          : 118,520.00  (min)\n  valeur annoncee    : 1,680.00   ecart 0.00% (contre « ecart_plan_garanti_moins_stochastique »)   MATCH\n  decision evaluee   : 118,520.00   regret +0.00%\n  score structurel   : 0.00 / 1.00\n      manque : Le bilan a 520 m3 vient des trois sources et de trois seulement\n      manque : Le fondoir est plafonne par la meteo, le largage ne l'est pas\n      manque : Le report porte sur le volume charge, pas sur le volume consomme\n      manque : Le plan garanti et le plan stochastique sont tous deux produits\n"
+  },
+  "avis_llm": null,
+  "avant": "experiences/exp01_trois_cas/DeepSeek-flash_P14_A_1",
+  "apres": "experiences/exp01_trois_cas/DeepSeek-flash_P14_A_1_t2"
+}
