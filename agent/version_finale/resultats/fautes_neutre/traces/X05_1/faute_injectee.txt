@@ -1,0 +1,1 @@
+Apply the regulator's 90% condition to each district separately: each district on its own must be covered in at least 90% of seasons.

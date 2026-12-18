@@ -1,0 +1,1 @@
+Treat ski demand and snowboard demand as independent random variables, so there are four equally weighted combinations of good and poor.

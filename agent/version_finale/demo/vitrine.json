@@ -1,0 +1,74 @@
+{
+  "_doc": "What the demo shows. 'cas': replay cases, built by preparer_rejeu.py from a campaign trace. 'campagnes': campaigns shown on the Results page, in this order; 'degradation': true if its correct first answers count in the 'correct answers broken' figure (not for injected faults, whose first answers are wrong on purpose).",
+  "cas": [
+    {
+      "fichier": "x18_faute_agent.json",
+      "campagne": "fautes",
+      "trace": "X18_1",
+      "titre_cas": "Correlated demand, repaired",
+      "histoire": "Skis and snowboards: the text says both demands follow the same snow, so there are two scenarios, not four. The solver was made to treat them as independent (scenario weighting, E5). No automatic check fails: the code runs and is consistent. The agent quotes the sentence of the text, the LLM rebuilds the scenarios, and the regret goes from 3.1% to 0."
+    },
+    {
+      "fichier": "x18_faute_neutre.json",
+      "campagne": "fautes_neutre",
+      "trace": "X18_1",
+      "correcteur": "neutre",
+      "titre_cas": "Same fault, neutral feedback",
+      "histoire": "Control arm: the same injected fault, the same loop, but the feedback only says “check your answer carefully”. Twice, the LLM re-checks and confirms its wrong model. Asking it to look again is not enough: the agent's content is what repairs."
+    },
+    {
+      "fichier": "x05_faute_agent.json",
+      "campagne": "fautes",
+      "trace": "X05_1",
+      "titre_cas": "Chance constraint, joint not separate",
+      "histoire": "Generators for two districts: the regulator wants both districts covered at the same time in 90% of seasons, a joint chance constraint (lecture 6). The solver was made to apply 90% to each district separately (E6). The agent quotes the licence condition, and the corrected plan meets the joint requirement at the optimal cost."
+    },
+    {
+      "fichier": "x03_faute_agent.json",
+      "campagne": "fautes",
+      "trace": "X03_1",
+      "titre_cas": "Bayes, conditional probabilities swapped",
+      "histoire": "Value of a survey before drilling: the text gives P(good | favourable) = 0.7 and P(favourable | good) = 0.8. The solver was made to swap them (data error, E11). The agent spots the swap in the text and in the code, and the decision becomes optimal again."
+    },
+    {
+      "fichier": "x05_juste.json",
+      "campagne": "test_e2e",
+      "trace": "X05_1",
+      "titre_cas": "Correct answer, left alone",
+      "histoire": "No injected fault: the LLM gets the joint chance constraint right on its own. The agent finds nothing to fix and the loop stops after one review. A corrective agent must not make correct answers worse."
+    },
+    {
+      "fichier": "x13_infaisable.json",
+      "campagne": "test_e2e",
+      "trace": "X13_1",
+      "titre_cas": "Infeasible problem, correctly diagnosed",
+      "histoire": "Ventilators: with the budget given, no purchase plan can cover the worst winter, and the right answer is to say so. The LLM diagnoses it, the agent agrees and does not push it to invent a way out. The C comparison shows the protocol's self-critique on the same first answer."
+    }
+  ],
+  "campagnes": [
+    {
+      "dossier": "fautes",
+      "titre": "Injected faults · corrective agent",
+      "description": "Five hard problems, each with a known modelling error imposed on the solver by a hidden instruction kept for the whole conversation. Every first answer is therefore wrong. Does the agent's feedback repair it?",
+      "degradation": false
+    },
+    {
+      "dossier": "fautes_neutre",
+      "titre": "Injected faults · neutral feedback (control)",
+      "description": "The same five faults and the same loop, but the feedback says nothing specific. This arm measures what the content of the agent's feedback adds.",
+      "bras": "neutre",
+      "degradation": false
+    },
+    {
+      "dossier": "test_e2e",
+      "titre": "Natural answers · one benchmark card and two hard problems",
+      "description": "No injected fault. One card of our benchmark (P05) and two hard problems (X05, X13), under the three conditions. The agent should leave correct answers correct.",
+      "degradation": true
+    }
+  ],
+  "a_venir": [
+    "our 15-card benchmark, 3 runs (+3)",
+    "another group's benchmark, agent frozen beforehand (+4)",
+    "unseen problems written after the freeze (+5)"
+  ]
+}

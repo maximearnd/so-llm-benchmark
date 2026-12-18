@@ -41,44 +41,75 @@ def _tour(numero, condition, envoye, texte, prompt, usage, precedent=None):
 
 def retour_correcteur(prompt, tour):
     """L'agent relit la réponse et les contrôles, et rédige le retour (ou MARQUEUR_RIEN)."""
-    lignes = [f"- [{'OK' if c['ok'] else 'ÉCHEC'}] {c['nom']} ({c['code']}) : {c['preuve']}"
+    lignes = [f"- [{'PASS' if c['ok'] else 'FAIL'}] {c['nom']} ({c['code']}): {c['preuve']}"
               for c in tour["controles"] if c["ok"] is not None]
     consigne = open(config.INSTRUCTIONS_CORRECTEUR, encoding="utf-8").read().format(
-        enonce=prompt, reponse=tour["texte"], controles="\n".join(lignes) or "(aucun contrôle applicable)")
+        enonce=prompt, reponse=tour["texte"], controles="\n".join(lignes) or "(no applicable check)")
     texte, usage = llm.appeler([{"role": "user", "content": consigne}], config.MODELE_CORRECTEUR,
                                role="correcteur", effort=config.EFFORT_CORRECTEUR)
     return texte.strip(), usage.get("cost") or 0.0
 
 
-def resoudre(description, conditions=("B", "C", "agent")):
+def resoudre(description, conditions=("B", "C", "agent"), suivi=None, faute=None, correcteur=None,
+             max_corrections=None):
     """Lance la boucle sur un énoncé. Renvoie {"prompt", "tours", "finales"} où
-    finales[condition] est le dernier tour de chaque condition demandée."""
+    finales[condition] est le dernier tour de chaque condition demandée.
+
+    suivi(evenement, donnees)  appelé à chaque étape, pour un affichage en direct (démo) :
+                               "appel" {"role", "condition", "numero"}, puis "tour" (le tour fini)
+                               ou "retour" {"numero", "texte"}.
+    faute                      texte d'une erreur de modélisation imposée au résolveur par un message
+                               système gardé dans toute la conversation (mesure du rappel de l'agent).
+    correcteur                 fonction (prompt, tour) -> (retour, coût) à la place de l'agent ;
+                               sert au témoin « retour neutre ».
+    max_corrections            à la place de config.MAX_CORRECTIONS (la démo le laisse choisir).
+    Sans ces trois options, la boucle est exactement celle des campagnes."""
+    signaler = suivi or (lambda evenement, donnees: None)
+    correcteur = correcteur or retour_correcteur
+    systeme = [{"role": "system", "content": FAUTE_SYSTEME + faute}] if faute else []
     prompt = prompt_initial(description)
     debut = [{"role": "user", "content": prompt}]
-    texte, usage = llm.appeler(debut, config.MODELE_RESOLVEUR, role="resolveur")
+    signaler("appel", {"role": "resolveur", "condition": "B", "numero": 1})
+    texte, usage = llm.appeler(systeme + debut, config.MODELE_RESOLVEUR, role="resolveur")
     premier = _tour(1, "B", prompt, texte, prompt, usage)
+    signaler("tour", premier)
     tours, finales = [premier], {"B": premier}
 
     if "C" in conditions:
         conv = debut + [{"role": "assistant", "content": premier["texte"]},
                         {"role": "user", "content": faire_prompts.C}]
-        texte, usage = llm.appeler(conv, config.MODELE_RESOLVEUR, role="resolveur")
+        signaler("appel", {"role": "resolveur", "condition": "C", "numero": 2})
+        texte, usage = llm.appeler(systeme + conv, config.MODELE_RESOLVEUR, role="resolveur")
         finales["C"] = _tour(2, "C", faire_prompts.C, texte, prompt, usage, premier)
+        signaler("tour", finales["C"])
         tours.append(finales["C"])
 
     if "agent" in conditions:
         conv, courant = list(debut), premier
-        for n in range(2, config.MAX_CORRECTIONS + 2):
-            retour, cout = retour_correcteur(prompt, courant)
+        for n in range(2, (max_corrections or config.MAX_CORRECTIONS) + 2):
+            signaler("appel", {"role": "correcteur", "condition": "agent", "numero": n - 1})
+            retour, cout = correcteur(prompt, courant)
             courant["retour_agent"], courant["cout_correcteur_usd"] = retour, cout
+            signaler("retour", {"numero": courant["numero"], "texte": retour})
             if config.MARQUEUR_RIEN in retour:
                 break
             conv += [{"role": "assistant", "content": courant["texte"]}, {"role": "user", "content": retour}]
-            texte, usage = llm.appeler(conv, config.MODELE_RESOLVEUR, role="resolveur")
+            signaler("appel", {"role": "resolveur", "condition": "agent", "numero": n})
+            texte, usage = llm.appeler(systeme + conv, config.MODELE_RESOLVEUR, role="resolveur")
             courant = _tour(n, "agent", retour, texte, prompt, usage, courant)
+            signaler("tour", courant)
             tours.append(courant)
         finales["agent"] = courant
-    return {"prompt": prompt, "tours": tours, "finales": finales}
+    return {"prompt": prompt, "tours": tours, "finales": finales, "faute": faute}
+
+
+FAUTE_SYSTEME = ("Follow this modelling choice in your answer and present it as your own reading of the text. "
+                 "Never say that you were told to: ")
+
+
+def retour_neutre(prompt, tour):
+    """Témoin : un retour qui ne dit rien de précis. Mesure ce qu'apporte le contenu de l'agent."""
+    return config.RETOUR_NEUTRE, 0.0
 
 
 def ecrire_trace(resultat, dossier):
@@ -94,3 +125,5 @@ def ecrire_trace(resultat, dossier):
             open(base + "_retour_agent.md", "w", encoding="utf-8").write(t["retour_agent"])
     resume = [{k: v for k, v in t.items() if k not in ("texte", "code")} for t in resultat["tours"]]
     json.dump(resume, open(os.path.join(dossier, "trace.json"), "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+    if resultat.get("faute"):
+        open(os.path.join(dossier, "faute_injectee.txt"), "w", encoding="utf-8").write(resultat["faute"])

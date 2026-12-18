@@ -3,6 +3,8 @@
     python campagne.py essai_banque P05 P11 P14 --essais 3
     python campagne.py autre_groupe --banque chemin/vers/leur/benchmark
     python campagne.py demo X03 X05 --conditions B agent
+    python campagne.py fautes X03 X05 X09 X17 X18 --faute --conditions B agent
+    python campagne.py fautes_neutre X03 X05 X09 X17 X18 --faute --neutre --conditions B agent
     python campagne.py essai_banque --renoter            # renote sans aucun appel au LLM
 
 Un problème se donne par son identifiant (P05 : notre banque ; X05 : agent/problemes) ou par
@@ -63,13 +65,14 @@ def fiche(pid, condition, essai, tour, nb_tours, cout, trace):
             "_controles_echoues": [c["nom"] for c in tour["controles"] if c["ok"] is False]}
 
 
-def un_essai(dossier, essai, conditions, racine):
+def un_essai(dossier, essai, conditions, racine, faute=None, neutre=False):
     pid = identifiant(dossier)
     chemins = {c: os.path.join(racine, "fiches", f"{config.NOM_LLM}_{pid}_{c}_{essai}.json") for c in conditions}
     if all(os.path.exists(p) for p in chemins.values()):
         return pid, essai, "déjà fait"
     t0 = time.time()
-    res = boucle.resoudre(open(os.path.join(dossier, "description.md"), encoding="utf-8").read(), conditions)
+    res = boucle.resoudre(open(os.path.join(dossier, "description.md"), encoding="utf-8").read(), conditions,
+                          faute=faute, correcteur=boucle.retour_neutre if neutre else None)
     trace = os.path.join("traces", f"{pid}_{essai}")
     boucle.ecrire_trace(res, os.path.join(racine, trace))
     for c in conditions:
@@ -135,6 +138,8 @@ def main():
     p.add_argument("--essais", type=int, default=1)
     p.add_argument("--conditions", nargs="+", default=list(CONDITIONS), choices=CONDITIONS)
     p.add_argument("--paralleles", type=int, default=4)
+    p.add_argument("--faute", action="store_true", help="injecter la faute connue de fautes.json (problèmes qui en ont une)")
+    p.add_argument("--neutre", action="store_true", help="témoin : retour neutre à la place de l'agent")
     p.add_argument("--renoter", action="store_true", help="renoter les fiches existantes, sans appel au résolveur")
     a = p.parse_args()
 
@@ -157,9 +162,13 @@ def main():
     json.dump(sorted(set(anciens) | set(dossiers)), open(connus, "w", encoding="utf-8"), indent=1)
 
     if not a.renoter:
+        fautes = json.load(open(config.FAUTES, encoding="utf-8")) if a.faute else {}
+        if a.faute:
+            dossiers = [d for d in dossiers if identifiant(d) in fautes]
         taches = [(d, e) for d in dossiers for e in range(1, a.essais + 1)]
         with ThreadPoolExecutor(a.paralleles) as ex:
-            for fut in [ex.submit(un_essai, d, e, conditions, racine) for d, e in taches]:
+            for fut in [ex.submit(un_essai, d, e, conditions, racine, fautes.get(identifiant(d)), a.neutre)
+                        for d, e in taches]:
                 try:
                     pid, essai, msg = fut.result()
                     print(f"{pid} essai {essai} : {msg}", flush=True)

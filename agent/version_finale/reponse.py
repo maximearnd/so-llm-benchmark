@@ -1,6 +1,7 @@
 """Lire une réponse de LLM : bloc JSON final, code Python, et exécution isolée du code."""
 import ast
 import json
+import os
 import re
 import subprocess
 import sys
@@ -40,7 +41,8 @@ def extraire_code(texte):
 
 def executer(code):
     """Exécute le code dans un dossier temporaire, interpréteur isolé (-I), avec délai.
-    Ce n'est pas un bac à sable : ne lancer que du code de LLM sur une machine de travail."""
+    Le code ne voit aucune variable d'environnement de clé ou de secret (la clé OpenRouter en
+    ligne). Ce n'est pas un bac à sable complet : un conteneur jetable reste nécessaire en ligne."""
     try:
         ast.parse(code)
     except SyntaxError as e:
@@ -50,7 +52,8 @@ def executer(code):
         open(chemin, "w", encoding="utf-8").write(code)
         t0 = time.time()
         try:
-            p = subprocess.run([sys.executable, "-I", chemin], cwd=dossier, capture_output=True, text=True,
+            env = {k: v for k, v in os.environ.items() if "KEY" not in k.upper() and "SECRET" not in k.upper()}
+            p = subprocess.run([sys.executable, "-I", chemin], cwd=dossier, env=env, capture_output=True, text=True,
                                encoding="utf-8", errors="replace", timeout=config.DELAI_EXECUTION_S)
             return {"tourne": p.returncode == 0, "stdout": p.stdout[-20000:], "stderr": p.stderr[-5000:],
                     "duree_s": round(time.time() - t0, 1)}

@@ -1,0 +1,29 @@
+{
+  "problem": "X17",
+  "llm": "DeepSeek-flash",
+  "strategy": "agent",
+  "run": 1,
+  "executes": true,
+  "reported_objective": 1934.1666666666667,
+  "decision": {
+    "portions_to_cook": 330
+  },
+  "structure": {},
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "max",
+  "_classe_dite": "single-period discrete newsvendor expected-profit maximization using censored-demand reconstruction",
+  "_label_objectif": "expected profit per game (EUR)",
+  "_hypotheses": [
+    "On sold-out games, total demand equals portions sold plus the queue count, because each queued customer wanted one portion and nobody else came after the truck sold out.",
+    "On non-sold-out games, total demand equals portions sold.",
+    "The next game's demand is equally likely to take each of the 12 corrected historical demand values.",
+    "The cooking quantity must be a nonnegative multiple of 10 and chosen before the game starts.",
+    "Unsold portions have zero salvage value."
+  ],
+  "_parse": "ok",
+  "_tours": 2,
+  "_cout_usd": 0.010278,
+  "_trace": "traces\\X17_1",
+  "_controles_echoues": []
+}

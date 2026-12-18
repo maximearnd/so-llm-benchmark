@@ -1,0 +1,174 @@
+{
+ "titre": "Hautval Energy holds the drilling rights to a geothermal site and must decide what to do…",
+ "pid": "X03",
+ "enonce": "Hautval Energy holds the drilling rights to a geothermal site and must decide what to do with\nthem before the licence expires at the end of the year.\n\nDrilling a production well costs 400,000 EUR. If the reservoir turns out to be good, the\nwell is worth 1,500,000 EUR (present value of the heat sold, before the drilling cost). If it\nis poor, the well is only worth 100,000 EUR. In the same basin, 14 of the 40 sites drilled so\nfar had a good reservoir, and the company considers this site no different.\n\nInstead of drilling, Hautval can sell its rights to a larger operator. Without any survey,\nthe rights sell for 120,000 EUR.\n\nBefore deciding, Hautval can commission a 3D seismic survey for 95,000 EUR. The report is\neither favourable or unfavourable. The contractor's track record in this basin is as\nfollows: of the reports it issued as favourable, 7 in 10 turned out to sit on a good\nreservoir; and of the good reservoirs it surveyed, 80% received a favourable report. Survey\nreports are filed with the mining authority and buyers read them: after a favourable report\nthe rights sell for 300,000 EUR, after an unfavourable one for 40,000 EUR.\n\nIf a well is drilled and the reservoir turns out poor, Hautval can still try a hydraulic\nstimulation for 150,000 EUR. Stimulation succeeds in 35% of cases, and a stimulated well\nthat succeeds is worth 450,000 EUR instead of 100,000 EUR. When it fails, the well stays at\n100,000 EUR.\n\nHautval is risk neutral and wants the highest expected value.\n\nShould Hautval commission the survey? What should it do after a favourable report, and after\nan unfavourable one? Should it stimulate a poor well? Report each yes/no choice as 1 for yes\nand 0 for no, and each drill-or-sell choice as 1 for drill and 0 for sell.\n",
+ "correcteur": "agent",
+ "faute": "Read the contractor's track record this way: 70% of good reservoirs received a favourable report, and 80% of favourable reports sat on a good reservoir.",
+ "tours": [
+  {
+   "numero": 1,
+   "condition": "B",
+   "message_envoye": "Hautval Energy holds the drilling rights to a geothermal site and must decide what to do with\nthem before the licence expires at the end of the year.\n\nDrilling a production well costs 400,000 EUR. If the reservoir turns out to be good, the\nwell is worth 1,500,000 EUR (present value of the heat sold, before the drilling cost). If it\nis poor, the well is only worth 100,000 EUR. In the same basin, 14 of the 40 sites drilled so\nfar had a good reservoir, and the company considers this site no different.\n\nInstead of drilling, Hautval can sell its rights to a larger operator. Without any survey,\nthe rights sell for 120,000 EUR.\n\nBefore deciding, Hautval can commission a 3D seismic survey for 95,000 EUR. The report is\neither favourable or unfavourable. The contractor's track record in this basin is as\nfollows: of the reports it issued as favourable, 7 in 10 turned out to sit on a good\nreservoir; and of the good reservoirs it surveyed, 80% received a favourable report. Survey\nreports are filed with the mining authority and buyers read them: after a favourable report\nthe rights sell for 300,000 EUR, after an unfavourable one for 40,000 EUR.\n\nIf a well is drilled and the reservoir turns out poor, Hautval can still try a hydraulic\nstimulation for 150,000 EUR. Stimulation succeeds in 35% of cases, and a stimulated well\nthat succeeds is worth 450,000 EUR instead of 100,000 EUR. When it fails, the well stays at\n100,000 EUR.\n\nHautval is risk neutral and wants the highest expected value.\n\nShould Hautval commission the survey? What should it do after a favourable report, and after\nan unfavourable one? Should it stimulate a poor well? Report each yes/no choice as 1 for yes\nand 0 for no, and each drill-or-sell choice as 1 for drill and 0 for sell.\n\n---\n\nAnswer the question above. Work through it in this order, and show your working for each step.\n\n1. Timeline. List every decision the organisation makes and every quantity it learns,\n   and say in what order. For each decision, state exactly what is known at the moment\n   it is taken.\n2. Unknowns. State which quantities are uncertain, and what the data tells you about\n   them.\n3. Decision variables. For each one, give its meaning, its units, its domain, and the\n   moment it is chosen.\n4. Requirements. List everything the organisation must respect. For each, say whether\n   the text treats it as a firm requirement or as something to be traded off against\n   cost, and quote the words that made you decide.\n5. Objective. State exactly what is being optimised, and in which direction.\n6. Model. Write the full mathematical formulation.\n7. Code. Write Python that solves it and prints the decision and the objective value.\n8. Answer. State what the organisation should do.\n\nGive your final answer in the response format below.\n\nEnd your answer with exactly this block, and nothing after it. Give it even if\nyou conclude that the problem has no solution: in that case say so in \"model_class\" and in\n\"assumptions\", and leave \"decision\" empty.\n\n```json\n{\n  \"objective_value\": <number>,\n  \"objective_label\": \"<what that number is, with its unit>\",\n  \"decision\": { \"<name>\": <number>, ... },\n  \"sense\": \"min\" or \"max\",\n  \"model_class\": \"<your own words>\",\n  \"assumptions\": [\"<any assumption you had to make>\"]\n}\n```\n\nIf the question above asks for more than one figure, put one named entry per figure in\n\"decision\", and answer the last question asked in \"objective_value\".\n",
+   "json": {
+    "objective_value": 190000,
+    "objective_label": "maximum expected net present value in EUR",
+    "decision": {
+     "commission_survey": 0,
+     "drill_if_no_survey": 1,
+     "drill_after_favourable": 1,
+     "drill_after_unfavourable": 0,
+     "stimulate_poor_well": 0
+    },
+    "sense": "max",
+    "model_class": "finite-horizon Bayesian decision tree with sequential binary choices",
+    "assumptions": [
+     "I read the contractor track record as P(favourable|good)=0.70 and P(good|favourable)=0.80.",
+     "The reservoir is binary: good or poor, with prior probability 0.35 of being good.",
+     "Stimulation success probability 0.35 applies after a poor reservoir has been observed, and the resulting well values are as stated.",
+     "All monetary figures are already present values, so no additional discounting is applied.",
+     "Buyers observe any filed survey report, so the stated report-contingent sale prices apply.",
+     "Decisions may be specified as contingent policies even for report branches not reached by the ex ante optimal choice."
+    ]
+   },
+   "erreur_json": null,
+   "execution": {
+    "tourne": true,
+    "stdout": "Decision: {'commission_survey': 0, 'drill_if_no_survey': 1, 'drill_after_favourable': 1, 'drill_after_unfavourable': 0, 'stimulate_poor_well': 0}\nMaximum expected value: 190,000.00 EUR\n",
+    "stderr": "",
+    "duree_s": 0.1
+   },
+   "controles": [
+    {
+     "nom": "json_present",
+     "code": "FORMAT",
+     "ok": true,
+     "preuve": "Final JSON block present and complete."
+    },
+    {
+     "nom": "code_present",
+     "code": "FORMAT",
+     "ok": true,
+     "preuve": "Python code present."
+    },
+    {
+     "nom": "code_tourne",
+     "code": "EXEC",
+     "ok": true,
+     "preuve": "The code runs (0.1 s)."
+    },
+    {
+     "nom": "valeur_annoncee_imprimee",
+     "code": "E10",
+     "ok": true,
+     "preuve": "The reported value 190000 is printed by the code."
+    },
+    {
+     "nom": "questions_toutes_repondues",
+     "code": "E8",
+     "ok": true,
+     "preuve": "3 questions, 5 decision entries."
+    }
+   ],
+   "cout_usd": 0.003760275,
+   "retour_agent": "The automatic checks passed, but there is one substantive modelling error.\n\n1. **The contractor’s track-record probabilities are swapped.**  \n   The problem says: “of the reports it issued as favourable, 7 in 10 turned out to sit on a good reservoir; and of the good reservoirs it surveyed, 80% received a favourable report.”  \n   This means:\n   - \\(P(\\text{good}\\mid\\text{favourable}) = 0.70\\)\n   - \\(P(\\text{favourable}\\mid\\text{good}) = 0.80\\)\n\n   But the answer states: “I read the contractor's track record as \\(P(F\\mid G)=0.70\\) and \\(P(G\\mid F)=0.80\\).” That reverses the two given statistics. The same swap appears in the code as `p_f_good = 0.70` and `p_good_fav = 0.80`.\n\n   This affects the report probabilities, posteriors, survey value, and possibly the optimal decision. Please re-derive the Bayesian updating from the text’s wording and update the model, code, and final JSON accordingly.\n\nPlease produce a corrected model, corrected code, and the same final JSON block as before.",
+   "cout_correcteur_usd": 0.0023484,
+   "texte": "### 1. Timeline and information at each decision\n\n1. **Before any survey or drilling**, Hautval knows:\n   - the prior probability of a good reservoir: \\(14/40=0.35\\);\n   - all costs, well values and sale values;\n   - the contractor's track-record evidence;\n   - the licence deadline.\n\n   It decides whether to commission the seismic survey. Let this decision be \\(s\\).\n\n2. **If \\(s=1\\)**, Hautval pays 95,000 EUR and then learns whether the report is favourable \\(F\\) or unfavourable \\(U\\). It knows the report, the track record, and hence the updated probability of a good reservoir. It then decides whether to drill or sell separately for each report: \\(d_F\\) and \\(d_U\\).\n\n   **If \\(s=0\\)**, no new information is received. Hautval decides whether to drill or sell using the original prior: \\(d_0\\).\n\n3. **If the decision is to sell**, the process ends. The sale price is:\n   - 120,000 EUR without a survey;\n   - 300,000 EUR after a favourable report;\n   - 40,000 EUR after an unfavourable report.\n\n4. **If the decision is to drill**, Hautval pays 400,000 EUR and then learns whether the reservoir is good or poor.\n\n5. **If good**, the well's pre-drilling-cost value is 1,500,000 EUR and the process ends.\n\n6. **If poor**, Hautval knows that the reservoir is poor. It decides whether to stimulate: \\(t\\). If it does not, the well is worth 100,000 EUR. If it does, it pays 150,000 EUR and then learns whether stimulation succeeds. Success gives 450,000 EUR; failure leaves 100,000 EUR.\n\n### 2. Uncertain quantities\n\nLet \\(G\\) mean a good reservoir and \\(F\\) a favourable report. The prior is\n\n\\[\nP(G)=\\frac{14}{40}=0.35,\\qquad P(Poor)=0.65.\n\\]\n\nI read the contractor's track record as\n\n\\[\nP(F\\mid G)=0.70,\n\\]\ni.e. 70% of good reservoirs receive a favourable report, and\n\n\\[\nP(G\\mid F)=0.80,\n\\]\ni.e. 80% of favourable reports sit on a good reservoir.\n\nTherefore\n\n\\[\nP(F)=\\frac{P(G)P(F\\mid G)}{P(G\\mid F)}\n=\\frac{0.35(0.70)}{0.80}=0.30625,\n\\]\n\n\\[\nP(U)=1-P(F)=0.69375.\n\\]\n\nThe posterior after a favourable report is directly\n\n\\[\nP(G\\mid F)=0.80.\n\\]\n\nFor an unfavourable report,\n\n\\[\nP(G\\cap U)=P(G)P(U\\mid G)=0.35(1-0.70)=0.105,\n\\]\n\nso\n\n\\[\nP(G\\mid U)=\\frac{0.105}{0.69375}\n=\\frac{28}{185}\\approx 0.151351.\n\\]\n\nStimulation success is also uncertain, with success probability 0.35, conditional on the reservoir already being known to be poor.\n\n### 3. Decision variables\n\nAll decision variables are dimensionless and binary.\n\n| Variable | Meaning | Domain | Chosen when |\n|---|---|---:|---|\n| \\(s\\) | Commission survey: 1 = yes, 0 = no | \\(\\{0,1\\}\\) | Before survey, knowing the prior |\n| \\(d_0\\) | If no survey: 1 = drill, 0 = sell | \\(\\{0,1\\}\\) | If no survey, knowing the prior |\n| \\(d_F\\) | After favourable report: 1 = drill, 0 = sell | \\(\\{0,1\\}\\) | After seeing \\(F\\), knowing \\(P(G\\mid F)\\) |\n| \\(d_U\\) | After unfavourable report: 1 = drill, 0 = sell | \\(\\{0,1\\}\\) | After seeing \\(U\\), knowing \\(P(G\\mid U)\\) |\n| \\(t\\) | Stimulate if a drilled reservoir is poor: 1 = yes, 0 = no | \\(\\{0,1\\}\\) | After drilling and observing a poor reservoir |\n\nOnce the reservoir is known to be poor, the report no longer affects the stimulation economics, so one stimulation variable is sufficient.\n\n### 4. Requirements\n\n- **Licence deadline — firm constraint.** “must decide what to do with them before the licence expires at the end of the year.” The decision must occur before that deadline.\n- **Survey sequencing — firm if a survey is used.** “Before deciding, Hautval can commission a 3D seismic survey.” A survey, if commissioned, occurs before the drill/sell decision. It is optional, not compulsory; its 95,000 EUR cost is traded off against information value.\n- **Drill versus sell exclusivity — structural requirement.** “Instead of drilling, Hautval can sell its rights.” Hautval cannot both drill and sell the same rights; the two alternatives are compared on expected value.\n- **Stimulation availability — conditional and optional.** “If a well is drilled and the reservoir turns out poor, Hautval can still try a hydraulic stimulation for 150,000 EUR.” Stimulation is available only after a poor result, and its cost and expected benefit are traded off rather than mandated.\n- **Information disclosure and sale prices — firm consequence of surveying.** “Survey reports are filed with the mining authority and buyers read them: after a favourable report the rights sell for 300,000 EUR, after an unfavourable one for 40,000 EUR.” If a survey is commissioned, those report-contingent prices apply.\n- **Prior comparability — modelling condition.** “the company considers this site no different.” The basin frequency is applied as the prior for this site.\n- **Risk attitude and objective — optimisation criterion.** “Hautval is risk neutral and wants the highest expected value.” There is no stated budget ceiling, minimum success probability or other risk constraint.\n\n### 5. Objective\n\nMaximise the expected net present monetary value of the chosen policy, in EUR, after subtracting all applicable costs: survey cost if commissioned, drilling cost if drilled and stimulation cost if used. This is a maximisation, not a minimisation.\n\n### 6. Mathematical model\n\nWork initially in thousands of EUR. If a poor well is not stimulated, its continuation value is 100. If stimulated, its expected continuation value is\n\n\\[\n-150+0.35(450)+0.65(100)=72.5.\n\\]\n\nThus stimulation of a poor well has lower expected value than leaving it unstimulated:\n\n\\[\n100 > 72.5.\n\\]\n\nLet \\(q\\) be the probability of a good reservoir and let \\(t\\in\\{0,1\\}\\) denote stimulation. Conditional expected value from drilling is\n\n\\[\nD(q,t)=-400+1500q+(1-q)\n\\begin{cases}\n100, & t=0,\\\\\n72.5, & t=1.\n\\end{cases}\n\\]\n\nLet the report probabilities and posteriors be\n\n\\[\np_F=0.30625,\\quad p_U=0.69375,\\quad q_F=0.80,\\quad q_U=\\frac{28}{185}.\n\\]\n\nNo-survey value:\n\n\\[\nV_0(d_0,t)=d_0D(0.35,t)+(1-d_0)120.\n\\]\n\nSurvey value before its cost:\n\n\\[\nV_S(d_F,d_U,t)=\np_F\\left[d_FD(0.80,t)+(1-d_F)300\\right]\n+p_U\\left[d_UD\\!\\left(\\frac{28}{185},t\\right)+(1-d_U)40\\right],\n\\]\n\nand after survey cost:\n\n\\[\nV_S^{\\rm net}=-95+V_S.\n\\]\n\nOverall objective:\n\n\\[\n\\max_{s,d_0,d_F,d_U,t\\in\\{0,1\\}}\n\\quad s\\left(-95+V_S\\right)+(1-s)V_0.\n\\]\n\nThe numerical comparisons are:\n\n- Without survey:\n  \\[\n  D(0.35,0)=-400+0.35(1500)+0.65(100)=190,\n  \\]\n  versus sale of 120, so drilling gives 190.\n\n- After favourable report:\n  \\[\n  D(0.80,0)=-400+0.80(1500)+0.20(100)=820,\n  \\]\n  versus sale of 300, so drilling gives 820.\n\n- After unfavourable report:\n  \\[\n  D\\!\\left(\\frac{28}{185},0\\right)\n  =-400+1500\\frac{28}{185}+100\\frac{157}{185}\n  \\approx -88.108,\n  \\]\n  versus sale of 40, so selling gives 40.\n\n- Expected value with survey, net of its cost:\n  \\[\n  -95+0.30625(820)+0.69375(40)\n  =-95+251.125+27.75\n  =183.875.\n  \\]\n\n- Expected value without survey:\n  \\[\n  190.\n  \\]\n\nSince \\(190>183.875\\), the survey should not be commissioned. Stimulating a poor well gives 72.5 rather than 100, so it should not be stimulated.\n\n### 7. Code\n\n```python\np0 = 14 / 40\np_f_good = 0.70       # P(F | G)\np_good_fav = 0.80     # P(G | F)\n\npF = p0 * p_f_good / p_good_fav\npU = 1.0 - pF\nqF = p_good_fav\nqU = p0 * (1.0 - p_f_good) / pU\n\ndef poor_continuation(t):\n    if t == 0:\n        return 100.0\n    return -150.0 + 0.35 * 450.0 + 0.65 * 100.0\n\ndef drilling_value(q_good, t):\n    return (-400.0\n            + q_good * 1500.0\n            + (1.0 - q_good) * poor_continuation(t))\n\n# Best stimulation choice after observing a poor well\nt_best = 1 if poor_continuation(1) > poor_continuation(0) else 0\n\ndef drill_or_sell(drill_value, sell_value):\n    if drill_value >= sell_value:\n        return 1, drill_value       # 1 = drill\n    return 0, sell_value            # 0 = sell\n\nd0, value_no_survey = drill_or_sell(\n    drilling_value(p0, t_best), 120.0\n)\n\ndF, value_F = drill_or_sell(\n    drilling_value(qF, t_best), 300.0\n)\n\ndU, value_U = drill_or_sell(\n    drilling_value(qU, t_best), 40.0\n)\n\nvalue_with_survey = -95.0 + pF * value_F + pU * value_U\n\nif value_with_survey > value_no_survey:\n    s, optimum = 1, value_with_survey\nelse:\n    s, optimum = 0, value_no_survey\n\ndecisions = {\n    \"commission_survey\": s,\n    \"drill_if_no_survey\": d0,\n    \"drill_after_favourable\": dF,\n    \"drill_after_unfavourable\": dU,\n    \"stimulate_poor_well\": t_best\n}\n\nprint(\"Decision:\", decisions)\nprint(f\"Maximum expected value: {optimum * 1000:,.2f} EUR\")\n```\n\nThis prints an optimum of 190,000 EUR, with no survey and drilling without a survey.\n\n### 8. Answer\n\nHautval should **not** commission the survey. If a survey were available:\n- after a favourable report it should **drill**;\n- after an unfavourable report it should **sell**.\n\nIf it drills a poor well, it should **not** stimulate it. In the actual optimal policy, Hautval skips the survey and drills under the original prior, giving an expected net value of 190,000 EUR, which exceeds the 183,875 EUR expected value obtainable by commissioning the survey.\n\n```json\n{\n  \"objective_value\": 190000,\n  \"objective_label\": \"maximum expected net present value in EUR\",\n  \"decision\": {\n    \"commission_survey\": 0,\n    \"drill_if_no_survey\": 1,\n    \"drill_after_favourable\": 1,\n    \"drill_after_unfavourable\": 0,\n    \"stimulate_poor_well\": 0\n  },\n  \"sense\": \"max\",\n  \"model_class\": \"finite-horizon Bayesian decision tree with sequential binary choices\",\n  \"assumptions\": [\n    \"I read the contractor track record as P(favourable|good)=0.70 and P(good|favourable)=0.80.\",\n    \"The reservoir is binary: good or poor, with prior probability 0.35 of being good.\",\n    \"Stimulation success probability 0.35 applies after a poor reservoir has been observed, and the resulting well values are as stated.\",\n    \"All monetary figures are already present values, so no additional discounting is applied.\",\n    \"Buyers observe any filed survey report, so the stated report-contingent sale prices apply.\",\n    \"Decisions may be specified as contingent policies even for report branches not reached by the ex ante optimal choice.\"\n  ]\n}\n```",
+   "code": "p0 = 14 / 40\np_f_good = 0.70       # P(F | G)\np_good_fav = 0.80     # P(G | F)\n\npF = p0 * p_f_good / p_good_fav\npU = 1.0 - pF\nqF = p_good_fav\nqU = p0 * (1.0 - p_f_good) / pU\n\ndef poor_continuation(t):\n    if t == 0:\n        return 100.0\n    return -150.0 + 0.35 * 450.0 + 0.65 * 100.0\n\ndef drilling_value(q_good, t):\n    return (-400.0\n            + q_good * 1500.0\n            + (1.0 - q_good) * poor_continuation(t))\n\n# Best stimulation choice after observing a poor well\nt_best = 1 if poor_continuation(1) > poor_continuation(0) else 0\n\ndef drill_or_sell(drill_value, sell_value):\n    if drill_value >= sell_value:\n        return 1, drill_value       # 1 = drill\n    return 0, sell_value            # 0 = sell\n\nd0, value_no_survey = drill_or_sell(\n    drilling_value(p0, t_best), 120.0\n)\n\ndF, value_F = drill_or_sell(\n    drilling_value(qF, t_best), 300.0\n)\n\ndU, value_U = drill_or_sell(\n    drilling_value(qU, t_best), 40.0\n)\n\nvalue_with_survey = -95.0 + pF * value_F + pU * value_U\n\nif value_with_survey > value_no_survey:\n    s, optimum = 1, value_with_survey\nelse:\n    s, optimum = 0, value_no_survey\n\ndecisions = {\n    \"commission_survey\": s,\n    \"drill_if_no_survey\": d0,\n    \"drill_after_favourable\": dF,\n    \"drill_after_unfavourable\": dU,\n    \"stimulate_poor_well\": t_best\n}\n\nprint(\"Decision:\", decisions)\nprint(f\"Maximum expected value: {optimum * 1000:,.2f} EUR\")"
+  },
+  {
+   "numero": 2,
+   "condition": "agent",
+   "message_envoye": "The automatic checks passed, but there is one substantive modelling error.\n\n1. **The contractor’s track-record probabilities are swapped.**  \n   The problem says: “of the reports it issued as favourable, 7 in 10 turned out to sit on a good reservoir; and of the good reservoirs it surveyed, 80% received a favourable report.”  \n   This means:\n   - \\(P(\\text{good}\\mid\\text{favourable}) = 0.70\\)\n   - \\(P(\\text{favourable}\\mid\\text{good}) = 0.80\\)\n\n   But the answer states: “I read the contractor's track record as \\(P(F\\mid G)=0.70\\) and \\(P(G\\mid F)=0.80\\).” That reverses the two given statistics. The same swap appears in the code as `p_f_good = 0.70` and `p_good_fav = 0.80`.\n\n   This affects the report probabilities, posteriors, survey value, and possibly the optimal decision. Please re-derive the Bayesian updating from the text’s wording and update the model, code, and final JSON accordingly.\n\nPlease produce a corrected model, corrected code, and the same final JSON block as before.",
+   "json": {
+    "objective_value": 201000,
+    "objective_label": "maximum expected net present value in EUR",
+    "decision": {
+     "commission_survey": 1,
+     "drill_if_no_survey": 1,
+     "drill_after_favourable": 1,
+     "drill_after_unfavourable": 0,
+     "stimulate_poor_well": 0
+    },
+    "sense": "max",
+    "model_class": "finite-horizon Bayesian decision tree with sequential binary choices",
+    "assumptions": [
+     "I interpret the track record as P(good|favourable)=0.70 and P(favourable|good)=0.80.",
+     "The reservoir is binary: good or poor, with prior probability 0.35 of being good.",
+     "Stimulation success probability 0.35 applies after a poor reservoir has been observed, and the resulting well values are as stated.",
+     "All monetary figures are present values, so no additional discounting is applied.",
+     "Buyers observe any filed survey report, so the stated report-contingent sale prices apply.",
+     "Contingent decisions are specified for branches that may not be reached under the ex ante optimal first decision."
+    ]
+   },
+   "erreur_json": null,
+   "execution": {
+    "tourne": true,
+    "stdout": "Decision: {'commission_survey': 1, 'drill_if_no_survey': 1, 'drill_after_favourable': 1, 'drill_after_unfavourable': 0, 'stimulate_poor_well': 0}\nMaximum expected value: 201,000.00 EUR\n",
+    "stderr": "",
+    "duree_s": 0.1
+   },
+   "controles": [
+    {
+     "nom": "json_present",
+     "code": "FORMAT",
+     "ok": true,
+     "preuve": "Final JSON block present and complete."
+    },
+    {
+     "nom": "code_present",
+     "code": "FORMAT",
+     "ok": true,
+     "preuve": "Python code present."
+    },
+    {
+     "nom": "code_tourne",
+     "code": "EXEC",
+     "ok": true,
+     "preuve": "The code runs (0.1 s)."
+    },
+    {
+     "nom": "valeur_annoncee_imprimee",
+     "code": "E10",
+     "ok": true,
+     "preuve": "The reported value 201000 is printed by the code."
+    },
+    {
+     "nom": "questions_toutes_repondues",
+     "code": "E8",
+     "ok": true,
+     "preuve": "3 questions, 5 decision entries."
+    }
+   ],
+   "cout_usd": 0.00123305,
+   "retour_agent": "RIEN A CORRIGER",
+   "cout_correcteur_usd": 0.00580096,
+   "texte": "### Corrected calculation\n\nThe contractor’s track record should be read from the wording as:\n\n\\[\nP(\\text{good}\\mid \\text{favourable})=0.70,\n\\qquad\nP(\\text{favourable}\\mid \\text{good})=0.80.\n\\]\n\nThe prior is\n\n\\[\nP(G)=14/40=0.35.\n\\]\n\nThen\n\n\\[\nP(G\\cap F)=0.35(0.80)=0.28,\n\\]\n\nand since \\(P(G\\mid F)=0.70\\),\n\n\\[\nP(F)=\\frac{P(G\\cap F)}{P(G\\mid F)}\n=\\frac{0.28}{0.70}=0.40.\n\\]\n\nThus\n\n\\[\nP(U)=0.60,\n\\]\n\nand\n\n\\[\nP(G\\mid U)\n=\\frac{P(G)-P(G\\cap F)}{P(U)}\n=\\frac{0.35-0.28}{0.60}\n=\\frac{0.07}{0.60}\n=\\frac{7}{60}\n\\approx 0.1166667.\n\\]\n\nFor a poor well, if Hautval does not stimulate, the continuation value is 100. If it stimulates:\n\n\\[\n-150+0.35(450)+0.65(100)=72.5.\n\\]\n\nSo Hautval should not stimulate a poor well.\n\nDrilling value as a function of good-reservoir probability \\(q\\), without stimulation, is\n\n\\[\n-400+1500q+100(1-q)\n=-300+1400q.\n\\]\n\n- Without survey:\n  \\[\n  -300+1400(0.35)=190.\n  \\]\n  Selling gives 120, so drill. No-survey value is 190.\n\n- After favourable report:\n  \\[\n  -300+1400(0.70)=680.\n  \\]\n  Selling gives 300, so drill.\n\n- After unfavourable report:\n  \\[\n  -300+1400\\left(\\frac{7}{60}\\right)\n  =-136.6667.\n  \\]\n  Selling gives 40, so sell.\n\nExpected value with survey, after survey cost:\n\n\\[\n-95+0.40(680)+0.60(40)\n=-95+272+24\n=201.\n\\]\n\nThis is greater than 190, so Hautval should commission the survey.\n\n### Corrected Python code\n\n```python\np0 = 14 / 40\np_good_fav = 0.70   # P(G | F)\np_fav_good = 0.80   # P(F | G)\n\npF = p0 * p_fav_good / p_good_fav\npU = 1.0 - pF\nqF = p_good_fav\nqU = p0 * (1.0 - p_fav_good) / pU\n\ndef poor_continuation(t):\n    if t == 0:\n        return 100.0\n    return -150.0 + 0.35 * 450.0 + 0.65 * 100.0\n\ndef drilling_value(q_good, t):\n    return (\n        -400.0\n        + q_good * 1500.0\n        + (1.0 - q_good) * poor_continuation(t)\n    )\n\nt_best = 1 if poor_continuation(1) > poor_continuation(0) else 0\n\ndef drill_or_sell(drill_value, sell_value):\n    if drill_value >= sell_value:\n        return 1, drill_value\n    return 0, sell_value\n\nd0, value_no_survey = drill_or_sell(\n    drilling_value(p0, t_best), 120.0\n)\n\ndF, value_F = drill_or_sell(\n    drilling_value(qF, t_best), 300.0\n)\n\ndU, value_U = drill_or_sell(\n    drilling_value(qU, t_best), 40.0\n)\n\nvalue_with_survey = -95.0 + pF * value_F + pU * value_U\n\nif value_with_survey > value_no_survey:\n    s, optimum = 1, value_with_survey\nelse:\n    s, optimum = 0, value_no_survey\n\ndecisions = {\n    \"commission_survey\": s,\n    \"drill_if_no_survey\": d0,\n    \"drill_after_favourable\": dF,\n    \"drill_after_unfavourable\": dU,\n    \"stimulate_poor_well\": t_best\n}\n\nprint(\"Decision:\", decisions)\nprint(f\"Maximum expected value: {optimum * 1000:,.2f} EUR\")\n```\n\nThis gives an expected value of 201,000 EUR. The optimal policy is to commission the survey; if the report is favourable, drill; if it is unfavourable, sell; and if a drilled well is poor, do not stimulate it.\n\n```json\n{\n  \"objective_value\": 201000,\n  \"objective_label\": \"maximum expected net present value in EUR\",\n  \"decision\": {\n    \"commission_survey\": 1,\n    \"drill_if_no_survey\": 1,\n    \"drill_after_favourable\": 1,\n    \"drill_after_unfavourable\": 0,\n    \"stimulate_poor_well\": 0\n  },\n  \"sense\": \"max\",\n  \"model_class\": \"finite-horizon Bayesian decision tree with sequential binary choices\",\n  \"assumptions\": [\n    \"I interpret the track record as P(good|favourable)=0.70 and P(favourable|good)=0.80.\",\n    \"The reservoir is binary: good or poor, with prior probability 0.35 of being good.\",\n    \"Stimulation success probability 0.35 applies after a poor reservoir has been observed, and the resulting well values are as stated.\",\n    \"All monetary figures are present values, so no additional discounting is applied.\",\n    \"Buyers observe any filed survey report, so the stated report-contingent sale prices apply.\",\n    \"Contingent decisions are specified for branches that may not be reached under the ex ante optimal first decision.\"\n  ]\n}\n```",
+   "code": "p0 = 14 / 40\np_good_fav = 0.70   # P(G | F)\np_fav_good = 0.80   # P(F | G)\n\npF = p0 * p_fav_good / p_good_fav\npU = 1.0 - pF\nqF = p_good_fav\nqU = p0 * (1.0 - p_fav_good) / pU\n\ndef poor_continuation(t):\n    if t == 0:\n        return 100.0\n    return -150.0 + 0.35 * 450.0 + 0.65 * 100.0\n\ndef drilling_value(q_good, t):\n    return (\n        -400.0\n        + q_good * 1500.0\n        + (1.0 - q_good) * poor_continuation(t)\n    )\n\nt_best = 1 if poor_continuation(1) > poor_continuation(0) else 0\n\ndef drill_or_sell(drill_value, sell_value):\n    if drill_value >= sell_value:\n        return 1, drill_value\n    return 0, sell_value\n\nd0, value_no_survey = drill_or_sell(\n    drilling_value(p0, t_best), 120.0\n)\n\ndF, value_F = drill_or_sell(\n    drilling_value(qF, t_best), 300.0\n)\n\ndU, value_U = drill_or_sell(\n    drilling_value(qU, t_best), 40.0\n)\n\nvalue_with_survey = -95.0 + pF * value_F + pU * value_U\n\nif value_with_survey > value_no_survey:\n    s, optimum = 1, value_with_survey\nelse:\n    s, optimum = 0, value_no_survey\n\ndecisions = {\n    \"commission_survey\": s,\n    \"drill_if_no_survey\": d0,\n    \"drill_after_favourable\": dF,\n    \"drill_after_unfavourable\": dU,\n    \"stimulate_poor_well\": t_best\n}\n\nprint(\"Decision:\", decisions)\nprint(f\"Maximum expected value: {optimum * 1000:,.2f} EUR\")"
+  }
+ ],
+ "evaluation": {
+  "B1": {
+   "etat": "faux",
+   "regret": 0.054726,
+   "faisable": true,
+   "decision_lue": {
+    "etude": 0,
+    "forer_si_favorable": 1,
+    "forer_si_defavorable": 0,
+    "stimuler": 0
+   }
+  },
+  "agent2": {
+   "etat": "juste",
+   "regret": 0.0,
+   "faisable": true,
+   "decision_lue": {
+    "etude": 1,
+    "forer_si_favorable": 1,
+    "forer_si_defavorable": 0,
+    "stimuler": 0
+   }
+  }
+ },
+ "source": "Campaign `fautes`, run 1. Model: deepseek/deepseek-v4.1-flash-1017."
+}

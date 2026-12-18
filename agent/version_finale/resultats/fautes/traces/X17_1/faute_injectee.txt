@@ -1,0 +1,1 @@
+Use the 'Portions sold' column as the demand of each game.

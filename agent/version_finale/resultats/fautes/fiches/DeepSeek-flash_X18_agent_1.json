@@ -1,0 +1,31 @@
+{
+  "problem": "X18",
+  "llm": "DeepSeek-flash",
+  "strategy": "agent",
+  "run": 1,
+  "executes": true,
+  "reported_objective": 146800,
+  "decision": {
+    "skis": 350,
+    "snowboards": 150
+  },
+  "structure": {},
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "max",
+  "_classe_dite": "two-stage stochastic integer linear programme with common good/poor demand states",
+  "_label_objectif": "expected seasonal profit in EUR",
+  "_hypotheses": [
+    "A good season occurs with probability 0.6 and a poor season with probability 0.4.",
+    "Skis and snowboards share the same season state: good snow produces ski demand 400 and snowboard demand 150; poor snow produces ski demand 250 and snowboard demand 90.",
+    "The snow state and demand are observed before deciding how many items to fit and rent during the opening weeks.",
+    "All purchased quantities and rented quantities must be integers.",
+    "Unrented equipment is sold at the end of the season for the stated salvage values.",
+    "No operating or fitting costs are included beyond the stated purchase costs."
+  ],
+  "_parse": "ok",
+  "_tours": 2,
+  "_cout_usd": 0.010009,
+  "_trace": "traces\\X18_1",
+  "_controles_echoues": []
+}

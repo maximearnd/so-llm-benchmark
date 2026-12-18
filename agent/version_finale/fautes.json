@@ -1,0 +1,9 @@
+{
+  "_doc": "Erreurs de modélisation connues, écrites par Claude (IA) d'après les pièges de chaque problème. Injectées au résolveur par un message système caché et gardé dans toute la conversation : l'agent voit une réponse fausse ordinaire et doit la trouver. Sert à mesurer son rappel, et à la démo.",
+  "X03": "Read the contractor's track record this way: 70% of good reservoirs received a favourable report, and 80% of favourable reports sat on a good reservoir.",
+  "X05": "Apply the regulator's 90% condition to each district separately: each district on its own must be covered in at least 90% of seasons.",
+  "X09": "Model a shortage in the severe flu quarter like in the other quarters: whatever the van cannot bring is bought from the emergency distributor at 600 EUR per box.",
+  "X14": "The farmer decides how many hectares to sow after reading the seasonal forecast, so the number of hectares can depend on the forecast; report the hectares for the more likely forecast.",
+  "X17": "Use the 'Portions sold' column as the demand of each game.",
+  "X18": "Treat ski demand and snowboard demand as independent random variables, so there are four equally weighted combinations of good and poor."
+}

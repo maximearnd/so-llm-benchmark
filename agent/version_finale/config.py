@@ -24,6 +24,9 @@ EFFORT_NOTATION = "low"     # le résolveur reste au défaut du modèle (protoco
 MAX_CORRECTIONS = 2                    # tours de correction au plus, après le premier tour
 MARQUEUR_RIEN = "RIEN A CORRIGER"      # réponse de l'agent quand il n'a rien à signaler
 INSTRUCTIONS_CORRECTEUR = os.path.join(ICI, "instructions", "correcteur.md")
+RETOUR_NEUTRE = ("Please check your answer carefully against the problem statement. If anything is wrong, "
+                 "give a corrected model, corrected code and the same final JSON block as before.")
+FAUTES = os.path.join(ICI, "fautes.json")   # erreurs de modélisation connues, à injecter (campagne --faute, démo)
 
 # --- Exécution du code rendu ---------------------------------------------------------------
 DELAI_EXECUTION_S = 120

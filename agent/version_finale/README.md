@@ -10,11 +10,15 @@ sans adaptation.
 python campagne.py essai_banque P01 P05 P11 P14 P15 --essais 3      # notre banque (+3)
 python campagne.py autre_groupe --banque chemin/vers/leur/benchmark  # banque d'un autre groupe (+4)
 python campagne.py inedits X03 X05 X13 --conditions B agent          # problèmes durcis de agent/problemes
+python campagne.py fautes X03 X05 X09 X17 X18 --faute --conditions B agent          # fautes injectées (rappel)
+python campagne.py fautes_neutre X03 X05 X09 X17 X18 --faute --neutre --conditions B agent  # témoin neutre
 python campagne.py essai_banque --renoter                            # renote, sans appel au résolveur
 ```
 
 Prérequis : Python 3.10+, les bibliothèques importées par les `reference.py` (numpy, scipy), une clé OpenRouter dans la
 variable `OPENROUTER_API_KEY` ou dans le fichier `config.CHEMIN_CLE` (hors du repo).
+
+**Démo Streamlit : [`demo/`](demo/README.md)** (`streamlit run agent/version_finale/demo/app.py`).
 
 ## Les trois conditions, appariées
 
@@ -40,7 +44,8 @@ La condition A se lance avec `benchmark/_tools/run_llm.py`, elle ne dépend pas 
 | `config.py` | modèles, nombre de tours, délais, budget, chemins | non |
 | `llm.py` | appel OpenRouter, journal des coûts réels, plafond de budget | non |
 | `reponse.py` | bloc JSON final, code Python, exécution isolée du code | non |
-| `controles.py` | contrôles SO déterministes (format, exécution, E10, E8) | non |
+| `controles.py` | contrôles SO déterministes (format, exécution, E10, E8), preuves en anglais comme la consigne | non |
+| `fautes.json` | fautes de modélisation connues, injectées par `--faute` (mesure du rappel) | non |
 | `instructions/correcteur.md` | consigne de l'agent correcteur, modifiable sans toucher au code | non |
 | `boucle.py` | la boucle : énoncé → B, C, agent ; trace de chaque tour | **non** |
 | `notation.py` | métriques après coup : `score.py` pour notre banque, `evaluer()` sinon | oui |

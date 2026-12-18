@@ -1,0 +1,28 @@
+{
+  "problem": "X17",
+  "llm": "DeepSeek-flash",
+  "strategy": "B",
+  "run": 1,
+  "executes": true,
+  "reported_objective": 1907.5,
+  "decision": {
+    "portions_cooked": 300
+  },
+  "structure": {},
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "max",
+  "_classe_dite": "single-period discrete newsvendor with empirical demand and multiples-of-10 order quantities",
+  "_label_objectif": "maximum expected profit per game in EUR",
+  "_hypotheses": [
+    "The twelve logged games are equally likely and representative of the next game.",
+    "The 'Portions sold' entries are taken as the realised demand observations for the 12 games; sold-out queue counts are not used to adjust demand.",
+    "Unsold portions have zero salvage value.",
+    "Only one cooking decision is made before the game; no additional cooking or purchasing is possible after demand begins."
+  ],
+  "_parse": "ok",
+  "_tours": 1,
+  "_cout_usd": 0.003704,
+  "_trace": "traces\\X17_1",
+  "_controles_echoues": []
+}

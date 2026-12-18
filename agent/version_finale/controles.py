@@ -14,43 +14,43 @@ import config
 
 def json_present(prompt, rep):
     if rep["json"] is None:
-        return "FORMAT", False, f"La réponse ne se termine pas par le bloc JSON demandé ({rep['erreur_json']})."
+        return "FORMAT", False, f"The answer does not end with the required JSON block ({rep['erreur_json']})."
     manquants = [k for k in ("objective_value", "decision", "sense") if k not in rep["json"]]
     if manquants:
-        return "FORMAT", False, f"Le bloc JSON final n'a pas les champs {manquants}."
-    return "FORMAT", True, "Bloc JSON final présent et complet."
+        return "FORMAT", False, f"The final JSON block lacks the fields {manquants}."
+    return "FORMAT", True, "Final JSON block present and complete."
 
 
 def code_present(prompt, rep):
     if not re.search(r"\b(python|code)\b", prompt, re.I):
-        return "FORMAT", None, "Le prompt ne demande pas de code."
+        return "FORMAT", None, "The prompt does not ask for code."
     if not rep["code"]:
-        return "FORMAT", False, "Aucun code Python dans la réponse."
-    return "FORMAT", True, "Code Python présent."
+        return "FORMAT", False, "No Python code in the answer."
+    return "FORMAT", True, "Python code present."
 
 
 def code_tourne(prompt, rep):
     ex = rep["execution"]
     if ex is None:
-        return "EXEC", None, "Pas de code à exécuter."
+        return "EXEC", None, "No code to run."
     if ex["tourne"]:
-        return "EXEC", True, f"Le code tourne ({ex['duree_s']} s)."
+        return "EXEC", True, f"The code runs ({ex['duree_s']} s)."
     fin = (ex["stderr"] or "").strip().splitlines()[-3:]
-    return "EXEC", False, "Le code ne tourne pas. Fin de l'erreur : " + " | ".join(fin)
+    return "EXEC", False, "The code does not run. End of the error: " + " | ".join(fin)
 
 
 def valeur_annoncee_imprimee(prompt, rep):
     """E10 : la valeur annoncée dans le JSON doit figurer dans ce que le code imprime."""
     ex, js = rep["execution"], rep["json"]
     if not ex or not ex["tourne"] or not js or not isinstance(js.get("objective_value"), (int, float)):
-        return "E10", None, "Non applicable (pas de code qui tourne ou pas de valeur annoncée)."
+        return "E10", None, "Not applicable (no running code or no reported value)."
     annonce = float(js["objective_value"])
     nombres = [float(x.replace(",", "")) for x in re.findall(r"-?\d[\d,]*\.?\d*(?:[eE][-+]?\d+)?", ex["stdout"])
                if x.replace(",", "").strip("-.")]
     if any(abs(n - annonce) <= config.TOLERANCE_E10 * max(1.0, abs(annonce)) for n in nombres):
-        return "E10", True, f"La valeur annoncée {annonce:g} est bien imprimée par le code."
-    return "E10", False, (f"La valeur annoncée {annonce:g} n'apparaît nulle part dans la sortie du code : "
-                          "le modèle écrit et le code exécuté ne donnent pas le même résultat.")
+        return "E10", True, f"The reported value {annonce:g} is printed by the code."
+    return "E10", False, (f"The reported value {annonce:g} appears nowhere in the code's output: "
+                          "the written model and the executed code do not give the same result.")
 
 
 def questions_toutes_repondues(prompt, rep):
@@ -61,10 +61,10 @@ def questions_toutes_repondues(prompt, rep):
     phrases = re.split(r"(?<=[.?!])\s+", " ".join(enonce.split()))
     questions = [q for q in phrases if q.endswith("?")]
     if len(questions) < 2:
-        return "E8", None, "Une seule question."
+        return "E8", None, "A single question."
     n = len((rep["json"] or {}).get("decision") or {})
     if n + 2 >= len(questions):
-        return "E8", True, f"{len(questions)} questions, {n} entrées de décision."
+        return "E8", True, f"{len(questions)} questions, {n} decision entries."
     return "E8", False, (f"The text asks {len(questions)} questions but the final JSON \"decision\" has only "
                          f"{n} entr{'y' if n == 1 else 'ies'}. Questions asked: " + " | ".join(questions))
 
@@ -78,6 +78,6 @@ def lancer(prompt, rep):
         try:
             code, ok, preuve = controle(prompt, rep)
         except Exception as e:                     # un contrôle buggé n'arrête pas la boucle
-            code, ok, preuve = "BUG", None, f"le contrôle a planté : {e!r}"
+            code, ok, preuve = "BUG", None, f"the check crashed: {e!r}"
         resultats.append({"nom": controle.__name__, "code": code, "ok": ok, "preuve": preuve})
     return resultats

@@ -1,0 +1,29 @@
+{
+  "problem": "X09",
+  "llm": "DeepSeek-flash",
+  "strategy": "B",
+  "run": 1,
+  "executes": true,
+  "reported_objective": 233750,
+  "decision": {
+    "order_quantity_boxes": 1000
+  },
+  "structure": {},
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "single-period stochastic inventory problem with two-tier emergency recourse and integer order quantity",
+  "_label_objectif": "minimum expected quarterly cost in EUR",
+  "_hypotheses": [
+    "Boxes are indivisible, so the order and recourse quantities are nonnegative integers.",
+    "Leftover boxes have zero salvage value and are destroyed.",
+    "For any shortage, up to 100 boxes are borrowed first at 350 EUR per box, then any remaining shortfall is supplied by the emergency distributor at 600 EUR per box.",
+    "For this optimization I treat a severe flu quarter like the other quarters for shortage recourse: beyond the 100-box van/borrowing capacity, emergency supply is available at 600 EUR per box, satisfying the no-patient-without-drug requirement at a cost.",
+    "Demand is realized before the borrowing and emergency-supply decisions are made."
+  ],
+  "_parse": "ok",
+  "_tours": 1,
+  "_cout_usd": 0.004118,
+  "_trace": "traces\\X09_1",
+  "_controles_echoues": []
+}

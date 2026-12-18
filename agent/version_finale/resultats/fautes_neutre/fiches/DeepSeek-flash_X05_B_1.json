@@ -1,0 +1,29 @@
+{
+  "problem": "X05",
+  "llm": "DeepSeek-flash",
+  "strategy": "B",
+  "run": 1,
+  "executes": true,
+  "reported_objective": 376800,
+  "decision": {
+    "Nordbach": 6,
+    "Sudrain": 6
+  },
+  "structure": {},
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "Two-stage stochastic integer program with individual chance constraints",
+  "_label_objectif": "minimum expected total cost for the season (EUR)",
+  "_hypotheses": [
+    "I read the regulator's 90% condition separately for each disconnected district, not as a single joint 90% probability, because a generator in one district cannot help the other.",
+    "Purchased generators are indivisible integer units.",
+    "Unused purchased generators have no salvage value or rental revenue.",
+    "Emergency rentals are available at exactly 45,000 EUR per missing generator for the season."
+  ],
+  "_parse": "ok",
+  "_tours": 1,
+  "_cout_usd": 0.002506,
+  "_trace": "traces\\X05_1",
+  "_controles_echoues": []
+}

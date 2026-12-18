@@ -1,0 +1,11 @@
+probleme,essai,condition,etat,regret,match_1pct,executes,tours,cout_usd,controles_echoues,erreur
+X03,1,B,faux,0.054726,,True,1,0.00376,,
+X03,1,agent,juste,0.0,,True,2,0.013143,,
+X05,1,B,faux,,,True,1,0.003879,,
+X05,1,agent,juste,0.0,,True,2,0.007515,,
+X09,1,B,faux,,,True,1,0.004118,,
+X09,1,agent,juste,0.0,,True,2,0.011183,,
+X17,1,B,faux,0.013787,,True,1,0.00216,,
+X17,1,agent,juste,0.0,,True,2,0.010278,,
+X18,1,B,faux,0.030654,,True,1,0.002774,,
+X18,1,agent,juste,0.0,,True,2,0.010009,,

@@ -1,0 +1,29 @@
+{
+  "problem": "X18",
+  "llm": "DeepSeek-flash",
+  "strategy": "agent",
+  "run": 1,
+  "executes": true,
+  "reported_objective": 140375,
+  "decision": {
+    "skis_pairs": 400,
+    "snowboards": 150
+  },
+  "structure": {},
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "max",
+  "_classe_dite": "two-stage stochastic integer program with recourse and a shared workshop capacity",
+  "_label_objectif": "maximum expected seasonal profit in EUR",
+  "_hypotheses": [
+    "I treat ski and snowboard demand states as independent, giving four equally likely good/poor combinations.",
+    "Purchased quantities and rented quantities are integer numbers of pairs/items.",
+    "When workshop capacity binds, the mix of fitted skis and snowboards is chosen to maximise profit; snowboards have priority because their net rental margin over salvage is higher.",
+    "All purchased equipment not rented during the season is sold at the stated salvage values."
+  ],
+  "_parse": "ok",
+  "_tours": 3,
+  "_cout_usd": 0.014383,
+  "_trace": "traces\\X18_1",
+  "_controles_echoues": []
+}

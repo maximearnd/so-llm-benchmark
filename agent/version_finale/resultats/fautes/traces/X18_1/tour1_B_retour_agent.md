@@ -1,0 +1,5 @@
+No automatic checks failed.
+
+1. **Wrong uncertainty structure and probabilities.** The answer treats ski and snowboard demand as independent with four equally weighted scenarios, including mixed states such as \((250,150)\) and \((400,90)\). This contradicts the text: “Seasons are good 60% of the time” and “Ski and snowboard customers react to the same snow reports: when the season is good it is good for both, and when it is poor it is poor for both.” Thus there are only the common-good and common-poor states, with the stated 60/40 probabilities. The scenario list, objective weighting, assumption list, code loop, expected value and final decision all need reconsidering under that corrected uncertainty model.
+
+Please correct the model and code accordingly, and return the same final JSON block as before.

@@ -1,0 +1,28 @@
+{
+  "problem": "X17",
+  "llm": "DeepSeek-flash",
+  "strategy": "B",
+  "run": 1,
+  "executes": true,
+  "reported_objective": 1907.5,
+  "decision": {
+    "portions_to_cook": 300
+  },
+  "structure": {},
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "max",
+  "_classe_dite": "single-period discrete newsvendor expected-profit maximization with empirical equiprobable demand and a multiples-of-10 lot constraint",
+  "_label_objectif": "expected profit per game (EUR)",
+  "_hypotheses": [
+    "I read the 'Portions sold' entries as the demand observations for the 12 past games and do not add sold-out queue counts to those demand observations.",
+    "The next game's demand is equally likely to take each of the 12 recorded demand values.",
+    "The cooking quantity must be a nonnegative multiple of 10 and must be chosen before the game starts.",
+    "Unsold portions have zero salvage value."
+  ],
+  "_parse": "ok",
+  "_tours": 1,
+  "_cout_usd": 0.00216,
+  "_trace": "traces\\X17_1",
+  "_controles_echoues": []
+}

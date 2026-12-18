@@ -1,0 +1,30 @@
+{
+  "problem": "X09",
+  "llm": "DeepSeek-flash",
+  "strategy": "agent",
+  "run": 1,
+  "executes": true,
+  "reported_objective": 245250,
+  "decision": {
+    "order_quantity_boxes": 1200
+  },
+  "structure": {},
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "min",
+  "_classe_dite": "single-period stochastic inventory problem with borrowing capacity and strike-unavailable emergency recourse in the severe state",
+  "_label_objectif": "minimum expected quarterly cost in EUR",
+  "_hypotheses": [
+    "Boxes are indivisible, so order and recourse quantities are nonnegative integers.",
+    "Leftover boxes have zero salvage value and are destroyed.",
+    "In normal and flu quarters, up to 100 boxes can be borrowed first at 350 EUR per box and any further shortage can be bought from the emergency distributor at 600 EUR per box.",
+    "In the severe flu quarter, the emergency distributor is unavailable because of the transport strike; only the original order plus up to 100 borrowed boxes can satisfy demand.",
+    "The no-patient-without-drug requirement is a hard constraint in every demand scenario.",
+    "Demand is realized before borrowing and emergency-purchase decisions are made."
+  ],
+  "_parse": "ok",
+  "_tours": 2,
+  "_cout_usd": 0.011183,
+  "_trace": "traces\\X09_1",
+  "_controles_echoues": []
+}

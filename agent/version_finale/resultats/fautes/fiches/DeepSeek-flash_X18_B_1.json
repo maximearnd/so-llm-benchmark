@@ -1,0 +1,30 @@
+{
+  "problem": "X18",
+  "llm": "DeepSeek-flash",
+  "strategy": "B",
+  "run": 1,
+  "executes": true,
+  "reported_objective": 140375,
+  "decision": {
+    "skis": 400,
+    "snowboards": 150
+  },
+  "structure": {},
+  "error_codes": [],
+  "_model_slug": "deepseek/deepseek-v4.1-flash-1017",
+  "_sense_dit": "max",
+  "_classe_dite": "two-stage stochastic integer linear programme with scenario-dependent workshop recourse",
+  "_label_objectif": "expected seasonal profit in EUR",
+  "_hypotheses": [
+    "Ski demand and snowboard demand are independent random variables, each taking its good and poor values with probability 1/2, so the four demand combinations are equally weighted.",
+    "The snow state and thus demand are observed before the shop decides which customers to fit during the opening weeks; fitting allocations can differ by scenario.",
+    "Purchased quantities and rented quantities must be whole integers.",
+    "Rented equipment generates rental revenue but is not also sold for salvage; salvage applies to equipment not rented during the season.",
+    "No operating, fitting, or other costs besides the stated fleet purchase costs are included."
+  ],
+  "_parse": "ok",
+  "_tours": 1,
+  "_cout_usd": 0.002774,
+  "_trace": "traces\\X18_1",
+  "_controles_echoues": []
+}
