@@ -15,12 +15,18 @@
     "nom": "code_tourne",
     "code": "EXEC",
     "ok": true,
-    "preuve": "Le code tourne (0.1 s)."
+    "preuve": "Le code tourne (0.2 s)."
   },
   {
     "nom": "e10_valeur_annoncee_imprimee",
     "code": "E10",
     "ok": true,
     "preuve": "La valeur annoncée 5436.35 est bien imprimée par le code."
+  },
+  {
+    "nom": "questions_toutes_repondues",
+    "code": "E8",
+    "ok": null,
+    "preuve": "Une seule question quantitative."
   }
 ]

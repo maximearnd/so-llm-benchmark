@@ -1,6 +1,6 @@
 {
   "cas": "DeepSeek-flash_P09_A_1",
-  "date": "2026-12-18T16:30:49",
+  "date": "2026-12-18T18:50:40",
   "infos": {
     "probleme": "P09",
     "modele": "DeepSeek-flash",
@@ -12,9 +12,7 @@
     "source": "benchmark/reponses/DeepSeek-flash_P09_A_1.json"
   },
   "modele_agent": null,
-  "echecs": [
-    "code_present"
-  ],
+  "echecs": [],
   "controles": [
     {
       "nom": "json_present",
@@ -25,8 +23,8 @@
     {
       "nom": "code_present",
       "code": "FORMAT",
-      "ok": false,
-      "preuve": "Aucun code Python dans la réponse."
+      "ok": null,
+      "preuve": "Le prompt ne demande pas de code."
     },
     {
       "nom": "code_tourne",
@@ -39,6 +37,12 @@
       "code": "E10",
       "ok": null,
       "preuve": "Non applicable (pas de code qui tourne ou pas de valeur annoncée)."
+    },
+    {
+      "nom": "questions_toutes_repondues",
+      "code": "E8",
+      "ok": null,
+      "preuve": "Une seule question quantitative."
     }
   ],
   "feedback": null

@@ -1,6 +1,6 @@
 {
   "cas": "DeepSeek-flash_P04_B_1",
-  "date": "2026-12-18T16:30:31",
+  "date": "2026-12-18T18:49:53",
   "infos": {
     "probleme": "P04",
     "modele": "DeepSeek-flash",
@@ -30,13 +30,19 @@
       "nom": "code_tourne",
       "code": "EXEC",
       "ok": true,
-      "preuve": "Le code tourne (0.8 s)."
+      "preuve": "Le code tourne (2.2 s)."
     },
     {
       "nom": "e10_valeur_annoncee_imprimee",
       "code": "E10",
       "ok": true,
       "preuve": "La valeur annoncée 393504 est bien imprimée par le code."
+    },
+    {
+      "nom": "questions_toutes_repondues",
+      "code": "E8",
+      "ok": null,
+      "preuve": "Une seule question quantitative."
     }
   ],
   "feedback": null

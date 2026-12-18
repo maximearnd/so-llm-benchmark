@@ -41,6 +41,12 @@ the sentence of the problem, or the line of the answer, that shows it.
 - Only raise a point you are confident about: a wrong criticism makes a correct answer worse.
   At most four points, the most damaging first. Questions of interpretation that the text
   leaves open are not problems.
+- Point only at modelling errors: something in the model that contradicts the text, or
+  something the text requires that the model lacks. Never claim that a number is suboptimal
+  from your own calculation: you do not have the solution, and the other model's arithmetic,
+  run in code, is more reliable than yours.
+- Ignore presentation: field names, labels, wording, extra entries, missing optional fields.
+  They do not change the decision and are not worth a correction round.
 - Write to the other model directly, in English, as a short list of problems.
 - For each problem: what is wrong, the evidence (quote), and what must be reconsidered.
   Do not give the corrected model, and never give a numerical answer.

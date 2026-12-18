@@ -8,8 +8,8 @@
   {
     "nom": "code_present",
     "code": "FORMAT",
-    "ok": false,
-    "preuve": "Aucun code Python dans la réponse."
+    "ok": null,
+    "preuve": "Le prompt ne demande pas de code."
   },
   {
     "nom": "code_tourne",
@@ -22,5 +22,11 @@
     "code": "E10",
     "ok": null,
     "preuve": "Non applicable (pas de code qui tourne ou pas de valeur annoncée)."
+  },
+  {
+    "nom": "questions_toutes_repondues",
+    "code": "E8",
+    "ok": true,
+    "preuve": "2 questions, 2 entrées de décision."
   }
 ]

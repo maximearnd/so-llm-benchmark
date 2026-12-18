@@ -3,5 +3,5 @@
   "code_retour": 0,
   "stdout": "shuttles = 10\nexpected_total_cost_EUR = 5436.3545645463\nprobability_no_taxis = 0.96327821763\nexpected_taxi_passengers = 1.3982524825499993\n",
   "stderr": "",
-  "duree_s": 0.1
+  "duree_s": 0.2
 }

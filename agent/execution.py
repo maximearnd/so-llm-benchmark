@@ -14,12 +14,21 @@ import reglages
 def extraire_json(texte):
     """Dernier bloc ```json de la réponse. Renvoie (dict ou None, message d'erreur ou None)."""
     blocs = re.findall(r"```json\s*(.*?)```", texte, re.S)
-    if not blocs:
-        return None, "aucun bloc json dans la réponse"
-    try:
-        return json.loads(blocs[-1].strip()), None
-    except json.JSONDecodeError as e:
-        return None, f"bloc json illisible : {e}"
+    if blocs:
+        try:
+            return json.loads(blocs[-1].strip()), None
+        except json.JSONDecodeError as e:
+            return None, f"bloc json illisible : {e}"
+    # sans balise : le dernier objet JSON du texte qui contient "decision"
+    dec = json.JSONDecoder()
+    for m in reversed([m.start() for m in re.finditer(r"\{", texte)]):
+        try:
+            obj, _ = dec.raw_decode(texte[m:])
+        except json.JSONDecodeError:
+            continue
+        if isinstance(obj, dict) and "decision" in obj:
+            return obj, None
+    return None, "aucun bloc json dans la réponse"
 
 
 def extraire_code(texte):

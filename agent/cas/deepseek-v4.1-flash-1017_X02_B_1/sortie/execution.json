@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "Optimal expected net margin EUR: 330177.5\nCannons rented in November: 6\nPermanent instructors at end December:\n  if December good: 12\n  if December poor: 5\nAgency instructors in mid-January:\n  snow=G, demand=B: hire 0; lesson demand=7500.00\n  snow=G, demand=Q: hire 0; lesson demand=3000.00\n  snow=P, demand=B: hire 7; lesson demand=6975.00\n  snow=P, demand=Q: hire 0; lesson demand=2790.00\nExpected skier-day margin: 338450.0\nExpected lesson net margin after instructor costs: 75727.5\n",
+  "stderr": "",
+  "duree_s": 0.1
+}

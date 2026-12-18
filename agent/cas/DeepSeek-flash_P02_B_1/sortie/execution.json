@@ -3,5 +3,5 @@
   "code_retour": 0,
   "stdout": "teams_committed = 50\nexpected_cost = 67991.0\n",
   "stderr": "",
-  "duree_s": 0.1
+  "duree_s": 0.2
 }

@@ -3,5 +3,5 @@
   "code_retour": 0,
   "stdout": "rights_purchased_MWh = 600.0\nexpected_net_cost_EUR = 16000.0\nperfect_information_expected_cost = 16000.0\nvalue_of_perfect_information = 0.0\n",
   "stderr": "",
-  "duree_s": 0.8
+  "duree_s": 2.1
 }

@@ -3,5 +3,5 @@
   "code_retour": 0,
   "stdout": "Bikes left per night: 28\nObjective value (EUR/day): 25.2\nEmpirical stockout days: 3\n",
   "stderr": "",
-  "duree_s": 0.0
+  "duree_s": 0.1
 }

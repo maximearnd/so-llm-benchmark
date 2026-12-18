@@ -22,5 +22,11 @@
     "code": "E10",
     "ok": true,
     "preuve": "La valeur annoncée 12983.3 est bien imprimée par le code."
+  },
+  {
+    "nom": "questions_toutes_repondues",
+    "code": "E8",
+    "ok": true,
+    "preuve": "2 questions, 2 entrées de décision."
   }
 ]

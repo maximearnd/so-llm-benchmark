@@ -5,7 +5,7 @@ Objectifs et barème : [docs/bonus_agent/bonus_agent_objectifs_et_marche_a_suivr
 
 ## Démarrer
 
-1. Mettre la clé OpenRouter dans un fichier texte **hors du repo** : `~/.cles/openrouter.txt` (seulement la clé). Autre chemin : changer `CHEMIN_CLE` dans `reglages.py`.
+1. Mettre la clé OpenRouter dans un fichier texte **hors du repo** : par défaut `cle_open_router.txt` dans le dossier qui contient le repo (seulement la clé). Autre chemin : changer `CHEMIN_CLE` dans `reglages.py`.
 2. `pip install -r requirements.txt` (RSOME sert au code rendu par les LLM et à `score.py`).
 3. Ouvrir `agent/pipeline.ipynb` et lancer les cellules dans l'ordre.
 
@@ -16,7 +16,9 @@ Objectifs et barème : [docs/bonus_agent/bonus_agent_objectifs_et_marche_a_suivr
 | Instructions de l'agent correctif | `instructions/agent_correctif.md` |
 | Instructions du juge | `instructions/juge.md` |
 | Contrôles automatiques | `controles.py` : écrire une fonction, l'ajouter à `CONTROLES` |
-| Modèles, clé, délais, seuils, contrôles désactivés | `reglages.py` |
+| Modèles, clé, budget, effort de raisonnement, délais, seuils, contrôles désactivés | `reglages.py` |
+| Ce que le juge sait en plus de `score.py` (alias, chiffrages acceptés, cartes à deux réponses) | `evaluation_complement.json` |
+| Un problème durci | `problemes/XNN_nom/` (`description.md`, `reference.py`, `reference.json`) |
 
 Dans les `.md`, les champs `{enonce}`, `{reponse}`, `{controles}` (agent) et `{enonce}`, `{reference}`, `{reponse_avant}`, `{reponse_apres}` (juge) sont remplis par la pipeline. Une accolade littérale s'écrit `{{` `}}`.
 
@@ -25,7 +27,7 @@ Dans les `.md`, les champs `{enonce}`, `{reponse}`, `{controles}` (agent) et `{e
 | Fichier | Rôle |
 |---|---|
 | `pipeline.ipynb` | point d'entrée |
-| `pipeline.py` | `analyser`, `reessayer`, `juger`, `boucler` |
+| `pipeline.py` | `analyser`, `reessayer`, `juger`, `boucler`, `resoudre`, `experience`, `bilan` |
 | `controles.py` | les contrôles SO |
 | `juge.py` | jugement avant / après : métriques de `score.py`, puis juge LLM |
 | `execution.py` | extraction du JSON et du code, exécution avec délai |
@@ -33,6 +35,10 @@ Dans les `.md`, les champs `{enonce}`, `{reponse}`, `{controles}` (agent) et `{e
 | `reglages.py` | tous les réglages |
 | `convertir_campagne.py` | `benchmark/reponses/` vers `cas/` |
 | `cas/` | un dossier par réponse de LLM, avec sa `sortie/` |
+| `experiences/` | une expérience = une configuration figée + ses cas + `bilan.json` |
+| `problemes/` | problèmes durcis écrits pour tester l'agent (hors benchmark, IA déclarée) |
+| `journal_couts.csv` | chaque appel : tokens, coût réel, coût équivalent Haiku |
+| `JOURNAL.md` | ce qui a été essayé, ce qui a marché, ce qui reste |
 
 ## Un dossier de cas
 
@@ -54,5 +60,4 @@ L'agent et les contrôles ne lisent jamais la référence (`reference.*`, `resul
 ## Limites connues
 
 - Le code des LLM tourne en local dans un sous-processus avec un délai maximal (`-I`, dossier temporaire). Ce n'est pas un vrai bac à sable.
-- Les réponses en stratégie A ne contiennent pas de code : le contrôle `code_present` échoue sur elles. À désactiver si l'on part de A.
 - Le contrôle E10 cherche la valeur annoncée parmi les nombres imprimés par le code : c'est un contrôle permissif, pris comme exemple.

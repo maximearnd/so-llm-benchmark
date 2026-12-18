@@ -3,5 +3,5 @@
   "code_retour": 0,
   "stdout": "success: True\nmessage: Optimization terminated successfully. (HiGHS Status 7: Optimal)\ndairy ha = 157.89473684210526\nbeef ha  = 36.842105263157904\nsheep ha = 105.26315789473682\nexpected profit = 393503.947368421\n",
   "stderr": "",
-  "duree_s": 0.8
+  "duree_s": 2.2
 }

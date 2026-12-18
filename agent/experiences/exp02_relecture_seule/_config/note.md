@@ -1,0 +1,1 @@
+Instructions v3 (modélisation seulement, pas d'optimalité calculée, pas de présentation). Agent seul, sans nouvel essai du résolveur : 2 réponses justes (faux positifs à éviter) et 2 fausses (à attraper).

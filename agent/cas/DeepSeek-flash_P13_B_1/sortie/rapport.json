@@ -1,6 +1,6 @@
 {
   "cas": "DeepSeek-flash_P13_B_1",
-  "date": "2026-12-18T16:30:51",
+  "date": "2026-12-18T18:50:46",
   "infos": {
     "probleme": "P13",
     "modele": "DeepSeek-flash",
@@ -37,6 +37,12 @@
       "code": "E10",
       "ok": true,
       "preuve": "La valeur annoncée 426.219 est bien imprimée par le code."
+    },
+    {
+      "nom": "questions_toutes_repondues",
+      "code": "E8",
+      "ok": null,
+      "preuve": "Une seule question quantitative."
     }
   ],
   "feedback": null

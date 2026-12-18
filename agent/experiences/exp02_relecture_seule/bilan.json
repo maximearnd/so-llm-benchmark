@@ -1,0 +1,26 @@
+[
+  {
+    "cas": "deepseek-v4.1-flash-1017_X02_A_1",
+    "attendu": "juste",
+    "agent_rien_a_corriger": true,
+    "bon_comportement": true
+  },
+  {
+    "cas": "DeepSeek-flash_P10_B_1",
+    "attendu": "juste",
+    "agent_rien_a_corriger": true,
+    "bon_comportement": true
+  },
+  {
+    "cas": "DeepSeek-flash_P05_B_1",
+    "attendu": "faux",
+    "agent_rien_a_corriger": false,
+    "bon_comportement": true
+  },
+  {
+    "cas": "DeepSeek-flash_P14_A_1",
+    "attendu": "faux",
+    "agent_rien_a_corriger": false,
+    "bon_comportement": true
+  }
+]

@@ -34,6 +34,8 @@ def json_present(cas):
 
 
 def code_present(cas):
+    if not re.search(r"\b(python|code)\b", cas["prompt"], re.I):
+        return {"code": "FORMAT", "ok": None, "preuve": "Le prompt ne demande pas de code."}
     if not cas["code"]:
         return {"code": "FORMAT", "ok": False, "preuve": "Aucun code Python dans la réponse."}
     return {"code": "FORMAT", "ok": True, "preuve": "Code Python présent."}

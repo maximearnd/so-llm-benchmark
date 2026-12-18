@@ -1,0 +1,7 @@
+{
+  "tourne": true,
+  "code_retour": 0,
+  "stdout": "Cannons rented in November: 3\nInstructors hired after good December: 13\nInstructors hired after poor December: 4\nAgency instructors after good December: {'B': 0, 'Q': 0}\nAgency instructors after poor December: {'B': 5, 'Q': 0}\nExpected seasonal margin: 359790.00 EUR\n",
+  "stderr": "",
+  "duree_s": 0.1
+}

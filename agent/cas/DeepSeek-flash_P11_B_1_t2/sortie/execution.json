@@ -3,5 +3,5 @@
   "code_retour": 0,
   "stdout": "Optimal N for expected cost: 2 Expected cost: 8284.202711513823\nOptimal N for worst 5%: 2 CVaR95: 36000.0\n",
   "stderr": "",
-  "duree_s": 2.5
+  "duree_s": 2.3
 }

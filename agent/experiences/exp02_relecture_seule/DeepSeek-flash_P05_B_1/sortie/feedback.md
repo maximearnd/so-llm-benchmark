@@ -1,0 +1,7 @@
+No automatic check failed.
+
+1. You relaxed a firm requirement. The problem says: “The plant can absorb at most 70,000 litres per week.” Your answer instead assumes: “the unavoidable wet-week surplus can still be transported to the plant and discarded there at no extra cost.” This is an invented way out of a stated limit. Since the wet scenario produces 75,000 litres and the text also says “Milk that is produced must reach the plant”, you must reconsider whether the literal problem is infeasible; if it is, the answer should say so clearly rather than add a discarding assumption.
+
+2. The mathematical formulation in step 6 omits the plant absorption limit entirely. Its constraints are only the run capacities, the Fontbelle split, and nonnegativity; there is no constraint reflecting “at most 70,000 litres per week.” A firm requirement from the text is missing from the model. This must be handled explicitly, not through an assumption that contradicts the text.
+
+Please revise the model and code to respect the plant absorption limit literally, and update the final JSON accordingly. If the literal problem has no feasible solution, say so in the model/assumptions and leave the decision empty. End with the same JSON block format.

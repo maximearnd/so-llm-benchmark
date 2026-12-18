@@ -1,0 +1,32 @@
+{
+  "id": "X02",
+  "sense": "max",
+  "objective": 330177.5,
+  "decision": {
+    "canons": 6,
+    "moniteurs_bonne_neige": 12,
+    "moniteurs_mauvaise_neige": 5
+  },
+  "motifs": {
+    "canons": "cannon|snow.?gun|snowmak",
+    "moniteurs_bonne_neige": "instruct.*(good|snowy|white|plenty|abundant|heavy)|(good|snowy)[^/]*instruct",
+    "moniteurs_mauvaise_neige": "instruct.*(poor|bad|dry|thin|light|low|little)|(poor|bad|dry)[^/]*instruct",
+    "_un_seul_nombre": "instruct"
+  },
+  "pieges": {
+    "moniteurs_non_adaptes": {
+      "decision": [
+        6,
+        5
+      ],
+      "regret": 0.010070340952972264
+    },
+    "exigence_en_esperance": "5 canons, viole l'exigence",
+    "bayes_14_sur_20": "5 moniteurs après bon décembre, regret 1 %"
+  },
+  "verifie_par": [
+    "enumeration",
+    "milp"
+  ],
+  "auteur": "Claude (IA), déclaré"
+}
