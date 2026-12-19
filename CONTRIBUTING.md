@@ -23,10 +23,10 @@ Petites corrections de doc (typo, README) : commit direct sur `main` accepté, a
 
 ## Règles qui protègent le benchmark
 
-- **Ne pas réorganiser `benchmark/`.** Les scripts reposent sur cette arborescence (chemins relatifs à `benchmark/`) et le brief l'impose.
+- **Ne pas réorganiser l'intérieur de `1_benchmark/`.** Les scripts reposent sur cette arborescence (chemins relatifs au dossier, quel que soit son nom) et le brief l'impose.
 - **`reference.tex` est écrit par un humain.** Claude peut aider sur le code et la rédaction, pas sur la formulation de référence (slide 18 du brief), sinon le LLM est testé contre lui-même. Tout usage d'IA est déclaré dans `metadata.yaml`.
 - **Toute modification d'une référence passe par une PR relue**, avec dans la description les anciennes et nouvelles valeurs de `results.json`. Une référence fausse invalide tous les scores calculés contre elle.
-- **Modifier une `description.md` impose de régénérer les prompts** (`python benchmark/_tools/faire_prompts.py`) dans le même commit.
+- **Modifier une `description.md` impose de régénérer les prompts** (`python 1_benchmark/_tools/faire_prompts.py`) dans le même commit.
 - **Après le gel du 20/01/2027**, plus aucune modification de `description.md`, `data.*`, `reference.*`, `_tools/prompts.md`, `_tools/grille.json`. Toute exception est une fiche dans `docs/decisions/`.
 - **Jamais de clé API dans un fichier.** `OPENROUTER_API_KEY` vit dans le shell ou dans `.env` (ignoré par git).
 

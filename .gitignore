@@ -24,7 +24,7 @@ desktop.ini
 *.fls
 *.fdb_latexmk
 
-# Paquet de rendu genere par benchmark/_tools/faire_paquet.sh
+# Paquet de rendu genere par 1_benchmark/_tools/faire_paquet.sh
 benchmark_so_*.zip
 
 # Reglages Claude perso (le CLAUDE.md partage, lui, est versionne)

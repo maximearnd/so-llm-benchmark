@@ -9,9 +9,9 @@ Le brief complet : [docs/brief/SO_mini_challenge_slides_1.pdf](docs/brief/SO_min
 
 | Date | Quoi | Où ça se joue dans le repo |
 |---|---|---|
-| 20/01/2027 | Gel du protocole : problèmes, prompts, métriques figés | `benchmark/` |
-| 31/01/2027 | Paquet benchmark (zip, un dossier par problème) | `benchmark/_tools/faire_paquet.sh` |
-| 28/02/2027 | Rendu final : journal d'expérience + rapport de 10 pages max | `rapport/` |
+| 20/01/2027 | Gel du protocole : problèmes, prompts, métriques figés | `1_benchmark/` |
+| 31/01/2027 | Paquet benchmark (zip, un dossier par problème) | `1_benchmark/_tools/faire_paquet.sh` |
+| 28/02/2027 | Rendu final : journal d'expérience + rapport de 10 pages max | `3_rapport/` |
 
 ## Où trouver quoi
 
@@ -28,7 +28,8 @@ Le brief complet : [docs/brief/SO_mini_challenge_slides_1.pdf](docs/brief/SO_min
 │   ├── decisions/       ← une fiche par décision de groupe (pourquoi on a tranché X)
 │   └── reunions/        ← comptes-rendus de réunion
 │
-├── benchmark/           ← LE livrable du 31/01 (structure imposée, ne pas réorganiser)
+├── 1_benchmark/         ← ÉTAPE 1 : les 15 cartes de problèmes, LE livrable du 31/01
+│   │                       (intérieur imposé par le brief, ne pas réorganiser)
 │   ├── BANQUE.md        ← vue d'ensemble des 15 problèmes + avancement
 │   ├── CONVENTIONS.md   ← règles de la banque, métriques, outillage (à lire en premier)
 │   ├── p01_soufflerie/ … p15_microcentrale/   ← un dossier par problème
@@ -37,12 +38,17 @@ Le brief complet : [docs/brief/SO_mini_challenge_slides_1.pdf](docs/brief/SO_min
 │   ├── prompts/         ← les 45 prompts générés (15 problèmes × 3 stratégies)
 │   └── reponses/        ← réponses des LLM, brutes, code rendu, fiches notées
 │
-├── agent/               ← bonus : agent correctif (pipeline.ipynb), voir agent/README.md
+├── 2_agent_bonus/       ← ÉTAPE 2 : le bonus (agent correcteur), voir 2_agent_bonus/README.md
+│   ├── 1_cadrage/         ← consignes du bonus (PDF) et plan de la démo
+│   ├── 2_prototype/       ← mise au point : première pipeline, cas, expériences, journal
+│   ├── 3_problemes_durcis/← 19 problèmes plus durs (X01-X19) pour tester l'agent
+│   ├── 4_version_finale/  ← la boucle à rendre, campagnes et résultats
+│   └── 5_demo/            ← l'app Streamlit (+5)
 │
-└── rapport/             ← le rapport final du 28/02 (10 pages max)
+└── 3_rapport/           ← ÉTAPE 3 : le rapport final du 28/02 (10 pages max)
 ```
 
-### Dans chaque dossier de problème `benchmark/pNN_<nom>/`
+### Dans chaque dossier de problème `1_benchmark/pNN_<nom>/`
 
 | Fichier | Rôle | Livré ? |
 |---|---|---|
@@ -62,25 +68,25 @@ cd so-llm-benchmark
 pip install -r requirements.txt
 
 # Recalculer la référence d'un problème
-python benchmark/p01_soufflerie/reference.py
+python 1_benchmark/p01_soufflerie/reference.py
 
 # Régénérer les 45 prompts après modification d'une description.md
-python benchmark/_tools/faire_prompts.py
+python 1_benchmark/_tools/faire_prompts.py
 
 # Lancer une campagne LLM (clé OpenRouter dans l'environnement, jamais dans le code)
 export OPENROUTER_API_KEY="sk-or-..."
-python benchmark/_tools/run_llm.py
+python 1_benchmark/_tools/run_llm.py
 
 # Préparer la notation à la main, puis scorer
-python benchmark/_tools/revue.py          # ouvre benchmark/reponses/revue.html
-python benchmark/_tools/score.py --tout benchmark/reponses/
+python 1_benchmark/_tools/revue.py          # ouvre 1_benchmark/reponses/revue.html
+python 1_benchmark/_tools/score.py --tout 1_benchmark/reponses/
 
 # Construire le zip de rendu du 31/01
-bash benchmark/_tools/faire_paquet.sh
+bash 1_benchmark/_tools/faire_paquet.sh
 ```
 
 Sous Windows PowerShell, la clé se pose avec `$env:OPENROUTER_API_KEY = "sk-or-..."`.
 
 ## État au 18/12/2026
 
-Les 15 problèmes ont leurs six fichiers et leur référence vérifiée. Une première campagne DeepSeek-flash (stratégies A et B, 30 appels) est dans `benchmark/reponses/`. Le détail est dans [benchmark/BANQUE.md](benchmark/BANQUE.md), la répartition du travail dans [TACHES.md](TACHES.md).
+Les 15 problèmes ont leurs six fichiers et leur référence vérifiée. Une première campagne DeepSeek-flash (stratégies A et B, 30 appels) est dans `1_benchmark/reponses/`. Le détail est dans [1_benchmark/BANQUE.md](1_benchmark/BANQUE.md), la répartition du travail dans [TACHES.md](TACHES.md).
