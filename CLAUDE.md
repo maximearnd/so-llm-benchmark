@@ -13,7 +13,7 @@ Projet : mini innovation project "Can LLMs model decisions under uncertainty?", 
 ## Règles dures
 
 - **Ne jamais écrire ni modifier un `reference.tex`** de ta propre initiative. La formulation de référence doit venir d'un humain (slide 18). Tu peux relire, signaler une erreur, aider à la mise en forme LaTeX d'une formulation dictée.
-- **Ne jamais réorganiser l'intérieur de `1_benchmark/`** : arborescence imposée par le brief, scripts dépendants (`RACINE = parent de _tools/`). Le dossier a seulement été renommé (`1_benchmark/` → `1_benchmark/`), ce qui ne change rien pour les scripts.
+- **Ne jamais réorganiser l'intérieur de `1_benchmark/`** : arborescence imposée par le brief, scripts dépendants (`RACINE = parent de _tools/`). Le dossier a seulement été renommé (`benchmark/` → `1_benchmark/`), ce qui ne change rien pour les scripts.
 - **`description.md` ne contient aucun mot du cours** (pas de "scenario", "recourse", "chance constraint", "CVaR"...) et porte tous ses chiffres dans la prose.
 - Après modification d'une `description.md` : lancer `python 1_benchmark/_tools/faire_prompts.py` et committer les prompts avec.
 - Après modification d'un `reference.py` ou d'une donnée : relancer le `reference.py`, vérifier que tous les contrôles de `results.json` passent, et indiquer les valeurs avant/après dans le message de commit ou la PR.

@@ -4,5 +4,5 @@
 
 # Les journaux sont en ajout seul : si deux personnes lancent des campagnes en
 # parallele, git fusionne les lignes des deux cotes au lieu de creer un conflit.
-benchmark/_tools/journal_appels.csv merge=union
-benchmark/_tools/journal_scores.csv merge=union
+1_benchmark/_tools/journal_appels.csv merge=union
+1_benchmark/_tools/journal_scores.csv merge=union
