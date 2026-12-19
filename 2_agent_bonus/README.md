@@ -2,7 +2,11 @@
 
 Le bonus (+5 points) demande une boucle automatique : le LLM formule, son code tourne, des contrôles SO
 vérifient la réponse, un agent renvoie un retour, et le LLM corrige. Il faut ensuite prouver par des
-chiffres que cette boucle améliore les réponses. Chaque sous-dossier correspond à une étape du travail,
+chiffres que cette boucle améliore les réponses.
+
+**Pour reprendre : [`recap_bonus_agent.pdf`](recap_bonus_agent.pdf)** (2 pages : ce qui est fait, les chiffres, les prochaines étapes).
+
+Chaque sous-dossier correspond à une étape du travail,
 dans l'ordre où elle a été faite.
 
 | Dossier | Étape | Ce qu'on y trouve |
